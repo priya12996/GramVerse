@@ -5,7 +5,14 @@ import secrets
 from sqlalchemy.orm import Session
 
 from app.models.user import User
-from app.services.security import hash_password, verify_password
+from app.services.security import (
+    create_access_token,
+    hash_otp,
+    hash_password,
+    verify_dummy_password,
+    verify_otp,
+    verify_password,
+)
 from app.config.settings import demo_mode_enabled, smtp_configured
 from app.services.email_service import send_otp_email
 
@@ -40,7 +47,7 @@ async def register_user(data, db: Session):
         password=hash_password(data.password),
         role=data.role,
         is_active=True,
-        otp=otp,
+        otp=hash_otp(otp),  # only the SHA-256 hash is stored
         otp_expiry=otp_expiry.isoformat(),
         is_verified=False
     )
@@ -54,7 +61,6 @@ async def register_user(data, db: Session):
     # when real SMTP is configured (demo_mode_enabled() is then False
     # unless DEMO_MODE=true was set explicitly).
     if demo_mode_enabled() and not smtp_configured():
-        print(f"[DEMO MODE] OTP for {new_user.email}: {otp}")
         return {
             "status": "success",
             "demo_mode": True,
@@ -102,7 +108,10 @@ def login_user(data, db: Session):
     # Find user by email
     user = db.query(User).filter(User.email == data.email).first()
 
-    # Check user and hashed password
+    # Check user and hashed password. Unknown emails still pay the bcrypt
+    # cost so response timing does not reveal registered emails.
+    if not user:
+        verify_dummy_password(data.password)
     if not user or not verify_password(data.password, user.password):
         return {
             "status": "error",
@@ -119,6 +128,7 @@ def login_user(data, db: Session):
     return {
         "status": "success",
         "message": "Login Successful",
+        **create_access_token(user),
         "user": {
             "id": user.id,
             "name": user.name,
@@ -159,8 +169,8 @@ def verify_user_otp(email: str, otp: str, db: Session):
             "message": "OTP has expired. Please request a new OTP."
         }
 
-    # Check OTP
-    if otp != user.otp:
+    # Check OTP (constant-time compare against the stored hash)
+    if not verify_otp(otp, user.otp):
         return {
             "status": "error",
             "message": "Invalid OTP"
@@ -211,5 +221,6 @@ def demo_login(db: Session):
         "status": "success",
         "demo_mode": True,
         "message": "Logged in with the seeded demo account",
+        **create_access_token(user),
         "user": {"id": user.id, "name": user.name, "email": user.email, "role": user.role},
     }

@@ -1,15 +1,16 @@
-from pydantic import BaseModel
-from typing import Optional
 from datetime import datetime
+from typing import Optional
+
+from pydantic import BaseModel, Field
 
 
 class OutageBase(BaseModel):
-    area: str
-    description: Optional[str] = None
+    area: str = Field(min_length=1, max_length=200)
+    description: Optional[str] = Field(default=None, max_length=1000)
 
 
 class OutageCreate(OutageBase):
-    reported_by: Optional[int] = None
+    reported_by: Optional[int] = Field(default=None, gt=0)
 
 
 class OutageResponse(OutageBase):
@@ -23,4 +24,4 @@ class OutageResponse(OutageBase):
 
 
 class OutageStatusUpdate(BaseModel):
-    status: str
+    status: str = Field(min_length=1, max_length=50)

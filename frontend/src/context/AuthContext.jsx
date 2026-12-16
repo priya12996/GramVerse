@@ -21,13 +21,21 @@ function AuthProvider({ children }) {
 
   const [loading] = useState(false);
 
-  const login = (userData) => {
+  // login(user, accessToken): token is the backend JWT (absent in local
+  // demo sessions). api.js sends it as Authorization: Bearer <token>.
+  const login = (userData, accessToken) => {
     localStorage.setItem("user", JSON.stringify(userData));
+    if (accessToken) {
+      localStorage.setItem("access_token", accessToken);
+    } else {
+      localStorage.removeItem("access_token");
+    }
     setUser(userData);
   };
 
   const logout = () => {
     localStorage.removeItem("user");
+    localStorage.removeItem("access_token");
     setUser(null);
   };
 

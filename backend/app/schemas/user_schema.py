@@ -1,20 +1,38 @@
-from pydantic import BaseModel, EmailStr
 from typing import Optional
+
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
 class UserBase(BaseModel):
-    name: str
+    name: str = Field(min_length=2, max_length=100)
     email: EmailStr
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def strip_name(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value):
+        return value.strip().lower() if isinstance(value, str) else value
 
 
 class UserCreate(UserBase):
-    password: str
-    role: Optional[str] = "citizen"
+    # bcrypt only uses the first 72 bytes, so cap there instead of silently
+    # truncating a longer password.
+    password: str = Field(min_length=8, max_length=72)
+    role: Optional[str] = Field(default="citizen", pattern="^(citizen|panchayat|admin)$")
 
 
 class UserLogin(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=1, max_length=72)
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value):
+        return value.strip().lower() if isinstance(value, str) else value
 
 
 class UserResponse(UserBase):
@@ -25,8 +43,12 @@ class UserResponse(UserBase):
     class Config:
         from_attributes = True
 
+
 class OTPVerify(BaseModel):
     email: EmailStr
-    otp: str
+    otp: str = Field(pattern=r"^\d{6}$")
 
-       
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value):
+        return value.strip().lower() if isinstance(value, str) else value

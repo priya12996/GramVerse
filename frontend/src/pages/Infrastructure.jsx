@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Infrastructure.css";
 
-import { API_BASE_URL } from "../utils/constants";
-
-const API_URL = `${API_BASE_URL}/infrastructure`;
+import { get, post, put, del } from "../services/api";
 
 function Infrastructure() {
   const [infrastructures, setInfrastructures] = useState([]);
@@ -29,13 +27,7 @@ function Infrastructure() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(`${API_URL}/`);
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch infrastructure");
-      }
-
-      const data = await response.json();
+      const data = await get("/infrastructure/");
       setInfrastructures(data);
     } catch (err) {
       setError(err.message);
@@ -50,13 +42,7 @@ useEffect(() => {
       setLoading(true);
       setError("");
 
-      const response = await fetch(`${API_URL}/`);
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch infrastructure");
-      }
-
-      const data = await response.json();
+      const data = await get("/infrastructure/");
       setInfrastructures(data);
     } catch (err) {
       setError(err.message);
@@ -113,26 +99,10 @@ useEffect(() => {
         description: form.description || null,
       };
 
-      const url = editingId
-        ? `${API_URL}/${editingId}`
-        : `${API_URL}/`;
-
-      const method = editingId ? "PUT" : "POST";
-
-      const response = await fetch(url, {
-        method,
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => null);
-
-        throw new Error(
-          errorData?.detail || "Failed to save infrastructure"
-        );
+      if (editingId) {
+        await put(`/infrastructure/${editingId}`, payload);
+      } else {
+        await post("/infrastructure/", payload);
       }
 
       resetForm();
@@ -176,17 +146,7 @@ useEffect(() => {
     try {
       setError("");
 
-      const response = await fetch(`${API_URL}/${id}`, {
-        method: "DELETE",
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => null);
-
-        throw new Error(
-          errorData?.detail || "Failed to delete infrastructure"
-        );
-      }
+      await del(`/infrastructure/${id}`);
 
       await fetchInfrastructure();
     } catch (err) {
@@ -198,13 +158,7 @@ useEffect(() => {
     try {
       setError("");
 
-      const response = await fetch(`${API_URL}/${id}`);
-
-      if (!response.ok) {
-        throw new Error("Infrastructure not found");
-      }
-
-      const data = await response.json();
+      const data = await get(`/infrastructure/${id}`);
 
       alert(
         `Name: ${data.name}\n` +
@@ -232,17 +186,7 @@ useEffect(() => {
       setLoading(true);
       setError("");
 
-      const response = await fetch(
-        `${API_URL}/village/${villageId}`
-      );
-
-      if (!response.ok) {
-        throw new Error(
-          "Failed to fetch village infrastructure"
-        );
-      }
-
-      const data = await response.json();
+      const data = await get(`/infrastructure/village/${villageId}`);
 
       setInfrastructures(data);
     } catch (err) {

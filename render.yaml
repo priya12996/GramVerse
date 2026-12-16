@@ -1,0 +1,47 @@
+# Render Blueprint for the GramVerse backend (FastAPI).
+# Render auto-discovers this file at the repo root: Dashboard > New >
+# Blueprint > select the GramVerse repo > Apply. Render then asks for the
+# sync:false values below (only DATABASE_URL is needed; see README checklist).
+# An identical copy lives at backend/render.yaml in case the blueprint path
+# is set manually — keep the two in sync.
+services:
+  - type: web
+    name: gramverse-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      # Neon Postgres connection string (use the pooled endpoint).
+      # Omit only for a throwaway SQLite demo — Render disk is ephemeral.
+      - key: DATABASE_URL
+        sync: false
+      # Signing secret for login JWTs; Render generates a strong random value.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE_MINUTES
+        value: "1440"
+      # Extra CORS origins, comma-separated. *.vercel.app is already allowed,
+      # so this is only needed for a custom domain.
+      - key: CORS_ORIGINS
+        sync: false
+      # SMTP for real registration OTP. Leave unset to stay in labelled
+      # demo mode (demo login + on-screen demo OTP).
+      - key: SMTP_EMAIL
+        sync: false
+      - key: SMTP_APP_PASSWORD
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      # Recruiter demo login. Set false once real SMTP is configured.
+      - key: DEMO_MODE
+        value: "true"
+      - key: SEED_DEMO_DATA
+        value: "true"

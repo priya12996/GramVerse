@@ -41,6 +41,7 @@ export default function CommunityHub() {
   const [tasks, setTasks] = useState(readTasks);
   const [posts, setPosts] = useState(null); // null = sample announcements
   const [online, setOnline] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [newTask, setNewTask] = useState("");
   const [category, setCategory] = useState("Community");
   const [filter, setFilter] = useState("All");
@@ -63,6 +64,8 @@ export default function CommunityHub() {
         setOnline(true);
       } catch {
         if (!cancelled) setOnline(false);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
     return () => { cancelled = true; };
@@ -158,7 +161,7 @@ export default function CommunityHub() {
               <input value={postBody} onChange={(e) => setPostBody(e.target.value)} placeholder="What should villagers know?" maxLength={500} aria-label="Update details" />
               <div className="task-form-row"><button type="submit" disabled={!postTitle.trim() || !postBody.trim()}>Post update +</button></div>
             </form>
-            <p className="demo-note">{online ? "Live from the GramVerse backend — posts are shared with everyone." : "Backend unreachable: showing sample announcements. Start the API to load/post shared updates."}</p>
+            <p className="demo-note">{loading ? "Connecting to the GramVerse backend… (first load can take a while if the server is waking up)" : online ? "Live from the GramVerse backend — posts are shared with everyone." : "Backend unreachable (demo mode): showing sample announcements."}</p>
           </section>
 
           <section className="community-panel task-panel" id="task-board">
@@ -167,7 +170,7 @@ export default function CommunityHub() {
             <form className="task-form" onSubmit={addTask}><label htmlFor="task-title">Add a task</label><input id="task-title" value={newTask} onChange={(e) => setNewTask(e.target.value)} placeholder="e.g. Organise a lane clean-up" maxLength={120} /><div className="task-form-row"><select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Task category"><option>Community</option><option>Water</option><option>Health</option><option>Agriculture</option><option>Electricity</option><option>Roads</option></select><button type="submit" disabled={!newTask.trim()}>Add task +</button></div></form>
             <div className="task-filters" role="group" aria-label="Filter tasks">{["All", "Open", "Done"].map((item) => <button type="button" className={filter === item ? "active" : ""} key={item} onClick={() => setFilter(item)}>{item}</button>)}</div>
             <div className="task-list">{visibleTasks.map((task) => <label className={`task-row ${task.done ? "task-done" : ""}`} key={task.id}><input type="checkbox" checked={task.done} onChange={() => toggleTask(task.id)} /><span className="task-copy"><strong>{task.title}</strong><small>{task.category} · {task.priority} priority</small></span><span className={`priority-dot ${task.priority.toLowerCase()}`} /></label>)}{visibleTasks.length === 0 && <p className="empty-tasks">No tasks here yet. Add one above to get started.</p>}</div>
-            <p className="demo-note">{online ? "Tasks are saved on the GramVerse backend and shared with everyone." : "Backend unreachable: tasks are saved only in this browser on this device."}</p>
+            <p className="demo-note">{loading ? "Connecting to the GramVerse backend…" : online ? "Tasks are saved on the GramVerse backend and shared with everyone." : "Backend unreachable (demo mode): tasks are saved only in this browser on this device."}</p>
           </section>
         </div>
 

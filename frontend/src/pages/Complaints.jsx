@@ -1,54 +1,3 @@
-// import { useState, useEffect } from "react";
-// import { getComplaints, createComplaint } from "../services/complaintService";
-// import ComplaintForm from "../assets/components/complaints/ComplaintForm";
-// import ComplaintCard from "../assets/components/complaints/ComplaintCard";
-
-// function Complaints() {
-//   const [complaints, setComplaints] = useState([]);
-//   const [message, setMessage] = useState("");
-
-//   const loadComplaints = async () => {
-//     try {
-//       const data = await getComplaints();
-//       setComplaints(data);
-//     } catch (error) {
-//       console.error(error);
-//       setMessage("Unable to load complaints.");
-//     }
-//   };
-
-//   useEffect(() => {
-//     loadComplaints();
-//   }, []);
-
-//   const handleSubmit = async (formData) => {
-//     try {
-//       await createComplaint(formData);
-//       setMessage("Complaint submitted!");
-//       loadComplaints();
-//     } catch (error) {
-//       console.error(error);
-//       setMessage(error.message || "Failed to submit complaint.");
-//     }
-//   };
-
-//   return (
-//     <div style={{ padding: "50px", maxWidth: "600px", margin: "auto" }}>
-//       <h1>Complaints</h1>
-
-//       <ComplaintForm onSubmit={handleSubmit} />
-
-//       {message && <p>{message}</p>}
-
-//       {complaints.map((c) => (
-//         <ComplaintCard key={c.id} complaint={c} />
-//       ))}
-//     </div>
-//   );
-// }
-
-// export default Complaints;
-
 import { useState, useEffect } from "react";
 import { getComplaints, createComplaint } from "../services/complaintService";
 import ComplaintForm from "../assets/components/complaints/ComplaintForm";
@@ -57,14 +6,23 @@ import ComplaintCard from "../assets/components/complaints/ComplaintCard";
 function Complaints() {
   const [complaints, setComplaints] = useState([]);
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [backendDown, setBackendDown] = useState(false);
 
   const loadComplaints = async () => {
+    setLoading(true);
     try {
       const data = await getComplaints();
       setComplaints(data);
+      setBackendDown(false);
     } catch (error) {
       console.error(error);
-      setMessage("Unable to load complaints.");
+      setBackendDown(true);
+      setMessage(
+        "Backend unreachable (demo mode): complaints cannot be loaded or saved right now."
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -89,7 +47,14 @@ function Complaints() {
 
       <ComplaintForm onSubmit={handleSubmit} />
 
-      {message && <p>{message}</p>}
+      {loading && <p>Loading complaints… (first load can take a while if the server is waking up)</p>}
+      {!loading && backendDown && (
+        <p role="alert">{message}</p>
+      )}
+      {!loading && !backendDown && message && <p>{message}</p>}
+      {!loading && !backendDown && complaints.length === 0 && (
+        <p>No complaints yet.</p>
+      )}
 
       {complaints.map((c) => (
         <ComplaintCard key={c.id} complaint={c} />

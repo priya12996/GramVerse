@@ -1,12 +1,13 @@
-from pydantic import BaseModel
-from typing import Optional, List
+from typing import List, Optional
+
+from pydantic import BaseModel, Field
 
 
 class CropRequest(BaseModel):
-    soil_type: str
-    season: str
-    rainfall_mm: float
-    location: Optional[str] = None
+    soil_type: str = Field(min_length=1, max_length=50)
+    season: str = Field(min_length=1, max_length=50)
+    rainfall_mm: float = Field(ge=0, le=10000)
+    location: Optional[str] = Field(default=None, max_length=200)
 
 
 class CropPredictionResponse(BaseModel):

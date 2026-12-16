@@ -1,13 +1,21 @@
 import logging
+import time
+import uuid
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config.database import Base, SessionLocal, engine
 from app.config.settings import (
+    APP_VERSION,
     CORS_ORIGIN_REGEX,
     CORS_ORIGINS,
     DATABASE_URL,
+    JWT_SECRET_IS_EPHEMERAL,
     SEED_DEMO_DATA,
     demo_mode_enabled,
 )
@@ -36,6 +44,10 @@ from app.routes import (
 
 logger = logging.getLogger("gramverse")
 
+# Schema management: create_all is intentional for the free-tier demo (fresh
+# Neon DB, no migration history to preserve). It creates missing tables but
+# never alters existing ones — before real production data, adopt Alembic
+# migrations instead of relying on this. See README "Database & migrations".
 Base.metadata.create_all(bind=engine)
 
 if SEED_DEMO_DATA:
@@ -54,7 +66,7 @@ if SEED_DEMO_DATA:
 app = FastAPI(
     title="GramVerse API",
     description="AI Powered Digital Twin for Rural Development",
-    version="1.1.0",
+    version=APP_VERSION,
 )
 
 app.add_middleware(
@@ -62,9 +74,88 @@ app.add_middleware(
     allow_origins=CORS_ORIGINS,
     allow_origin_regex=CORS_ORIGIN_REGEX,  # https://*.vercel.app
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    start = time.monotonic()
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["X-Request-ID"] = uuid.uuid4().hex[:16]
+    # JSON API: deny everything by default. Swagger/ReDoc pages need their
+    # CDN assets, so they are exempt.
+    if request.url.path not in {"/docs", "/redoc", "/openapi.json"}:
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+    if request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    logger.info(
+        "%s %s -> %s (%.0f ms)",
+        request.method,
+        request.url.path,
+        response.status_code,
+        (time.monotonic() - start) * 1000,
+    )
+    return response
+
+
+# --- Structured error responses ---------------------------------------------
+# Every error: {"status": "error", "message": ..., "detail": ...} plus
+# "errors": [...] for validation failures. "detail" is kept for the existing
+# frontend, which reads data.detail / data.message.
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "status": "error",
+            "message": str(exc.detail),
+            "detail": exc.detail,
+        },
+        headers=getattr(exc, "headers", None) or {},
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    errors = [
+        {
+            "field": ".".join(str(part) for part in err["loc"] if part != "body"),
+            "message": err["msg"],
+        }
+        for err in exc.errors()
+    ]
+    first = errors[0] if errors else {"field": "", "message": "Invalid input"}
+    message = f"{first['field']}: {first['message']}" if first["field"] else first["message"]
+    return JSONResponse(
+        status_code=422,
+        content={
+            "status": "error",
+            "message": message,
+            "detail": message,
+            "errors": errors,
+        },
+    )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=500,
+        content={
+            "status": "error",
+            "message": "Internal server error",
+            "detail": "Internal server error",
+        },
+    )
+
 
 app.include_router(auth.router)
 app.include_router(complaints.router)
@@ -84,9 +175,42 @@ def home():
 
 @app.get("/health")
 def health_check():
+    """Liveness only (no DB round-trip) — Render healthCheckPath points here,
+    so a sleeping Neon DB cannot mark the service unhealthy."""
     return {
         "status": "healthy",
         "service": "GramVerse API",
+        "version": APP_VERSION,
         "demo_mode": demo_mode_enabled(),
         "database": "postgresql" if DATABASE_URL.startswith("postgresql") else "sqlite",
+    }
+
+
+@app.get("/ready")
+def readiness_check():
+    """Readiness: verifies the database actually answers."""
+    try:
+        db = SessionLocal()
+        try:
+            db.execute(text("SELECT 1"))
+        finally:
+            db.close()
+    except Exception:
+        logger.exception("Readiness check failed: database unreachable")
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "message": "Database unreachable",
+                "detail": "Database unreachable",
+                "ready": False,
+            },
+        )
+    return {
+        "status": "success",
+        "ready": True,
+        "database": "postgresql" if DATABASE_URL.startswith("postgresql") else "sqlite",
+        "demo_mode": demo_mode_enabled(),
+        # True means JWT_SECRET env is missing and tokens reset on restart.
+        "jwt_secret_ephemeral": JWT_SECRET_IS_EPHEMERAL,
     }

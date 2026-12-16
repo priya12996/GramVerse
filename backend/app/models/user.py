@@ -14,7 +14,7 @@ class User(Base):
     is_active = Column(Boolean, default=True)
 
     # OTP fields
-    otp = Column(String(6), nullable=True)
+    otp = Column(String(128), nullable=True)  # SHA-256 hash, never plaintext
     otp_expiry = Column(String(50), nullable=True)
     is_verified = Column(Boolean, default=False)
 

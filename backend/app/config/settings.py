@@ -1,14 +1,40 @@
+import logging
 import os
+import secrets
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
+logger = logging.getLogger("gramverse.settings")
+
 APP_NAME = "GramVerse"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.2.0"
 DEBUG = os.getenv("DEBUG", "false").lower() == "true"
 API_PREFIX = "/api"
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-me-in-production")
+
+# --- JWT secret -------------------------------------------------------------
+# Set JWT_SECRET (preferred) or SECRET_KEY in the host env (Render blueprint
+# generates JWT_SECRET automatically). Fail-safe: if neither is set (or a
+# known placeholder is used) we generate a random per-process secret instead
+# of falling back to a guessable default. Tokens then stop verifying after a
+# restart — annoying but safe; demo mode keeps working.
+_PLACEHOLDER_SECRETS = {
+    "",
+    "dev-only-change-me-in-production",
+    "change-me-to-a-long-random-string",
+}
+_env_secret = (os.getenv("JWT_SECRET") or os.getenv("SECRET_KEY") or "").strip()
+JWT_SECRET_IS_EPHEMERAL = _env_secret in _PLACEHOLDER_SECRETS
+JWT_SECRET = secrets.token_urlsafe(48) if JWT_SECRET_IS_EPHEMERAL else _env_secret
+SECRET_KEY = JWT_SECRET  # backwards-compatible alias
+if JWT_SECRET_IS_EPHEMERAL:
+    logger.warning(
+        "JWT_SECRET/SECRET_KEY not set: using an ephemeral per-process secret. "
+        "Login tokens will not survive a restart. Set JWT_SECRET in production."
+    )
+JWT_ALGORITHM = "HS256"
+JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "1440"))  # 24h default
 
 
 def _normalize_database_url(url: str) -> str:
