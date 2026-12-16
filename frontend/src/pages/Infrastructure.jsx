@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import "./Infrastructure.css";
 
-const API_URL = "http://127.0.0.1:8000/infrastructure";
+import { API_BASE_URL } from "../utils/constants";
+
+const API_URL = `${API_BASE_URL}/infrastructure`;
 
 function Infrastructure() {
   const [infrastructures, setInfrastructures] = useState([]);

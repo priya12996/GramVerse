@@ -16,3 +16,11 @@ export function registerUser(name, email, password, role = "citizen") {
     role,
   });
 }
+
+export function verifyOtp(email, otp) {
+  return post("/auth/verify-otp", { email, otp });
+}
+
+export function demoLogin() {
+  return post("/auth/demo-login", {});
+}

@@ -1,0 +1,34 @@
+# Render Blueprint for the GramVerse backend.
+# In Render: New > Blueprint, select this repo and set the blueprint path to
+# backend/render.yaml (or create a Web Service manually with Root Directory
+# = backend and the start command below).
+services:
+  - type: web
+    name: gramverse-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: DATABASE_URL
+        sync: false  # Neon/Supabase Postgres URL; omit for ephemeral SQLite demo
+      - key: CORS_ORIGINS
+        sync: false  # e.g. https://gramverse.vercel.app (*.vercel.app already allowed)
+      - key: SMTP_EMAIL
+        sync: false  # omit to run in labelled demo mode
+      - key: SMTP_APP_PASSWORD
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: DEMO_MODE
+        value: "true"  # recruiter demo login; set false once real SMTP is live
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true

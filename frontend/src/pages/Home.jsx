@@ -1,9 +1,18 @@
+import { useState } from "react";
 import "./Home.css";
+import { STRINGS } from "../utils/i18n";
 import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 function Home() {
   const { user } = useAuth();
+  const [lang, setLang] = useState(() => localStorage.getItem("gramverse-lang") || "en");
+  const t = STRINGS[lang] || STRINGS.en;
+  const toggleLang = () => {
+    const next = lang === "en" ? "hi" : "en";
+    setLang(next);
+    localStorage.setItem("gramverse-lang", next);
+  };
   const features = [
     {
       icon: "🗺️",
@@ -58,20 +67,26 @@ function Home() {
         <nav className="navbar">
 
           <Link to="/" className="nav-link">
-            Home
+            {t.home}
           </Link>
 
           <Link to="/map" className="nav-link">
-            Village Map
+            {t.villageMap}
           </Link>
 
           <Link to="/complaints" className="nav-link">
-            Complaints
+            {t.complaints}
           </Link>
 
           <Link to="/dashboard" className="nav-link dashboard-nav">
-            Dashboard
+            {t.dashboard}
           </Link>
+
+          <button type="button" className="nav-link" onClick={toggleLang}
+            aria-label="Switch language / भाषा बदलें"
+            style={{ background: "none", border: "none", cursor: "pointer", font: "inherit" }}>
+            {lang === "en" ? "हिंदी" : "English"}
+          </button>
 
                     {user ? (
             <Link to="/profile" className="login-button">
@@ -79,7 +94,7 @@ function Home() {
             </Link>
           ) : (
             <Link to="/login" className="login-button">
-              Login
+              {t.login}
             </Link>
           )}
 
@@ -96,32 +111,30 @@ function Home() {
           <div className="hero-content">
 
             <div className="hero-badge">
-              🤖 AI Powered Rural Development
+              {t.badge}
             </div>
 
             <h1>
-              AI Powered Digital Twin
+              {t.heroTitle1}
               <br />
-              <span>for Rural Development</span>
+              <span>{t.heroTitle2}</span>
             </h1>
 
             <p>
-              GramVerse creates a virtual intelligent model of a village
-              to monitor resources, predict problems and support smarter
-              and sustainable development.
+              {t.heroText}
             </p>
 
             <div className="hero-buttons">
 
               <Link to="/dashboard">
                 <button className="primary-button">
-                  Explore Dashboard →
+                  {t.exploreDashboard}
                 </button>
               </Link>
 
               <Link to="/map">
                 <button className="secondary-button">
-                  🗺️ Explore Village
+                  {t.exploreVillage}
                 </button>
               </Link>
 

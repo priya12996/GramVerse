@@ -6,7 +6,11 @@ from sqlalchemy.orm import Session
 
 from app.models.user import User
 from app.services.security import hash_password, verify_password
+from app.config.settings import demo_mode_enabled, smtp_configured
 from app.services.email_service import send_otp_email
+
+DEMO_EMAIL = "demo@example.com"
+DEMO_PASSWORD = "demo1234"  # public demo credential, labelled in UI/README
 
 
 def generate_otp():
@@ -44,6 +48,26 @@ async def register_user(data, db: Session):
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
+
+    # Demo mode: no SMTP configured -> return the OTP in the response,
+    # clearly labelled, so recruiters can complete signup. Never do this
+    # when real SMTP is configured (demo_mode_enabled() is then False
+    # unless DEMO_MODE=true was set explicitly).
+    if demo_mode_enabled() and not smtp_configured():
+        print(f"[DEMO MODE] OTP for {new_user.email}: {otp}")
+        return {
+            "status": "success",
+            "demo_mode": True,
+            "demo_otp": otp,
+            "message": "Demo mode (SMTP not configured): use the demo OTP shown to verify.",
+            "user": {
+                "id": new_user.id,
+                "name": new_user.name,
+                "email": new_user.email,
+                "role": new_user.role,
+                "is_verified": new_user.is_verified
+            }
+        }
 
     # Send OTP email
     try:
@@ -160,4 +184,32 @@ def verify_user_otp(email: str, otp: str, db: Session):
             "role": user.role,
             "is_verified": user.is_verified
         }
+    }
+
+
+def demo_login(db: Session):
+    """One-click seeded demo account for recruiters (demo mode only)."""
+    if not demo_mode_enabled():
+        return {"status": "error", "message": "Demo login is disabled (SMTP configured / DEMO_MODE=false)"}
+    user = db.query(User).filter(User.email == DEMO_EMAIL).first()
+    if not user:
+        user = User(
+            name="Demo Villager",
+            email=DEMO_EMAIL,
+            password=hash_password(DEMO_PASSWORD),
+            role="citizen",
+            is_active=True,
+            is_verified=True,
+        )
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+    elif not user.is_verified:
+        user.is_verified = True
+        db.commit()
+    return {
+        "status": "success",
+        "demo_mode": True,
+        "message": "Logged in with the seeded demo account",
+        "user": {"id": user.id, "name": user.name, "email": user.email, "role": user.role},
     }

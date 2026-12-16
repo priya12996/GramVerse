@@ -8,7 +8,8 @@ from app.schemas.user_schema import UserCreate, UserLogin, OTPVerify
 from app.services.auth_service import (
     login_user,
     register_user,
-    verify_user_otp
+    verify_user_otp,
+    demo_login
 )
 
 
@@ -44,3 +45,9 @@ def verify_otp(
 ):
     return verify_user_otp(data.email, data.otp, db)
 
+
+
+# Demo login (seeded recruiter account; only when demo mode is enabled)
+@router.post("/demo-login")
+def demo_login_route(db: Session = Depends(get_db)):
+    return demo_login(db)

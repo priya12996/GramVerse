@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "./CommunityHub.css";
+import {
+  createCommunityPost,
+  createCommunityTask,
+  getCommunityPosts,
+  getCommunityTasks,
+  updateCommunityTask,
+} from "../services/communityService";
 
 const initialTasks = [
   { id: 1, title: "Check the hand pump near Ward 2", category: "Water", priority: "High", done: false },
@@ -32,13 +39,40 @@ function readTasks() {
 
 export default function CommunityHub() {
   const [tasks, setTasks] = useState(readTasks);
+  const [posts, setPosts] = useState(null); // null = sample announcements
+  const [online, setOnline] = useState(false);
   const [newTask, setNewTask] = useState("");
   const [category, setCategory] = useState("Community");
   const [filter, setFilter] = useState("All");
+  const [postTitle, setPostTitle] = useState("");
+  const [postBody, setPostBody] = useState("");
+
+  // Load shared tasks/posts from the backend; fall back to local/sample
+  // data (clearly labelled) when the API is unreachable.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const [apiTasks, apiPosts] = await Promise.all([
+          getCommunityTasks(),
+          getCommunityPosts(),
+        ]);
+        if (cancelled) return;
+        setTasks(apiTasks);
+        setPosts(apiPosts);
+        setOnline(true);
+      } catch {
+        if (!cancelled) setOnline(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
-    localStorage.setItem("gramverse-community-tasks", JSON.stringify(tasks));
-  }, [tasks]);
+    if (!online) {
+      localStorage.setItem("gramverse-community-tasks", JSON.stringify(tasks));
+    }
+  }, [tasks, online]);
 
   const completed = tasks.filter((task) => task.done).length;
   const visibleTasks = useMemo(
@@ -46,16 +80,43 @@ export default function CommunityHub() {
     [tasks, filter],
   );
 
-  function addTask(event) {
+  async function addTask(event) {
     event.preventDefault();
     const title = newTask.trim();
     if (!title) return;
+    if (online) {
+      try {
+        const created = await createCommunityTask({ title, category, priority: "Medium" });
+        setTasks((current) => [created, ...current]);
+        setNewTask("");
+        return;
+      } catch { setOnline(false); }
+    }
     setTasks((current) => [{ id: Date.now(), title, category, priority: "Medium", done: false }, ...current]);
     setNewTask("");
   }
 
-  function toggleTask(id) {
-    setTasks((current) => current.map((task) => task.id === id ? { ...task, done: !task.done } : task));
+  async function toggleTask(id) {
+    const task = tasks.find((t) => t.id === id);
+    setTasks((current) => current.map((t) => t.id === id ? { ...t, done: !t.done } : t));
+    if (online && task) {
+      try { await updateCommunityTask(id, { done: !task.done }); }
+      catch { setOnline(false); }
+    }
+  }
+
+  async function addPost(event) {
+    event.preventDefault();
+    if (!postTitle.trim() || !postBody.trim()) return;
+    try {
+      const created = await createCommunityPost({
+        title: postTitle.trim(), body: postBody.trim(), category: "Community",
+      });
+      setPosts((current) => [created, ...(current || [])]);
+      setOnline(true);
+      setPostTitle("");
+      setPostBody("");
+    } catch { setOnline(false); }
   }
 
   return (
@@ -86,9 +147,18 @@ export default function CommunityHub() {
 
         <div className="community-columns">
           <section className="community-panel announcements-panel">
-            <div className="section-heading compact"><div><span className="eyebrow">WHAT'S HAPPENING</span><h2>Village updates</h2></div><span className="count-pill">03 updates</span></div>
-            <div className="announcement-list">{announcements.map((item) => <article className="announcement-item" key={item.title}><div className="announcement-date">{item.date.split(" ")[0]}<strong>{item.date.split(" ")[1]}</strong></div><div className="announcement-body"><span className="announcement-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.text}</p></div><span className="announcement-icon">{item.icon}</span></article>)}</div>
-            <p className="demo-note">Sample announcements — replace these with verified local notices.</p>
+            <div className="section-heading compact"><div><span className="eyebrow">WHAT'S HAPPENING</span><h2>Village updates</h2></div><span className="count-pill">{posts && posts.length ? posts.length : announcements.length} updates</span></div>
+            <div className="announcement-list">{(posts && posts.length ? posts.map((post) => ({
+              date: new Date(post.created_at).toLocaleDateString("en-IN", { month: "short", day: "numeric" }).toUpperCase(),
+              tag: (post.category || "Community").toUpperCase(), title: post.title, text: post.body, icon: "📣",
+            })) : announcements).map((item) => <article className="announcement-item" key={item.title + item.date}><div className="announcement-date">{item.date.split(" ")[0]}<strong>{item.date.split(" ")[1]}</strong></div><div className="announcement-body"><span className="announcement-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.text}</p></div><span className="announcement-icon">{item.icon}</span></article>)}</div>
+            <form className="task-form" onSubmit={addPost}>
+              <label htmlFor="post-title">Post a village update</label>
+              <input id="post-title" value={postTitle} onChange={(e) => setPostTitle(e.target.value)} placeholder="Update title" maxLength={200} />
+              <input value={postBody} onChange={(e) => setPostBody(e.target.value)} placeholder="What should villagers know?" maxLength={500} aria-label="Update details" />
+              <div className="task-form-row"><button type="submit" disabled={!postTitle.trim() || !postBody.trim()}>Post update +</button></div>
+            </form>
+            <p className="demo-note">{online ? "Live from the GramVerse backend — posts are shared with everyone." : "Backend unreachable: showing sample announcements. Start the API to load/post shared updates."}</p>
           </section>
 
           <section className="community-panel task-panel" id="task-board">
@@ -97,7 +167,7 @@ export default function CommunityHub() {
             <form className="task-form" onSubmit={addTask}><label htmlFor="task-title">Add a task</label><input id="task-title" value={newTask} onChange={(e) => setNewTask(e.target.value)} placeholder="e.g. Organise a lane clean-up" maxLength={120} /><div className="task-form-row"><select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Task category"><option>Community</option><option>Water</option><option>Health</option><option>Agriculture</option><option>Electricity</option><option>Roads</option></select><button type="submit" disabled={!newTask.trim()}>Add task +</button></div></form>
             <div className="task-filters" role="group" aria-label="Filter tasks">{["All", "Open", "Done"].map((item) => <button type="button" className={filter === item ? "active" : ""} key={item} onClick={() => setFilter(item)}>{item}</button>)}</div>
             <div className="task-list">{visibleTasks.map((task) => <label className={`task-row ${task.done ? "task-done" : ""}`} key={task.id}><input type="checkbox" checked={task.done} onChange={() => toggleTask(task.id)} /><span className="task-copy"><strong>{task.title}</strong><small>{task.category} · {task.priority} priority</small></span><span className={`priority-dot ${task.priority.toLowerCase()}`} /></label>)}{visibleTasks.length === 0 && <p className="empty-tasks">No tasks here yet. Add one above to get started.</p>}</div>
-            <p className="demo-note">Tasks are saved in this browser on this device; they are not shared with other users.</p>
+            <p className="demo-note">{online ? "Tasks are saved on the GramVerse backend and shared with everyone." : "Backend unreachable: tasks are saved only in this browser on this device."}</p>
           </section>
         </div>
 

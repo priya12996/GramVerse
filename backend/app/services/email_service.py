@@ -1,52 +1,33 @@
-
 import os
 from email.message import EmailMessage
 
 import aiosmtplib
 from dotenv import load_dotenv
 
+from app.config.settings import smtp_configured
+
 load_dotenv()
 
 
-SMTP_EMAIL = os.getenv("SMTP_EMAIL")
-SMTP_APP_PASSWORD = os.getenv("SMTP_APP_PASSWORD")
-SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
-SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
-
-
-async def send_otp_email(
-    recipient_email: str,
-    otp: str
-):
+async def send_otp_email(recipient_email: str, otp: str):
+    """Send OTP via SMTP. Raises if SMTP is not configured (demo mode handles that)."""
+    if not smtp_configured():
+        raise RuntimeError("SMTP is not configured")
+    smtp_email = os.getenv("SMTP_EMAIL")
     message = EmailMessage()
-
-    message["From"] = SMTP_EMAIL
+    message["From"] = smtp_email
     message["To"] = recipient_email
     message["Subject"] = "GramVerse - Email Verification OTP"
-
     message.set_content(
-        f"""
-Hello,
-
-Your GramVerse email verification OTP is:
-
-{otp}
-
-This OTP is valid for 10 minutes.
-
-Please do not share this OTP with anyone.
-
-Regards,
-GramVerse Team
-"""
+        f"\nHello,\n\nYour GramVerse email verification OTP is:\n\n{otp}\n\n"
+        "This OTP is valid for 10 minutes.\n\n"
+        "Please do not share this OTP with anyone.\n\nRegards,\nGramVerse Team\n"
     )
-
     await aiosmtplib.send(
         message,
-        hostname=SMTP_HOST,
-        port=SMTP_PORT,
+        hostname=os.getenv("SMTP_HOST", "smtp.gmail.com"),
+        port=int(os.getenv("SMTP_PORT", "587")),
         start_tls=True,
-        username=SMTP_EMAIL,
-        password=SMTP_APP_PASSWORD,
+        username=smtp_email,
+        password=os.getenv("SMTP_APP_PASSWORD"),
     )
-
