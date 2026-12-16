@@ -1,6 +1,6 @@
 # GramVerse — AI-Powered Digital Twin for Rural Development
 
-**Live demo:** _coming soon — Vercel frontend + Render backend (deploy steps below)._
+**Live demo:** 🟢 [gram-verse-iota.vercel.app](https://gram-verse-iota.vercel.app) _(frontend in demo mode; backend deploy pending — see steps below)_
 **Demo login:** open the Login page and click **“Login as demo user”**
 (seeded account `demo@example.com`), or register — in demo mode the OTP is
 shown on screen because no SMTP server is configured.
