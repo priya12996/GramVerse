@@ -21,6 +21,21 @@ export function verifyOtp(email, otp) {
   return post("/auth/verify-otp", { email, otp });
 }
 
-export function demoLogin() {
-  return post("/auth/demo-login", {});
+export async function demoLogin() {
+  try {
+    return await post("/auth/demo-login", {});
+  } catch {
+    // Backend unreachable/unset: labelled local demo session so recruiters
+    // can still explore. Stored in localStorage by AuthContext.login().
+    return {
+      status: "success",
+      demo: true,
+      user: {
+        name: "Demo User (demo mode)",
+        email: "demo@example.com",
+        role: "citizen",
+        demo: true,
+      },
+    };
+  }
 }

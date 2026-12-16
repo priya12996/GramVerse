@@ -65,7 +65,7 @@ function Login() {
         <strong>Recruiter demo</strong>
         <p style={{ margin: "8px 0" }}>
           No signup needed — explore with the seeded demo account
-          (demo@example.com). Available while the backend runs in demo mode.
+          (demo@example.com). Works even while the backend deploy is pending — you get a labelled local demo session.
         </p>
         <button type="button" onClick={handleDemoLogin}>Login as demo user</button>
       </div>

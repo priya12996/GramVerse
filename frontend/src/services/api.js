@@ -1,8 +1,9 @@
 
 
-import { API_BASE_URL } from "../utils/constants";
+import { API_BASE_URL, DEMO_MODE } from "../utils/constants";
 
 async function request(endpoint, options = {}) {
+  if (DEMO_MODE) throw new Error("Backend not deployed yet — demo mode");
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     headers: {
       "Content-Type": "application/json",
