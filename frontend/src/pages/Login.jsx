@@ -50,20 +50,20 @@ function Login() {
   };
 
   return (
-    <div style={{ padding: "50px", maxWidth: "400px", margin: "auto" }}>
+    <div style={{ padding: "24px 16px", maxWidth: "400px", margin: "auto" }}>
       <h1>GramVerse Login</h1>
       <form onSubmit={handleLogin}>
         <div style={{ marginBottom: "15px" }}>
           <label>Email</label>
           <br />
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter email" required style={{ width: "100%", padding: "10px" }} />
+            placeholder="Enter email" required autoComplete="email" style={{ width: "100%", padding: "10px" }} />
         </div>
         <div style={{ marginBottom: "15px" }}>
           <label>Password</label>
           <br />
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter password" required style={{ width: "100%", padding: "10px" }} />
+            placeholder="Enter password" required autoComplete="current-password" style={{ width: "100%", padding: "10px" }} />
         </div>
         <button type="submit" disabled={busy}>{busy ? "Please wait… (server may be waking up)" : "Login"}</button>
       </form>

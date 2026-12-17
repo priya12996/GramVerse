@@ -1,5 +1,9 @@
 
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { getSummary } from "../services/analyticsService";
+import { getComplaints } from "../services/complaintService";
+import { getVillages } from "../services/villageService";
 import LocationButton from "../assets/components/LocationButton";
 // import WeatherCard from "../components/WeatherCard";
 import WeatherCard from "../assets/components/WeatherCard";
@@ -8,38 +12,44 @@ import "./Dashboard.css";
 
 // python -m uvicorn app.main:app --reload
 function Dashboard() {
-  // Demo data for now.
-  // Later, these values will come from the backend API.
-  const stats = [
-    {
-      icon: "🏠",
-      title: "Total Houses",
-      value: "1,245",
-      status: "Village Population",
-      type: "normal",
-    },
-    {
-      icon: "📢",
-      title: "Active Complaints",
-      value: "32",
-      status: "8 High Priority",
-      type: "warning",
-    },
-    {
-      icon: "💧",
-      title: "Water Resources",
-      value: "12",
-      status: "2 Need Attention",
-      type: "danger",
-    },
-    {
-      icon: "🛣️",
-      title: "Roads at Risk",
-      value: "8",
-      status: "3 High Risk",
-      type: "danger",
-    },
-  ];
+  // Live stats/complaints from the backend; the values below are only a
+  // labelled fallback while the (free-tier) backend wakes up or is down.
+  const [live, setLive] = useState(null);
+  const [liveComplaints, setLiveComplaints] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.allSettled([getSummary(), getComplaints(), getVillages()]).then(
+      ([summary, complaints, villages]) => {
+        if (cancelled) return;
+        if (summary.status === "fulfilled") {
+          setLive({
+            summary: summary.value,
+            villages: villages.status === "fulfilled" ? villages.value : [],
+          });
+        }
+        if (complaints.status === "fulfilled" && Array.isArray(complaints.value)) {
+          setLiveComplaints(complaints.value.slice(0, 4));
+        }
+      }
+    );
+    return () => { cancelled = true; };
+  }, []);
+
+  const population = live?.villages?.reduce((sum, v) => sum + (v.population || 0), 0);
+  const stats = live
+    ? [
+        { icon: "🏠", title: "Villages", value: String(live.summary.total_villages ?? live.villages.length), status: population ? `Population ${population.toLocaleString("en-IN")}` : "From live database", type: "normal" },
+        { icon: "📢", title: "Total Complaints", value: String(live.summary.total_complaints ?? 0), status: `${live.summary.complaints_by_status?.pending ?? 0} pending`, type: "warning" },
+        { icon: "⚡", title: "Active Outages", value: String(live.summary.active_outages ?? 0), status: "From live database", type: "danger" },
+        { icon: "🤖", title: "AI Predictions", value: String(live.summary.total_predictions ?? 0), status: "Water + crop models", type: "normal" },
+      ]
+    : [
+        { icon: "🏠", title: "Total Houses", value: "1,245", status: "Sample data — backend waking up", type: "normal" },
+        { icon: "📢", title: "Active Complaints", value: "32", status: "Sample data", type: "warning" },
+        { icon: "💧", title: "Water Resources", value: "12", status: "Sample data", type: "danger" },
+        { icon: "🛣️", title: "Roads at Risk", value: "8", status: "Sample data", type: "danger" },
+      ];
 const modules = [
   {
     icon: "🤝",
@@ -108,7 +118,7 @@ const modules = [
   },
 ];
 <LocationButton />
-  const complaints = [
+  const sampleComplaints = [
     {
       id: "C1024",
       category: "Road",
@@ -138,6 +148,16 @@ const modules = [
       status: "Resolved",
     },
   ];
+
+  const complaints = liveComplaints
+    ? liveComplaints.map((c) => ({
+        id: `#${c.id}`,
+        category: c.category,
+        location: c.location,
+        priority: c.priority || "—",
+        status: (c.status || "pending").replace("_", " ").replace(/\b\w/g, (ch) => ch.toUpperCase()),
+      }))
+    : sampleComplaints;
 
   return (
     <div className="dashboard">
@@ -260,7 +280,7 @@ const modules = [
 
               <div>
                 <span className="panel-label">
-                  AI RISK MONITORING
+                  RISK INDICATORS (SAMPLE)
                 </span>
 
                 <h2>
@@ -269,7 +289,7 @@ const modules = [
               </div>
 
               <span className="risk-status">
-                Live
+                Sample indicators
               </span>
 
             </div>
@@ -430,7 +450,7 @@ const modules = [
 
               <div>
                 <span className="panel-label">
-                  VILLAGE STATUS
+                  VILLAGE STATUS (SAMPLE)
                 </span>
 
                 <h2>

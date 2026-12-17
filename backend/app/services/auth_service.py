@@ -13,7 +13,7 @@ from app.services.security import (
     verify_otp,
     verify_password,
 )
-from app.config.settings import demo_mode_enabled, smtp_configured
+from app.config.settings import demo_login_enabled, demo_mode_enabled, smtp_configured
 from app.services.email_service import send_otp_email
 
 DEMO_EMAIL = "demo@example.com"
@@ -45,7 +45,7 @@ async def register_user(data, db: Session):
         name=data.name,
         email=data.email,
         password=hash_password(data.password),
-        role=data.role,
+        role="citizen",  # never self-assigned: panchayat/admin granted by owner only
         is_active=True,
         otp=hash_otp(otp),  # only the SHA-256 hash is stored
         otp_expiry=otp_expiry.isoformat(),
@@ -199,8 +199,8 @@ def verify_user_otp(email: str, otp: str, db: Session):
 
 def demo_login(db: Session):
     """One-click seeded demo account for recruiters (demo mode only)."""
-    if not demo_mode_enabled():
-        return {"status": "error", "message": "Demo login is disabled (SMTP configured / DEMO_MODE=false)"}
+    if not demo_login_enabled():
+        return {"status": "error", "message": "Demo login is disabled (DEMO_LOGIN_ENABLED=false)"}
     user = db.query(User).filter(User.email == DEMO_EMAIL).first()
     if not user:
         user = User(
@@ -224,3 +224,26 @@ def demo_login(db: Session):
         **create_access_token(user),
         "user": {"id": user.id, "name": user.name, "email": user.email, "role": user.role},
     }
+
+
+async def resend_otp(email: str, db: Session):
+    """Re-issue a verification OTP (10-min expiry). Rate-limited at route."""
+    user = db.query(User).filter(User.email == email).first()
+    # Same response shape whether or not the account exists / is verified,
+    # so this endpoint cannot be used to enumerate registered emails.
+    generic = {"status": "success",
+               "message": "If this email is registered and unverified, a new OTP has been sent."}
+    if not user or user.is_verified:
+        return generic
+    otp = generate_otp()
+    user.otp = hash_otp(otp)
+    user.otp_expiry = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
+    db.commit()
+    if demo_mode_enabled() and not smtp_configured():
+        return {**generic, "demo_mode": True, "demo_otp": otp,
+                "message": "Demo mode (SMTP not configured): use the demo OTP shown to verify."}
+    try:
+        await send_otp_email(recipient_email=user.email, otp=otp)
+    except Exception:
+        return {"status": "error", "message": "OTP email could not be sent. Please try again."}
+    return generic

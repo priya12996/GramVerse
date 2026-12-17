@@ -17,6 +17,10 @@ export function registerUser(name, email, password, role = "citizen") {
   });
 }
 
+export function resendOtp(email) {
+  return post("/auth/resend-otp", { email });
+}
+
 export function verifyOtp(email, otp) {
   return post("/auth/verify-otp", { email, otp });
 }

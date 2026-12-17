@@ -43,5 +43,13 @@ services:
       # Recruiter demo login. Set false once real SMTP is configured.
       - key: DEMO_MODE
         value: "true"
+      # Recruiter demo login toggle: true keeps labelled demo login even
+      # after SMTP + DEMO_MODE=false; set false to remove it in production.
+      - key: DEMO_LOGIN_ENABLED
+        value: "true"
+      # Mobile OTP needs a paid SMS provider (MSG91/Twilio/Fast2SMS);
+      # leave unset = mobile OTP not live, email OTP is the real route.
+      - key: SMS_PROVIDER
+        sync: false
       - key: SEED_DEMO_DATA
         value: "true"

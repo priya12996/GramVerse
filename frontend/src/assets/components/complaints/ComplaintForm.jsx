@@ -99,6 +99,9 @@ function ComplaintForm({ onSubmit }) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
+          minLength={3}
+          maxLength={200}
+          placeholder="e.g. Hand pump not working"
           style={{ width: "100%", padding: "8px" }}
         />
       </div>
@@ -110,6 +113,9 @@ function ComplaintForm({ onSubmit }) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
+          minLength={3}
+          maxLength={2000}
+          placeholder="Problem detail me likhiye"
           rows={3}
           style={{ width: "100%", padding: "8px" }}
         />

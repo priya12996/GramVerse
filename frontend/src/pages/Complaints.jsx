@@ -42,7 +42,7 @@ function Complaints() {
   };
 
   return (
-    <div style={{ padding: "50px", maxWidth: "600px", margin: "auto" }}>
+    <div style={{ padding: "24px 16px", maxWidth: "600px", margin: "auto" }}>
       <h1>Complaints</h1>
 
       <ComplaintForm onSubmit={handleSubmit} />
@@ -53,7 +53,7 @@ function Complaints() {
       )}
       {!loading && !backendDown && message && <p>{message}</p>}
       {!loading && !backendDown && complaints.length === 0 && (
-        <p>No complaints yet.</p>
+        <p>No complaints yet — pehli complaint aap upar wale form se darj kar sakte hain.</p>
       )}
 
       {complaints.map((c) => (

@@ -2,11 +2,12 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.config.database import get_db
-from app.schemas.user_schema import OTPVerify, UserCreate, UserLogin
+from app.schemas.user_schema import OTPResend, OTPVerify, UserCreate, UserLogin
 from app.services.auth_service import (
     demo_login,
     login_user,
     register_user,
+    resend_otp,
     verify_user_otp,
 )
 from app.utils.rate_limit import rate_limit
@@ -39,3 +40,8 @@ def verify_otp(data: OTPVerify, db: Session = Depends(get_db)):
 @router.post("/demo-login", dependencies=[_demo_limit])
 def demo_login_route(db: Session = Depends(get_db)):
     return demo_login(db)
+
+
+@router.post("/resend-otp", dependencies=[_otp_limit])
+async def resend_otp_route(data: OTPResend, db: Session = Depends(get_db)):
+    return await resend_otp(data.email, db)

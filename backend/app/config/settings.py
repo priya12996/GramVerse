@@ -83,3 +83,35 @@ def demo_mode_enabled() -> bool:
 
 
 SEED_DEMO_DATA = os.getenv("SEED_DEMO_DATA", "true").lower() != "false"
+
+
+def demo_login_enabled() -> bool:
+    """Recruiter demo login, env-controlled separately from OTP demo mode.
+
+    DEMO_LOGIN_ENABLED=true/false wins; unset follows demo_mode_enabled().
+    Keep true for recruiters even after real SMTP + DEMO_MODE=false, or set
+    false to remove demo login entirely in production.
+    """
+    explicit = os.getenv("DEMO_LOGIN_ENABLED", "").strip().lower()
+    if explicit in {"true", "1", "yes"}:
+        return True
+    if explicit in {"false", "0", "no"}:
+        return False
+    return demo_mode_enabled()
+
+
+def sms_configured() -> bool:
+    """Mobile OTP needs a paid SMS provider account (Twilio/MSG91/Fast2SMS).
+
+    There is no free reliable SMS route. Until SMS_PROVIDER + its API key
+    env vars are set by the owner, mobile OTP is NOT live; email OTP is the
+    real route. See app/services/sms_service.py (plug-in point).
+    """
+    provider = os.getenv("SMS_PROVIDER", "").strip().lower()
+    if provider == "twilio":
+        return bool(os.getenv("TWILIO_ACCOUNT_SID") and os.getenv("TWILIO_AUTH_TOKEN") and os.getenv("TWILIO_FROM_NUMBER"))
+    if provider == "msg91":
+        return bool(os.getenv("MSG91_AUTH_KEY") and os.getenv("MSG91_TEMPLATE_ID"))
+    if provider == "fast2sms":
+        return bool(os.getenv("FAST2SMS_API_KEY"))
+    return False

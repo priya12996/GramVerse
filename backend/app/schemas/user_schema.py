@@ -44,6 +44,15 @@ class UserResponse(UserBase):
         from_attributes = True
 
 
+class OTPResend(BaseModel):
+    email: EmailStr
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value):
+        return value.strip().lower() if isinstance(value, str) else value
+
+
 class OTPVerify(BaseModel):
     email: EmailStr
     otp: str = Field(pattern=r"^\d{6}$")
