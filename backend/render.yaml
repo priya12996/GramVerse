@@ -30,8 +30,16 @@ services:
       # so this is only needed for a custom domain.
       - key: CORS_ORIGINS
         sync: false
-      # SMTP for real registration OTP. Leave unset to stay in labelled
-      # demo mode (demo login + on-screen demo OTP).
+      # Real registration OTP email. Preferred: Brevo HTTP API (HTTPS).
+      # Render FREE web services block outbound SMTP ports 25/465/587,
+      # so Gmail SMTP cannot work here; Brevo's free plan (300/day)
+      # works with one verified sender address, no domain needed.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      # SMTP fallback only (hosts that allow SMTP ports). Leave unset
+      # to stay in labelled demo mode (demo login + on-screen demo OTP).
       - key: SMTP_EMAIL
         sync: false
       - key: SMTP_APP_PASSWORD

@@ -1,5 +1,6 @@
 
 from datetime import datetime, timedelta, timezone
+import logging
 import secrets
 
 from sqlalchemy.orm import Session
@@ -13,8 +14,10 @@ from app.services.security import (
     verify_otp,
     verify_password,
 )
-from app.config.settings import demo_login_enabled, demo_mode_enabled, smtp_configured
+from app.config.settings import demo_login_enabled, demo_mode_enabled
 from app.services.email_service import send_otp_email
+
+logger = logging.getLogger("gramverse.auth")
 
 DEMO_EMAIL = "demo@example.com"
 DEMO_PASSWORD = "demo1234"  # public demo credential, labelled in UI/README
@@ -56,16 +59,16 @@ async def register_user(data, db: Session):
     db.commit()
     db.refresh(new_user)
 
-    # Demo mode: no SMTP configured -> return the OTP in the response,
-    # clearly labelled, so recruiters can complete signup. Never do this
-    # when real SMTP is configured (demo_mode_enabled() is then False
-    # unless DEMO_MODE=true was set explicitly).
-    if demo_mode_enabled() and not smtp_configured():
+    # Demo mode -> return the OTP in the response, clearly labelled, so
+    # signup can complete. demo_mode_enabled() is False once a real email
+    # route (Brevo API / SMTP) is configured, unless the owner explicitly
+    # set DEMO_MODE=true as a temporary fallback while email is broken.
+    if demo_mode_enabled():
         return {
             "status": "success",
             "demo_mode": True,
             "demo_otp": otp,
-            "message": "Demo mode (SMTP not configured): use the demo OTP shown to verify.",
+            "message": "Demo mode: use the demo OTP shown to verify.",
             "user": {
                 "id": new_user.id,
                 "name": new_user.name,
@@ -82,6 +85,7 @@ async def register_user(data, db: Session):
             otp=otp
         )
     except Exception as e:
+        logger.warning("Registration OTP email failed: %s", e)
         # Remove user if email could not be sent
         db.delete(new_user)
         db.commit()
@@ -239,11 +243,12 @@ async def resend_otp(email: str, db: Session):
     user.otp = hash_otp(otp)
     user.otp_expiry = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
     db.commit()
-    if demo_mode_enabled() and not smtp_configured():
+    if demo_mode_enabled():
         return {**generic, "demo_mode": True, "demo_otp": otp,
-                "message": "Demo mode (SMTP not configured): use the demo OTP shown to verify."}
+                "message": "Demo mode: use the demo OTP shown to verify."}
     try:
         await send_otp_email(recipient_email=user.email, otp=otp)
-    except Exception:
+    except Exception as e:
+        logger.warning("Resend OTP email failed: %s", e)
         return {"status": "error", "message": "OTP email could not be sent. Please try again."}
     return generic

@@ -3,7 +3,7 @@
 **Live demo:** 🟢 [gram-verse-iota.vercel.app](https://gram-verse-iota.vercel.app) _(frontend in demo mode; backend deploy pending — see steps below)_
 **Demo login:** open the Login page and click **“Login as demo user”**
 (seeded account `demo@example.com`), or register — in demo mode the OTP is
-shown on screen because no SMTP server is configured.
+shown on screen until a real email route (Brevo API) is configured.
 
 GramVerse is a village-services platform: interactive village map,
 infrastructure registry, complaints with rule-based AI triage, crop-health and
@@ -25,8 +25,8 @@ and a Community Hub (shared posts + task board) backed by the API.
                                               ┌──────────────────────────▼───────────────┐
                                               │  Database: Neon/Supabase Postgres        │
                                               │  (DATABASE_URL) — SQLite locally         │
-                                              │  SMTP (optional) for registration OTP;   │
-                                              │  demo mode auto-on when SMTP is absent   │
+                                              │  Brevo API (optional) for registration OTP;│
+                                              │  demo mode auto-on when email is absent  │
                                               └──────────────────────────────────────────┘
 ```
 
@@ -35,10 +35,11 @@ Open-Meteo weather (no keys needed).
 
 ## Features
 
-- **Auth** — register + email OTP verification (SMTP), login returns a signed
+- **Auth** — register + email OTP verification (Brevo HTTP API, SMTP
+  fallback), login returns a signed
   **JWT** (HS256, 24h expiry, secret from env); passwords are bcrypt-hashed,
   OTPs stored only as SHA-256 hashes, auth/OTP endpoints are rate-limited per
-  IP, and responses carry security headers. **Demo mode** when SMTP is not
+  IP, and responses carry security headers. **Demo mode** when email is not
   configured: registration returns a clearly-labelled demo OTP and
   `POST /auth/demo-login` signs in the seeded demo user.
 - **Seeded demo village** — on first start with an empty DB, sample village,
@@ -110,9 +111,18 @@ Everything code-side is ready (`render.yaml` at the repo root, CORS for
 3. Open the site → Login → **Login as demo user**: Community Hub should now
    say "Live from the GramVerse backend" instead of the demo-mode note.
 
-Optional later: set `SMTP_EMAIL` + `SMTP_APP_PASSWORD` (Gmail app password)
-on Render and `DEMO_MODE=false` for real OTP emails; add a custom domain to
-`CORS_ORIGINS` if the frontend moves off `*.vercel.app`.
+Optional later — real OTP emails: Render's **free tier blocks outbound
+SMTP ports (25/465/587)**, so Gmail SMTP cannot work there. Use the
+**Brevo HTTP API** instead (HTTPS, free 300 emails/day, one verified
+sender address is enough — no domain needed): create a free account at
+[brevo.com](https://www.brevo.com) with your sender email, verify that
+sender under **Settings → Senders, domains, IPs**, generate a key under
+**Settings → SMTP & API → API keys**, then set `BREVO_API_KEY` +
+`EMAIL_FROM` (the verified sender) on Render and `DEMO_MODE=false`.
+Until email delivery is verified, keep `DEMO_MODE=true` so registration
+falls back to the labelled on-screen demo OTP instead of failing.
+Add a custom domain to `CORS_ORIGINS` if the frontend moves off
+`*.vercel.app`.
 
 ### Database & migrations
 
@@ -143,8 +153,9 @@ for Neon's pooled endpoint (small pool, pre-ping, prepared statements off).
 | Frontend | `VITE_API_BASE_URL` | Backend base URL; unset = labelled demo mode |
 | Backend | `DATABASE_URL` | Postgres URL; unset = local SQLite |
 | Backend | `CORS_ORIGINS` | Extra comma-separated origins (localhost + `*.vercel.app` built in) |
-| Backend | `SMTP_EMAIL`, `SMTP_APP_PASSWORD`, `SMTP_HOST`, `SMTP_PORT` | OTP email; unset = demo mode |
-| Backend | `DEMO_MODE` | `true`/`false`; unset = on only when SMTP is absent |
+| Backend | `BREVO_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` | OTP email via Brevo HTTPS API (preferred; works on Render free) |
+| Backend | `SMTP_EMAIL`, `SMTP_APP_PASSWORD`, `SMTP_HOST`, `SMTP_PORT` | OTP email SMTP fallback (blocked on Render free); unset = demo mode |
+| Backend | `DEMO_MODE` | `true`/`false`; unset = on only when email is absent; `true` = temporary on-screen OTP fallback |
 | Backend | `SEED_DEMO_DATA` | Seed sample village when DB empty (default `true`) |
 | Backend | `JWT_SECRET` | JWT signing secret (Render generates it; unset = ephemeral per-process) |
 | Backend | `JWT_EXPIRE_MINUTES` | Login token lifetime (default `1440` = 24h) |

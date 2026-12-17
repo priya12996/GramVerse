@@ -69,17 +69,33 @@ def smtp_configured() -> bool:
     return email not in placeholders and password not in placeholders
 
 
-def demo_mode_enabled() -> bool:
-    """Demo login/OTP is on when SMTP is absent, or DEMO_MODE=true explicitly.
+def brevo_configured() -> bool:
+    """Brevo HTTP API email (HTTPS; works on Render free tier, unlike SMTP)."""
+    key = os.getenv("BREVO_API_KEY", "").strip()
+    sender = (os.getenv("EMAIL_FROM") or os.getenv("SMTP_EMAIL") or "").strip()
+    placeholders = {"", "your-email@example.com", "your-brevo-api-key"}
+    return key not in placeholders and sender not in placeholders
 
-    Set DEMO_MODE=false with real SMTP configured to disable it in production.
+
+def email_configured() -> bool:
+    """Any real OTP email route: Brevo API (preferred) or SMTP fallback."""
+    return brevo_configured() or smtp_configured()
+
+
+def demo_mode_enabled() -> bool:
+    """Demo OTP is on when no email route is configured, or DEMO_MODE=true.
+
+    DEMO_MODE=true explicitly keeps the on-screen demo OTP even if email
+    vars are set — useful as a temporary fallback while email delivery
+    is being fixed, so registration never hard-fails. Set DEMO_MODE=false
+    once real email delivery is verified to disable it in production.
     """
     explicit = os.getenv("DEMO_MODE", "").strip().lower()
     if explicit in {"true", "1", "yes"}:
         return True
     if explicit in {"false", "0", "no"}:
         return False
-    return not smtp_configured()
+    return not email_configured()
 
 
 SEED_DEMO_DATA = os.getenv("SEED_DEMO_DATA", "true").lower() != "false"
