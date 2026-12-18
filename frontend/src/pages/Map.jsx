@@ -73,6 +73,13 @@ const icons = {
 
 
 
+// SAMPLE / DEMO points only — these are NOT real places. They are shown
+// near Delhi purely to demo how village facilities would look on the map,
+// and every popup + the banner above the map label them as sample data.
+// Real villages come from the backend (/villages/) with their own
+// latitude/longitude and are drawn with the default 🏘️ marker.
+const SAMPLE_MAP_CENTER = [28.6142, 77.2092]; // Delhi (sample area)
+
 const villageObjects = [
   {
     id: 1,
@@ -341,7 +348,23 @@ function Map() {
 
   
 
-  const mapCenter = [28.6142, 77.2092];
+  // Centre on the first real registered village that has coordinates
+  // (from the backend). Only when no real village has coordinates do we
+  // fall back to the Delhi sample area, where the sample points live.
+  const villagesWithCoords = villages.filter(
+    (village) =>
+      Number.isFinite(Number(village.latitude)) &&
+      Number.isFinite(Number(village.longitude)) &&
+      Number(village.latitude) !== 0 &&
+      Number(village.longitude) !== 0
+  );
+
+  const mapCenter = villagesWithCoords.length
+    ? [
+        Number(villagesWithCoords[0].latitude),
+        Number(villagesWithCoords[0].longitude),
+      ]
+    : SAMPLE_MAP_CENTER;
 
 
   const getObjectEmoji = (type) => {
@@ -376,7 +399,28 @@ function Map() {
       </h1>
 
       <p style={{ color: "#555" }}>
-        Interactive digital twin of the village.
+        Registered villages real database se aate hain; baaki points
+        sample demo hain (neeche label dekhein).
+      </p>
+
+      <p
+        role="note"
+        style={{
+          padding: "10px 12px",
+          background: "#fffbeb",
+          border: "1px solid #f59e0b",
+          borderRadius: "8px",
+          color: "#92400e",
+          fontSize: "14px",
+          lineHeight: "1.5",
+        }}
+      >
+        📍 <strong>Sample data:</strong> emoji wale points
+        (🏠 🏫 🏥 💧 ⚡ 🌾 🏛️ 🚨) aur Road R-01 abhi{" "}
+        <strong>sample/demo data</strong> hain — ye real jagahen nahi
+        hain, sirf demo ke liye Delhi ke aas-paas dikhaye gaye hain.
+        🏘️ marker wale registered villages real database
+        (/villages/) se unke asli latitude/longitude par dikhte hain.
       </p>
 
 
@@ -576,8 +620,11 @@ function Map() {
         }}
       >
         <MapContainer
+          // Remount when the centre changes (e.g. once real villages
+          // load) so the map actually moves to the real village.
+          key={mapCenter.join(",")}
           center={mapCenter}
-          zoom={16}
+          zoom={villagesWithCoords.length ? 13 : 16}
           scrollWheelZoom={true}
           style={{
             width: "100%",
@@ -593,12 +640,12 @@ function Map() {
 
         
 
-          {villages.map((village) => {
-            const latitude =
-              Number(village.latitude) || mapCenter[0];
+          {villagesWithCoords.map((village) => {
+            // Only villages with real coordinates get a marker —
+            // never silently drop one on the Delhi sample centre.
+            const latitude = Number(village.latitude);
 
-            const longitude =
-              Number(village.longitude) || mapCenter[1];
+            const longitude = Number(village.longitude);
 
             return (
               <Marker
@@ -669,8 +716,20 @@ function Map() {
                     }}
                   >
                     {getObjectEmoji(object.type)}{" "}
-                    {object.name}
+                    Sample: {object.name}
                   </h3>
+
+                  <p
+                    style={{
+                      margin: "0 0 8px",
+                      color: "#92400e",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    ⚠️ Sample data — ye real jagah nahi hai, sirf
+                    demo point hai.
+                  </p>
 
                   {Object.entries(object.details).map(
                     ([key, value]) => (
@@ -724,8 +783,19 @@ function Map() {
             <Popup>
               <div style={{ minWidth: "200px" }}>
                 <h3 style={{ marginTop: 0 }}>
-                  🛣️ Road R-01
+                  🛣️ Sample: Road R-01
                 </h3>
+
+                <p
+                  style={{
+                    color: "#92400e",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                  }}
+                >
+                  ⚠️ Sample data — ye real road nahi hai, sirf demo
+                  point hai.
+                </p>
 
                 <p>
                   <strong>Condition:</strong> Good
@@ -811,7 +881,7 @@ function Map() {
               </p>
             )}
 
-            {village.latitude && village.longitude && (
+            {village.latitude && village.longitude ? (
               <p
                 style={{
                   margin: "0 0 8px",
@@ -820,6 +890,18 @@ function Map() {
                 }}
               >
                 📍 {village.latitude}, {village.longitude}
+              </p>
+            ) : (
+              <p
+                style={{
+                  margin: "0 0 8px",
+                  fontSize: "13px",
+                  color: "#92400e",
+                }}
+              >
+                📍 Location (latitude/longitude) abhi add nahi hai,
+                isliye ye village map par marker ke roop me nahi
+                dikh raha.
               </p>
             )}
 

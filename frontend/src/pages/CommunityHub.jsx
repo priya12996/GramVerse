@@ -47,6 +47,7 @@ export default function CommunityHub() {
   const [filter, setFilter] = useState("All");
   const [postTitle, setPostTitle] = useState("");
   const [postBody, setPostBody] = useState("");
+  const [postError, setPostError] = useState("");
 
   // Load shared tasks/posts from the backend; fall back to local/sample
   // data (clearly labelled) when the API is unreachable.
@@ -117,10 +118,27 @@ export default function CommunityHub() {
       });
       setPosts((current) => [created, ...(current || [])]);
       setOnline(true);
+      setPostError("");
       setPostTitle("");
       setPostBody("");
-    } catch { setOnline(false); }
+    } catch {
+      // Keep the typed text and the real posts on screen; only tell
+      // the user the post did not go through.
+      setPostError("Post nahi ho paya — aapka likha text yahi safe hai, dobara try karein.");
+    }
   }
+
+  // Village updates: real posts when the backend answered (even if the
+  // list is empty -> honest empty state); sample announcements only
+  // when the backend is unreachable, clearly labelled as sample.
+  const showSamplePosts = !loading && !online;
+  const showEmptyPosts = !loading && online && (!posts || posts.length === 0);
+  const visiblePosts = online && posts
+    ? posts.map((post) => ({
+        date: new Date(post.created_at).toLocaleDateString("en-IN", { month: "short", day: "numeric" }).toUpperCase(),
+        tag: (post.category || "Community").toUpperCase(), title: post.title, text: post.body, icon: "📣",
+      }))
+    : showSamplePosts ? announcements : [];
 
   return (
     <div className="community-page">
@@ -150,16 +168,15 @@ export default function CommunityHub() {
 
         <div className="community-columns">
           <section className="community-panel announcements-panel">
-            <div className="section-heading compact"><div><span className="eyebrow">WHAT'S HAPPENING</span><h2>Village updates</h2></div><span className="count-pill">{posts && posts.length ? posts.length : announcements.length} updates</span></div>
-            <div className="announcement-list">{(posts && posts.length ? posts.map((post) => ({
-              date: new Date(post.created_at).toLocaleDateString("en-IN", { month: "short", day: "numeric" }).toUpperCase(),
-              tag: (post.category || "Community").toUpperCase(), title: post.title, text: post.body, icon: "📣",
-            })) : announcements).map((item) => <article className="announcement-item" key={item.title + item.date}><div className="announcement-date">{item.date.split(" ")[0]}<strong>{item.date.split(" ")[1]}</strong></div><div className="announcement-body"><span className="announcement-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.text}</p></div><span className="announcement-icon">{item.icon}</span></article>)}</div>
+            <div className="section-heading compact"><div><span className="eyebrow">WHAT'S HAPPENING</span><h2>Village updates</h2></div><span className="count-pill">{visiblePosts.length} updates</span></div>
+            {showSamplePosts && <p className="demo-note">⚠️ Sample announcements — backend unreachable hai, ye demo updates hain, real village updates nahi.</p>}
+            <div className="announcement-list">{loading ? <p className="empty-tasks">Loading village updates…</p> : showEmptyPosts ? <p className="empty-tasks">Abhi koi village update nahi hai — pehla update aap neeche wale form se post karein.</p> : visiblePosts.map((item) => <article className="announcement-item" key={item.title + item.date}><div className="announcement-date">{item.date.split(" ")[0]}<strong>{item.date.split(" ")[1]}</strong></div><div className="announcement-body"><span className="announcement-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.text}</p></div><span className="announcement-icon">{item.icon}</span></article>)}</div>
             <form className="task-form" onSubmit={addPost}>
               <label htmlFor="post-title">Post a village update</label>
               <input id="post-title" value={postTitle} onChange={(e) => setPostTitle(e.target.value)} placeholder="Update title" maxLength={200} />
               <input value={postBody} onChange={(e) => setPostBody(e.target.value)} placeholder="What should villagers know?" maxLength={500} aria-label="Update details" />
               <div className="task-form-row"><button type="submit" disabled={!postTitle.trim() || !postBody.trim()}>Post update +</button></div>
+              {postError && <p className="demo-note" role="alert">{postError}</p>}
             </form>
             <p className="demo-note">{loading ? "Connecting to the GramVerse backend… (first load can take a while if the server is waking up)" : online ? "Live from the GramVerse backend — posts are shared with everyone." : "Backend unreachable (demo mode): showing sample announcements."}</p>
           </section>

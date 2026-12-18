@@ -38,6 +38,9 @@ function Complaints() {
     } catch (error) {
       console.error(error);
       setMessage(error.message || "Failed to submit complaint.");
+      // Rethrow so ComplaintForm knows the submit failed and keeps
+      // the user's typed text instead of clearing the form.
+      throw error;
     }
   };
 

@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+// SAMPLE announcements only. There is no announcements endpoint on the
+// backend yet, so these demo notices are labelled "Sample" everywhere
+// they appear, and notices a user adds here live only in this browser
+// session (they are not saved to the backend).
 const initialAnnouncements = [
   {
     id: 1,
@@ -9,6 +13,7 @@ const initialAnnouncements = [
     category: "Water",
     priority: "Important",
     date: "12 Sep 2026",
+    sample: true,
   },
   {
     id: 2,
@@ -18,6 +23,7 @@ const initialAnnouncements = [
     category: "Panchayat",
     priority: "Normal",
     date: "18 Sep 2026",
+    sample: true,
   },
   {
     id: 3,
@@ -27,6 +33,7 @@ const initialAnnouncements = [
     category: "Health",
     priority: "Important",
     date: "20 Sep 2026",
+    sample: true,
   },
 ];
 
@@ -133,6 +140,14 @@ export default function AnnouncementBoard() {
         </button>
       </div>
 
+      <p role="note" style={styles.sampleNote}>
+        📢 <strong>Sample announcements:</strong> neeche diye gaye
+        notices demo/sample hain — ye real panchayat notices nahi
+        hain. "+ Add Notice" se jo notice aap add karenge wo abhi
+        sirf is browser session me dikhega (backend par save nahi
+        hota).
+      </p>
+
       {showForm && (
         <form onSubmit={handleSubmit} style={styles.form}>
           <h3 style={styles.formTitle}>Create Announcement</h3>
@@ -230,6 +245,10 @@ export default function AnnouncementBoard() {
                   </h3>
 
                   <div style={styles.meta}>
+                    {announcement.sample && (
+                      <span style={styles.sampleChip}>Sample</span>
+                    )}
+
                     <span style={styles.category}>
                       {announcement.category}
                     </span>
@@ -311,6 +330,27 @@ const styles = {
     borderRadius: "8px",
     cursor: "pointer",
     fontWeight: "600",
+  },
+
+  sampleNote: {
+    padding: "10px 12px",
+    background: "#fffbeb",
+    border: "1px solid #f59e0b",
+    borderRadius: "8px",
+    color: "#92400e",
+    fontSize: "13px",
+    lineHeight: "1.5",
+    margin: "0 0 16px",
+  },
+
+  sampleChip: {
+    background: "#fef3c7",
+    color: "#92400e",
+    border: "1px solid #f59e0b",
+    padding: "4px 8px",
+    borderRadius: "6px",
+    fontSize: "12px",
+    fontWeight: "700",
   },
 
   form: {

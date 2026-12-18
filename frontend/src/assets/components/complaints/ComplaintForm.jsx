@@ -68,7 +68,6 @@
 //       </div>
 
 //       <button type="submit">Submit Complaint</button>
-//     </form>
 //   );
 // }
 
@@ -80,13 +79,28 @@ function ComplaintForm({ onSubmit }) {
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("road");
   const [location, setLocation] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onSubmit({ title, description, category, location });
-    setTitle("");
-    setDescription("");
-    setLocation("");
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      // Wait for the parent/backend result. The typed text is cleared
+      // ONLY after a successful submit — if it fails, everything the
+      // user wrote stays in the form so they can simply retry.
+      await onSubmit({ title, description, category, location });
+      setTitle("");
+      setDescription("");
+      setLocation("");
+    } catch {
+      setSubmitError(
+        "Complaint submit nahi ho payi — aapka likha text yahi safe hai, dobara try karein."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -148,7 +162,15 @@ function ComplaintForm({ onSubmit }) {
         />
       </div>
 
-      <button type="submit">Submit Complaint</button>
+      {submitError && (
+        <p role="alert" style={{ color: "#b91c1c" }}>
+          {submitError}
+        </p>
+      )}
+
+      <button type="submit" disabled={submitting}>
+        {submitting ? "Submitting…" : "Submit Complaint"}
+      </button>
     </form>
   );
 }
