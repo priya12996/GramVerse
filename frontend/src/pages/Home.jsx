@@ -180,14 +180,6 @@ function Home() {
                 </div>
               </div>
 
-              <div className="hero-stat">
-                <span>⚡</span>
-                <div>
-                  <strong>Electricity</strong>
-                  <small>Risk Monitoring</small>
-                </div>
-              </div>
-
             </div>
 
           </div>
