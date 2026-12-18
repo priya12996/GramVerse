@@ -252,3 +252,40 @@ async def resend_otp(email: str, db: Session):
         logger.warning("Resend OTP email failed: %s", e)
         return {"status": "error", "message": "OTP email could not be sent. Please try again."}
     return generic
+
+
+async def request_password_reset(email: str, db: Session):
+    """Email a 6-digit reset OTP. Generic response (no email enumeration)."""
+    generic = {"status": "success",
+               "message": "Agar ye email registered hai to password reset OTP bhej diya gaya hai."}
+    user = db.query(User).filter(User.email == email).first()
+    if not user or not user.is_verified:
+        return generic
+    otp = generate_otp()
+    user.reset_otp = hash_otp(otp)
+    user.reset_otp_expiry = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
+    db.commit()
+    if demo_mode_enabled():
+        return {**generic, "demo_mode": True, "demo_otp": otp,
+                "message": "Demo mode: use the demo OTP shown to reset."}
+    try:
+        await send_otp_email(recipient_email=user.email, otp=otp)
+    except Exception as e:
+        logger.warning("Password reset OTP email failed: %s", e)
+        return {"status": "error", "message": "OTP email could not be sent. Please try again."}
+    return generic
+
+
+def confirm_password_reset(email: str, otp: str, new_password: str, db: Session):
+    user = db.query(User).filter(User.email == email).first()
+    if not user or not user.reset_otp or not user.reset_otp_expiry:
+        return {"status": "error", "message": "Invalid or expired OTP. Please request a new one."}
+    if datetime.now(timezone.utc) > datetime.fromisoformat(user.reset_otp_expiry):
+        return {"status": "error", "message": "OTP has expired. Please request a new one."}
+    if not verify_otp(otp, user.reset_otp):
+        return {"status": "error", "message": "Invalid OTP"}
+    user.password = hash_password(new_password)
+    user.reset_otp = None
+    user.reset_otp_expiry = None
+    db.commit()
+    return {"status": "success", "message": "Password reset ho gaya. Ab naye password se login karein."}

@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.config.database import get_db
+from app.deps import ADMIN_ROLES, get_current_user, require_roles
 
 from app.schemas.infrastructure_schema import (
     InfrastructureCreate,
@@ -30,7 +31,8 @@ router = APIRouter(
 
 @router.post(
     "/",
-    response_model=InfrastructureResponse
+    response_model=InfrastructureResponse,
+    dependencies=[Depends(get_current_user)],
 )
 def add_infrastructure(
     data: InfrastructureCreate,
@@ -103,7 +105,8 @@ def retrieve_infrastructure(
 
 @router.put(
     "/{infrastructure_id}",
-    response_model=InfrastructureResponse
+    response_model=InfrastructureResponse,
+    dependencies=[Depends(require_roles(*ADMIN_ROLES))],
 )
 def edit_infrastructure(
     infrastructure_id: int,
@@ -129,7 +132,7 @@ def edit_infrastructure(
 # DELETE INFRASTRUCTURE
 # ==================================================
 
-@router.delete("/{infrastructure_id}")
+@router.delete("/{infrastructure_id}", dependencies=[Depends(require_roles(*ADMIN_ROLES))])
 def remove_infrastructure(
     infrastructure_id: int,
     db: Session = Depends(get_db)

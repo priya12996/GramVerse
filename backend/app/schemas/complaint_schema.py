@@ -9,6 +9,8 @@ class ComplaintBase(BaseModel):
     description: str = Field(min_length=3, max_length=2000)
     category: str = Field(min_length=1, max_length=50)
     location: Optional[str] = Field(default=None, max_length=200)
+    latitude: Optional[float] = Field(default=None, ge=-90, le=90)
+    longitude: Optional[float] = Field(default=None, ge=-180, le=180)
 
 
 class ComplaintCreate(ComplaintBase):
@@ -24,6 +26,16 @@ class ComplaintResponse(ComplaintBase):
     severity: Optional[int] = None
     suggested_action: Optional[str] = None
     ai_reason: Optional[str] = None
+    status_note: Optional[str] = None
+    updated_at: Optional[datetime] = None
 
     class Config:
         from_attributes = True
+
+
+COMPLAINT_STATUSES = ("pending", "in_progress", "resolved", "rejected")
+
+
+class ComplaintStatusUpdate(BaseModel):
+    status: str = Field(pattern="^(pending|in_progress|resolved|rejected)$")
+    status_note: Optional[str] = Field(default=None, max_length=500)

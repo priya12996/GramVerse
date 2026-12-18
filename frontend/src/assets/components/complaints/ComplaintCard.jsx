@@ -48,6 +48,15 @@ function ComplaintCard({ complaint }) {
             <span>Location: {complaint.location}</span>
           </>
         )}
+        {complaint.latitude != null && complaint.longitude != null && (
+          <>
+            {" · "}
+            <a href="/map">📍 Map par dekhein</a>
+          </>
+        )}
+        {complaint.status_note && (
+          <p style={{ margin: "8px 0 0" }}>Panchayat note: {complaint.status_note}</p>
+        )}
       </div>
     </div>
   );

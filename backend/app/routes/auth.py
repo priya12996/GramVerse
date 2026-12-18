@@ -2,11 +2,16 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.config.database import get_db
-from app.schemas.user_schema import OTPResend, OTPVerify, UserCreate, UserLogin
+from app.schemas.user_schema import (
+    OTPResend, OTPVerify, PasswordResetConfirm, PasswordResetRequest,
+    UserCreate, UserLogin,
+)
 from app.services.auth_service import (
+    confirm_password_reset,
     demo_login,
     login_user,
     register_user,
+    request_password_reset,
     resend_otp,
     verify_user_otp,
 )
@@ -45,3 +50,13 @@ def demo_login_route(db: Session = Depends(get_db)):
 @router.post("/resend-otp", dependencies=[_otp_limit])
 async def resend_otp_route(data: OTPResend, db: Session = Depends(get_db)):
     return await resend_otp(data.email, db)
+
+
+@router.post("/forgot-password", dependencies=[_otp_limit])
+async def forgot_password(data: PasswordResetRequest, db: Session = Depends(get_db)):
+    return await request_password_reset(data.email, db)
+
+
+@router.post("/reset-password", dependencies=[_otp_limit])
+def reset_password(data: PasswordResetConfirm, db: Session = Depends(get_db)):
+    return confirm_password_reset(data.email, data.otp, data.new_password, db)

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, DateTime
+from sqlalchemy import Column, Float, Integer, String, Text, DateTime
 from sqlalchemy.sql import func
 from app.config.database import Base
 
@@ -15,6 +15,14 @@ class Complaint(Base):
     status = Column(String(50), default="pending")
 
     location = Column(String(255), nullable=True)
+    # Real coordinates (browser geolocation or village centre) so the
+    # complaint shows as a marker on the village map.
+    latitude = Column(Float, nullable=True)
+    longitude = Column(Float, nullable=True)
+    # Latest note from panchayat/admin when status changes.
+    status_note = Column(Text, nullable=True)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(),
+                        onupdate=func.now())
 
     user_id = Column(Integer, nullable=True)
 

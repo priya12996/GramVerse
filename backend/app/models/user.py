@@ -17,4 +17,7 @@ class User(Base):
     otp = Column(String(128), nullable=True)  # SHA-256 hash, never plaintext
     otp_expiry = Column(String(50), nullable=True)
     is_verified = Column(Boolean, default=False)
+    # Password-reset OTP (separate from signup OTP), hash only.
+    reset_otp = Column(String(128), nullable=True)
+    reset_otp_expiry = Column(String(50), nullable=True)
 

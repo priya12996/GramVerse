@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.config.database import get_db
+from app.deps import ADMIN_ROLES, get_current_user, require_roles
 
 from app.schemas.village_schema import VillageCreate, VillageResponse
 
@@ -18,7 +19,7 @@ from app.services.village_service import (
 router = APIRouter(prefix="/villages", tags=["Villages"])
 
 
-@router.post("/", response_model=VillageResponse)
+@router.post("/", response_model=VillageResponse, dependencies=[Depends(get_current_user)])
 def add_village(
     data: VillageCreate,
     db: Session = Depends(get_db)
@@ -50,7 +51,7 @@ def retrieve_village(
     return village
 
 
-@router.put("/{village_id}", response_model=VillageResponse)
+@router.put("/{village_id}", response_model=VillageResponse, dependencies=[Depends(require_roles(*ADMIN_ROLES))])
 def edit_village(
     village_id: int,
     data: VillageCreate,
@@ -67,7 +68,7 @@ def edit_village(
     return village
 
 
-@router.delete("/{village_id}")
+@router.delete("/{village_id}", dependencies=[Depends(require_roles(*ADMIN_ROLES))])
 def remove_village(
     village_id: int,
     db: Session = Depends(get_db)

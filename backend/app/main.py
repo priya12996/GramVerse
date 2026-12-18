@@ -51,6 +51,31 @@ logger = logging.getLogger("gramverse")
 # migrations instead of relying on this. See README "Database & migrations".
 Base.metadata.create_all(bind=engine)
 
+# Lightweight column migration for existing DBs (create_all never alters):
+# adds new nullable columns if missing. Works on Postgres and SQLite.
+def _ensure_columns():
+    from sqlalchemy import inspect as _inspect
+    wanted = {
+        "complaints": {"latitude": "FLOAT", "longitude": "FLOAT",
+                       "status_note": "TEXT", "updated_at": "TIMESTAMP"},
+        "users": {"reset_otp": "VARCHAR(128)", "reset_otp_expiry": "VARCHAR(50)"},
+    }
+    insp = _inspect(engine)
+    with engine.begin() as conn:
+        for table, cols in wanted.items():
+            if not insp.has_table(table):
+                continue
+            existing = {c["name"] for c in insp.get_columns(table)}
+            for name, ddl in cols.items():
+                if name not in existing:
+                    conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))
+                    logger.info("Added column %s.%s", table, name)
+
+try:
+    _ensure_columns()
+except Exception:
+    logger.exception("Column migration failed; continuing")
+
 if SEED_DEMO_DATA:
     try:
         from app.services.seed_service import seed_demo_data

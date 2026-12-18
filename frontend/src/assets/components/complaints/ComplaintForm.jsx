@@ -79,6 +79,8 @@ function ComplaintForm({ onSubmit }) {
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("road");
   const [location, setLocation] = useState("");
+  const [coords, setCoords] = useState(null);
+  const [locMsg, setLocMsg] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
@@ -90,7 +92,8 @@ function ComplaintForm({ onSubmit }) {
       // Wait for the parent/backend result. The typed text is cleared
       // ONLY after a successful submit — if it fails, everything the
       // user wrote stays in the form so they can simply retry.
-      await onSubmit({ title, description, category, location });
+      await onSubmit({ title, description, category, location,
+        latitude: coords?.latitude ?? null, longitude: coords?.longitude ?? null });
       setTitle("");
       setDescription("");
       setLocation("");
@@ -167,6 +170,19 @@ function ComplaintForm({ onSubmit }) {
           {submitError}
         </p>
       )}
+
+      <div style={{ marginBottom: "12px" }}>
+        <button type="button" onClick={() => {
+          if (!navigator.geolocation) { setLocMsg("Is device par location available nahi hai."); return; }
+          setLocMsg("Location le rahe hain…");
+          navigator.geolocation.getCurrentPosition(
+            (pos) => { setCoords({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
+                       setLocMsg("📍 Location mil gayi — complaint map par dikhegi."); },
+            () => setLocMsg("Location nahi mili — bina location ke bhi complaint bhej sakte hain."),
+            { timeout: 10000 });
+        }}>📍 Meri location lagao (map ke liye)</button>
+        {locMsg && <p style={{ margin: "6px 0" }}>{locMsg}</p>}
+      </div>
 
       <button type="submit" disabled={submitting}>
         {submitting ? "Submitting…" : "Submit Complaint"}

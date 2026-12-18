@@ -43,3 +43,11 @@ export async function demoLogin() {
     };
   }
 }
+
+export function forgotPassword(email) {
+  return post("/auth/forgot-password", { email });
+}
+
+export function resetPassword(email, otp, newPassword) {
+  return post("/auth/reset-password", { email, otp, new_password: newPassword });
+}

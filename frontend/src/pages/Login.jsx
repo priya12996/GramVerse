@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { loginUser, demoLogin } from "../services/authService";
+import { loginUser, demoLogin, forgotPassword, resetPassword } from "../services/authService";
 import { useAuth } from "../hooks/useAuth";
 
 function Login() {
@@ -8,6 +8,9 @@ function Login() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showReset, setShowReset] = useState(false);
+  const [resetOtp, setResetOtp] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const navigate = useNavigate();
   const { login } = useAuth();
 
@@ -76,6 +79,35 @@ function Login() {
         </p>
         <button type="button" onClick={handleDemoLogin} disabled={busy}>{busy ? "Please wait…" : "Login as demo user"}</button>
       </div>
+
+      <p style={{ marginTop: "16px" }}>
+        <button type="button" onClick={() => setShowReset(!showReset)}>
+          Password bhool gaye?
+        </button>
+      </p>
+      {showReset && (
+        <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+          <p>Upar wale email par reset OTP bhejenge.</p>
+          <button type="button" disabled={busy || !email} onClick={async () => {
+            setBusy(true);
+            try { const d = await forgotPassword(email);
+              setMessage(d.demo_otp ? `Demo OTP: ${d.demo_otp}` : d.message);
+            } catch (e) { setMessage(e.message); } finally { setBusy(false); }
+          }}>OTP bhejo</button>
+          <div style={{ marginTop: "12px" }}>
+            <input placeholder="6-digit OTP" value={resetOtp}
+              onChange={(e) => setResetOtp(e.target.value)} style={{ width: "100%", padding: "10px", marginBottom: "8px" }} />
+            <input type="password" placeholder="Naya password (min 8)" value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)} style={{ width: "100%", padding: "10px", marginBottom: "8px" }} />
+            <button type="button" disabled={busy} onClick={async () => {
+              setBusy(true);
+              try { const d = await resetPassword(email, resetOtp, newPassword);
+                setMessage(d.message); if (d.status === "success") setShowReset(false);
+              } catch (e) { setMessage(e.message); } finally { setBusy(false); }
+            }}>Password reset karo</button>
+          </div>
+        </div>
+      )}
 
       {message && <p style={{ marginTop: "20px" }}>{message}</p>}
       <p>Don't have an account? <Link to="/register">Register</Link></p>

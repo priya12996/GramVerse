@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getComplaints, createComplaint } from "../services/complaintService";
+import { getComplaints, createComplaint, getMyComplaints } from "../services/complaintService";
 import ComplaintForm from "../assets/components/complaints/ComplaintForm";
 import ComplaintCard from "../assets/components/complaints/ComplaintCard";
 
@@ -8,6 +8,7 @@ function Complaints() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [backendDown, setBackendDown] = useState(false);
+  const [mine, setMine] = useState(null);
 
   const loadComplaints = async () => {
     setLoading(true);
@@ -28,6 +29,9 @@ function Complaints() {
 
   useEffect(() => {
     loadComplaints();
+    if (localStorage.getItem("access_token")) {
+      getMyComplaints().then(setMine).catch(() => setMine(null));
+    }
   }, []);
 
   const handleSubmit = async (formData) => {
@@ -59,6 +63,15 @@ function Complaints() {
         <p>No complaints yet — pehli complaint aap upar wale form se darj kar sakte hain.</p>
       )}
 
+      {mine && mine.length > 0 && (
+        <>
+          <h2>Meri complaints — status</h2>
+          {mine.map((c) => (
+            <ComplaintCard key={`mine-${c.id}`} complaint={c} />
+          ))}
+          <h2>Sab complaints</h2>
+        </>
+      )}
       {complaints.map((c) => (
         <ComplaintCard key={c.id} complaint={c} />
       ))}
