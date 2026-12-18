@@ -38,6 +38,7 @@ from app.routes import (
     crop,
     electricity,
     infrastructure as infrastructure_routes,
+    map_places,
     village as village_routes,
     water,
 )
@@ -166,6 +167,7 @@ app.include_router(electricity.router)
 app.include_router(analytics.router)
 app.include_router(infrastructure_routes.router)
 app.include_router(community_routes.router)
+app.include_router(map_places.router)
 
 
 @app.get("/")

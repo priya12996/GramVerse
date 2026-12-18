@@ -6,7 +6,6 @@ import {
   TileLayer,
   Marker,
   Popup,
-  CircleMarker,
 } from "react-leaflet";
 
 import L from "leaflet";
@@ -19,6 +18,8 @@ import {
 } from "../services/villageService";
 
 import { useAuth } from "../hooks/useAuth";
+import { getNearbyPlaces } from "../services/mapService";
+import { getComplaints } from "../services/complaintService";
 
 
 delete L.Icon.Default.prototype._getIconUrl;
@@ -69,141 +70,39 @@ const icons = {
   agriculture: createEmojiIcon("🌾"),
   panchayat: createEmojiIcon("🏛️"),
   complaint: createEmojiIcon("🚨"),
+  road: createEmojiIcon("🛣️"),
 };
 
 
 
-// SAMPLE / DEMO points only — these are NOT real places. They are shown
-// near Delhi purely to demo how village facilities would look on the map,
-// and every popup + the banner above the map label them as sample data.
-// Real villages come from the backend (/villages/) with their own
-// latitude/longitude and are drawn with the default 🏘️ marker.
-const SAMPLE_MAP_CENTER = [28.6142, 77.2092]; // Delhi (sample area)
+// Real places near the registered village come from OpenStreetMap
+// (backend /map/places, with a direct-OSM fallback in mapService).
+// There are NO sample/invented facility points on this map anymore:
+// a category with no OSM data near the village simply shows nothing.
+const FALLBACK_CENTER = [29.372, 78.135]; // Bijnor, UP (registered village area)
 
-const villageObjects = [
-  {
-    id: 1,
-    type: "house",
-    name: "House #101",
-    lat: 28.6142,
-    lng: 77.2092,
-    details: {
-      owner: "Village Resident",
-      members: 5,
-      status: "Normal",
-    },
-  },
+const CATEGORY_LABELS = {
+  house: "🏠 Settlements",
+  road: "🛣️ Roads",
+  school: "🏫 Schools",
+  hospital: "🏥 Hospitals",
+  water: "💧 Water",
+  electricity: "⚡ Electricity",
+  agriculture: "🌾 Agriculture",
+  panchayat: "🏛️ Panchayat / Govt",
+  complaint: "🚨 Complaints",
+};
 
-  {
-    id: 2,
-    type: "house",
-    name: "House #102",
-    lat: 28.6137,
-    lng: 77.2085,
-    details: {
-      owner: "Village Resident",
-      members: 4,
-      status: "Normal",
-    },
-  },
-
-  {
-    id: 3,
-    type: "school",
-    name: "Government Primary School",
-    lat: 28.6148,
-    lng: 77.2098,
-    details: {
-      type: "Government School",
-      students: 180,
-      teachers: 8,
-      status: "Operational",
-    },
-  },
-
-  {
-    id: 4,
-    type: "hospital",
-    name: "Primary Health Centre",
-    lat: 28.6132,
-    lng: 77.2105,
-    details: {
-      type: "Government PHC",
-      doctors: 2,
-      beds: 10,
-      status: "Operational",
-    },
-  },
-
-  {
-    id: 5,
-    type: "water",
-    name: "Water Tank #01",
-    lat: 28.6152,
-    lng: 77.2088,
-    details: {
-      capacity: "10,000 L",
-      currentLevel: "72%",
-      lastRefilled: "2 days ago",
-      status: "Good",
-    },
-  },
-
-  {
-    id: 6,
-    type: "electricity",
-    name: "Electric Pole #01",
-    lat: 28.6140,
-    lng: 77.2078,
-    details: {
-      voltage: "230 V",
-      condition: "Good",
-      lastInspection: "15 days ago",
-      status: "Operational",
-    },
-  },
-
-  {
-    id: 7,
-    type: "agriculture",
-    name: "Agricultural Field #01",
-    lat: 28.6125,
-    lng: 77.2070,
-    details: {
-      crop: "Wheat",
-      area: "2.5 acres",
-      health: "Healthy",
-      irrigation: "Available",
-    },
-  },
-
-  {
-    id: 8,
-    type: "panchayat",
-    name: "Gram Panchayat Office",
-    lat: 28.6150,
-    lng: 77.2110,
-    details: {
-      type: "Village Panchayat",
-      services: "Public Services",
-      status: "Open",
-    },
-  },
-
-  {
-    id: 9,
-    type: "complaint",
-    name: "Broken Handpump Complaint",
-    lat: 28.6138,
-    lng: 77.2100,
-    details: {
-      category: "Water",
-      priority: "High",
-      status: "Pending",
-      reportedBy: "Citizen",
-    },
-  },
-];
+const FALLBACK_NAMES = {
+  house: "Settlement (OSM me naam nahi hai)",
+  school: "School (OSM me naam nahi hai)",
+  hospital: "Health facility (OSM me naam nahi hai)",
+  water: "Water point (OSM me naam nahi hai)",
+  electricity: "Electricity facility (OSM me naam nahi hai)",
+  agriculture: "Agricultural land (OSM me naam nahi hai)",
+  panchayat: "Government office (OSM me naam nahi hai)",
+  road: "Road (OSM me naam nahi hai)",
+};
 
 
 
@@ -211,6 +110,9 @@ function Map() {
   const [villages, setVillages] = useState([]);
   const [message, setMessage] = useState("");
   const [showForm, setShowForm] = useState(false);
+  const [places, setPlaces] = useState([]);
+  const [placesState, setPlacesState] = useState("idle"); // idle|loading|ready|error
+  const [complaints, setComplaints] = useState([]);
 
   const { user } = useAuth();
 
@@ -349,8 +251,7 @@ function Map() {
   
 
   // Centre on the first real registered village that has coordinates
-  // (from the backend). Only when no real village has coordinates do we
-  // fall back to the Delhi sample area, where the sample points live.
+  // (from the backend); nearby real places are fetched around it.
   const villagesWithCoords = villages.filter(
     (village) =>
       Number.isFinite(Number(village.latitude)) &&
@@ -364,7 +265,7 @@ function Map() {
         Number(villagesWithCoords[0].latitude),
         Number(villagesWithCoords[0].longitude),
       ]
-    : SAMPLE_MAP_CENTER;
+    : FALLBACK_CENTER;
 
 
   const getObjectEmoji = (type) => {
@@ -377,11 +278,63 @@ function Map() {
       agriculture: "🌾",
       panchayat: "🏛️",
       complaint: "🚨",
+      road: "🛣️",
     };
 
     return emojiMap[type] || "📍";
   };
 
+
+  const centerLat = mapCenter[0];
+  const centerLng = mapCenter[1];
+
+  useEffect(() => {
+    let isMounted = true;
+    setPlacesState("loading");
+    getNearbyPlaces(centerLat, centerLng, 5)
+      .then((data) => {
+        if (!isMounted) return;
+        setPlaces(data);
+        setPlacesState("ready");
+      })
+      .catch(() => {
+        if (!isMounted) return;
+        setPlaces([]);
+        setPlacesState("error");
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [centerLat, centerLng]);
+
+  useEffect(() => {
+    let isMounted = true;
+    getComplaints()
+      .then((data) => {
+        if (isMounted) setComplaints(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        if (isMounted) setComplaints([]);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Complaint markers only when a complaint actually has coordinates
+  // in the database — never invent a location for one.
+  const complaintsWithCoords = complaints.filter(
+    (c) =>
+      Number.isFinite(Number(c.latitude)) &&
+      Number.isFinite(Number(c.longitude)) &&
+      Number(c.latitude) !== 0 &&
+      Number(c.longitude) !== 0
+  );
+
+  const categoryCounts = places.reduce((acc, place) => {
+    acc[place.category] = (acc[place.category] || 0) + 1;
+    return acc;
+  }, {});
 
   return (
     <div
@@ -399,28 +352,37 @@ function Map() {
       </h1>
 
       <p style={{ color: "#555" }}>
-        Registered villages real database se aate hain; baaki points
-        sample demo hain (neeche label dekhein).
+        Registered village ke aas-paas ki asli jagahen — schools,
+        hospitals, roads, paani, bijli — OpenStreetMap ke real data se.
       </p>
 
       <p
         role="note"
         style={{
           padding: "10px 12px",
-          background: "#fffbeb",
-          border: "1px solid #f59e0b",
+          background: placesState === "error" ? "#fef2f2" : "#ecfdf5",
+          border: `1px solid ${placesState === "error" ? "#f87171" : "#10b981"}`,
           borderRadius: "8px",
-          color: "#92400e",
+          color: placesState === "error" ? "#991b1b" : "#065f46",
           fontSize: "14px",
           lineHeight: "1.5",
         }}
       >
-        📍 <strong>Sample data:</strong> emoji wale points
-        (🏠 🏫 🏥 💧 ⚡ 🌾 🏛️ 🚨) aur Road R-01 abhi{" "}
-        <strong>sample/demo data</strong> hain — ye real jagahen nahi
-        hain, sirf demo ke liye Delhi ke aas-paas dikhaye gaye hain.
-        🏘️ marker wale registered villages real database
-        (/villages/) se unke asli latitude/longitude par dikhte hain.
+        {placesState === "loading" &&
+          "📍 OpenStreetMap se aas-paas ki real jagahen load ho rahi hain…"}
+        {placesState === "ready" && (
+          <>
+            📍 <strong>OpenStreetMap se real data:</strong> village ke 5 km
+            ke andar <strong>{places.length} asli jagahen</strong> mili
+            hain. Kisi category me data na mile to woh khaali dikhegi —
+            nakli point nahi banaya jata.{" "}
+            {complaints.length > 0 &&
+              complaintsWithCoords.length === 0 &&
+              `Database me ${complaints.length} complaints hain, lekin unke coordinates saved nahi hain, isliye complaint markers map par nahi dikh rahe.`}
+          </>
+        )}
+        {placesState === "error" &&
+          "⚠️ OpenStreetMap se real data abhi load nahi ho paaya. Map par sirf registered village dikh raha hai — sample points nahi dikhaye jate. Thodi der baad page refresh karein."}
       </p>
 
 
@@ -436,15 +398,14 @@ function Map() {
           background: "#fafafa",
         }}
       >
-        <span>🏠 Houses</span>
-        <span>🛣️ Roads</span>
-        <span>🏫 Schools</span>
-        <span>🏥 Hospitals</span>
-        <span>💧 Water</span>
-        <span>⚡ Electricity</span>
-        <span>🌾 Agriculture</span>
-        <span>🏛️ Panchayat</span>
-        <span>🚨 Complaints</span>
+        {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
+          <span key={key}>
+            {label}
+            {key === "complaint"
+              ? ` (${complaintsWithCoords.length})`
+              : ` (${categoryCounts[key] || 0})`}
+          </span>
+        ))}
       </div>
 
 
@@ -624,7 +585,7 @@ function Map() {
           // load) so the map actually moves to the real village.
           key={mapCenter.join(",")}
           center={mapCenter}
-          zoom={villagesWithCoords.length ? 13 : 16}
+          zoom={13}
           scrollWheelZoom={true}
           style={{
             width: "100%",
@@ -697,125 +658,71 @@ function Map() {
             );
           })}
 
-                   {villageObjects.map((object) => (
+          {places.map((place, index) => (
             <Marker
-              key={`${object.type}-${object.id}`}
-              position={[object.lat, object.lng]}
-              icon={icons[object.type]}
+              key={`${place.category}-${place.name || "unnamed"}-${index}`}
+              position={[place.latitude, place.longitude]}
+              icon={icons[place.category] || icons.house}
             >
               <Popup>
-                <div
-                  style={{
-                    minWidth: "230px",
-                  }}
-                >
-                  <h3
-                    style={{
-                      marginTop: 0,
-                      marginBottom: "12px",
-                    }}
-                  >
-                    {getObjectEmoji(object.type)}{" "}
-                    Sample: {object.name}
+                <div style={{ minWidth: "220px" }}>
+                  <h3 style={{ marginTop: 0, marginBottom: "8px" }}>
+                    {getObjectEmoji(place.category)}{" "}
+                    {place.name || FALLBACK_NAMES[place.category] || "Real place"}
                   </h3>
-
+                  <p style={{ margin: "4px 0" }}>
+                    <strong>Category:</strong>{" "}
+                    {CATEGORY_LABELS[place.category] || place.category}
+                  </p>
+                  {place.osm_type && (
+                    <p style={{ margin: "4px 0" }}>
+                      <strong>Type (OSM):</strong> {place.osm_type}
+                    </p>
+                  )}
+                  <p style={{ margin: "4px 0" }}>
+                    <strong>Village se doori:</strong> {place.distance_km} km
+                  </p>
                   <p
                     style={{
-                      margin: "0 0 8px",
-                      color: "#92400e",
+                      margin: "8px 0 0",
+                      color: "#065f46",
                       fontSize: "12px",
                       fontWeight: 600,
                     }}
                   >
-                    ⚠️ Sample data — ye real jagah nahi hai, sirf
-                    demo point hai.
+                    ✅ OpenStreetMap se real data
                   </p>
-
-                  {Object.entries(object.details).map(
-                    ([key, value]) => (
-                      <p
-                        key={key}
-                        style={{
-                          margin: "6px 0",
-                        }}
-                      >
-                        <strong>
-                          {key
-                            .replace(
-                              /([A-Z])/g,
-                              " $1"
-                            )
-                            .replace(/^./, (str) =>
-                              str.toUpperCase()
-                            )}
-                          :
-                        </strong>{" "}
-                        {value}
-                      </p>
-                    )
-                  )}
-
-                  {object.type === "complaint" && (
-                    <button
-                      style={{
-                        marginTop: "8px",
-                        padding: "7px 12px",
-                        cursor: "pointer",
-                      }}
-                      onClick={() =>
-                        alert(
-                          "Complaint management will be connected here."
-                        )
-                      }
-                    >
-                      View Complaint
-                    </button>
-                  )}
                 </div>
               </Popup>
             </Marker>
           ))}
 
-          <CircleMarker
-            center={[28.6143, 77.2088]}
-            radius={8}
-          >
-            <Popup>
-              <div style={{ minWidth: "200px" }}>
-                <h3 style={{ marginTop: 0 }}>
-                  🛣️ Sample: Road R-01
-                </h3>
-
-                <p
-                  style={{
-                    color: "#92400e",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                  }}
-                >
-                  ⚠️ Sample data — ye real road nahi hai, sirf demo
-                  point hai.
-                </p>
-
-                <p>
-                  <strong>Condition:</strong> Good
-                </p>
-
-                <p>
-                  <strong>Length:</strong> 1.8 km
-                </p>
-
-                <p>
-                  <strong>Last Repair:</strong> 2025
-                </p>
-
-                <p>
-                  <strong>AI Maintenance Risk:</strong>{" "}
-                  Low
-                </p>
-              </div>
-            </Popup>
-          </CircleMarker>
+          {complaintsWithCoords.map((complaint) => (
+            <Marker
+              key={`complaint-${complaint.id}`}
+              position={[Number(complaint.latitude), Number(complaint.longitude)]}
+              icon={icons.complaint}
+            >
+              <Popup>
+                <div style={{ minWidth: "220px" }}>
+                  <h3 style={{ marginTop: 0, marginBottom: "8px" }}>
+                    🚨 {complaint.title}
+                  </h3>
+                  <p style={{ margin: "4px 0" }}>
+                    <strong>Category:</strong> {complaint.category}
+                  </p>
+                  <p style={{ margin: "4px 0" }}>
+                    <strong>Status:</strong> {complaint.status}
+                  </p>
+                  {complaint.location && (
+                    <p style={{ margin: "4px 0" }}>
+                      <strong>Location:</strong> {complaint.location}
+                    </p>
+                  )}
+                </div>
+              </Popup>
+            </Marker>
+          ))}
         </MapContainer>
       </div>
 
