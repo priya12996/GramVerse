@@ -1,9 +1,9 @@
 # GramVerse — AI-Powered Digital Twin for Rural Development
 
-**Live demo:** 🟢 [gram-verse-iota.vercel.app](https://gram-verse-iota.vercel.app) _(frontend in demo mode; backend deploy pending — see steps below)_
+**Live app:** 🟢 [gram-verse-iota.vercel.app](https://gram-verse-iota.vercel.app) — frontend + FastAPI backend + Postgres live; registration OTP is delivered to the user's real email inbox (Brevo). The map shows real OpenStreetMap places around Bijnor, and 7 real Bijnor-district villages are registered with verified coordinates.
 **Demo login:** open the Login page and click **“Login as demo user”**
-(seeded account `demo@example.com`), or register — in demo mode the OTP is
-shown on screen until a real email route (Brevo API) is configured.
+(seeded account `demo@example.com`), or register with your own email and
+verify the OTP sent to your inbox.
 
 GramVerse is a village-services platform: interactive village map,
 infrastructure registry, complaints with rule-based AI triage, crop-health and
