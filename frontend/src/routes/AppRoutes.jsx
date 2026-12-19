@@ -19,6 +19,7 @@ import Directory from "../pages/Directory";
 import OutageBoard from "../pages/OutageBoard";
 import LostFound from "../pages/LostFound";
 import BloodDonors from "../pages/BloodDonors";
+import AdminPanel from "../pages/AdminPanel";
 import ProtectedRoute from "./ProtectedRoute";
 
 
@@ -63,6 +64,15 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute>
+            <AdminPanel />
           </ProtectedRoute>
         }
       />

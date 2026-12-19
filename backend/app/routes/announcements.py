@@ -27,6 +27,19 @@ def create_announcement(data: AnnouncementCreate,
     return item
 
 
+@router.patch("/{announcement_id}", response_model=AnnouncementResponse)
+def update_announcement(announcement_id: int, data: AnnouncementCreate,
+                        db: Session = Depends(get_db),
+                        _admin=Depends(require_roles(*ADMIN_ROLES))):
+    item = db.query(Announcement).filter(
+        Announcement.id == announcement_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Announcement not found")
+    item.title, item.body, item.category = data.title, data.body, data.category
+    db.commit(); db.refresh(item)
+    return item
+
+
 @router.delete("/{announcement_id}")
 def delete_announcement(announcement_id: int,
                         db: Session = Depends(get_db),

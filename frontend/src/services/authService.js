@@ -54,3 +54,7 @@ export function resetPassword(email, otp, newPassword) {
 
 export function getMyProfile() { return get("/auth/me"); }
 export function updateMyProfile(data) { return patch("/auth/me", data); }
+
+export function getSmsOtpStatus() { return get("/auth/sms-otp/status"); }
+export function requestSmsOtp(phone) { return post("/auth/sms-otp/request", { phone }); }
+export function verifySmsOtp(otp) { return post("/auth/sms-otp/verify", { otp }); }

@@ -509,3 +509,17 @@ html {
     transform: none;
   }
 }
+
+
+/* ---------- Accessibility: large-text mode (elderly villagers) ---------- */
+html.gv-large-text body {
+  zoom: 1.18;
+}
+html.gv-large-text .gv-btn,
+html.gv-large-text .gv-input,
+html.gv-large-text .gv-nav-link {
+  min-height: 52px;
+}
+html.gv-large-text :focus-visible {
+  outline-width: 3px;
+}

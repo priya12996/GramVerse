@@ -94,7 +94,14 @@ export default function VillageInfo() {
           </div>
         ))
       ) : (
-        <p className="gv-muted">{mandi?.message || "Loading mandi prices…"}</p>
+        <>
+          <p className="gv-muted">{mandi?.message || "Loading mandi prices…"}</p>
+          {mandi?.setup_steps?.length > 0 && (
+            <ol className="gv-muted" style={{ margin: "8px 0 0 20px", fontSize: "14px" }}>
+              {mandi.setup_steps.map((s, i) => <li key={i}>{s}</li>)}
+            </ol>
+          )}
+        </>
       )}
     </section>
   );

@@ -123,10 +123,21 @@ def mandi_bhav(district: str = Query("Bijnor", max_length=60),
                state: str = Query("Uttar Pradesh", max_length=60)):
     api_key = os.getenv("DATA_GOV_IN_API_KEY", "").strip()
     if not api_key:
-        return {"status": "not_configured", "prices": [],
-                "message": "Mandi prices need a free data.gov.in API key in the "
-                           "backend (DATA_GOV_IN_API_KEY). Until then, no fake "
-                           "prices will be shown."}
+        return {"status": "not_configured", "configured": False, "prices": [],
+                "message": "Mandi prices are not live yet: a free data.gov.in "
+                           "API key must be set in the backend "
+                           "(DATA_GOV_IN_API_KEY). Until then, no fake "
+                           "prices will be shown.",
+                "setup_steps": [
+                    "Create a free account at data.gov.in and generate an API key.",
+                    "In Render, open gramverse-api > Environment and add "
+                    "DATA_GOV_IN_API_KEY with that key (never share it in chat).",
+                    "Redeploy the backend; real Agmarknet prices will appear here.",
+                ]}
+    cache_key = f"mandi:{state}:{district}"
+    now = time.time()
+    if cache_key in _cache and now - _cache[cache_key][0] < 3600:
+        return _cache[cache_key][1]
     # Agmarknet daily mandi prices on data.gov.in
     resource = "9ef84268-d588-465a-a308-a864a43d0070"
     url = (f"https://api.data.gov.in/resource/{resource}?"
@@ -143,5 +154,8 @@ def mandi_bhav(district: str = Query("Bijnor", max_length=60),
         "min_price": r.get("min_price"), "max_price": r.get("max_price"),
         "modal_price": r.get("modal_price"), "date": r.get("arrival_date"),
     } for r in data.get("records", [])]
-    return {"status": "success", "source": "data.gov.in / Agmarknet",
-            "district": district, "prices": prices}
+    result = {"status": "success", "configured": True,
+              "source": "data.gov.in / Agmarknet",
+              "district": district, "state": state, "prices": prices}
+    _cache[cache_key] = (now, result)
+    return result

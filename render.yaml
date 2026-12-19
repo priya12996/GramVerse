@@ -59,5 +59,9 @@ services:
       # leave unset = mobile OTP not live, email OTP is the real route.
       - key: SMS_PROVIDER
         sync: false
+      # Free data.gov.in API key for real Agmarknet mandi prices.
+      # Unset = mandi section shows a clear not-configured message.
+      - key: DATA_GOV_IN_API_KEY
+        sync: false
       - key: SEED_DEMO_DATA
         value: "true"

@@ -25,6 +25,46 @@ function Header() {
   const [lang, setLang] = useState(
     () => localStorage.getItem("gramverse-lang") || "en"
   );
+  const [largeText, setLargeText] = useState(
+    () => localStorage.getItem("gramverse-large-text") === "1"
+  );
+  const [speaking, setSpeaking] = useState(false);
+
+  // Accessibility for elderly villagers: bigger text, remembered.
+  const toggleLargeText = () => {
+    const next = !largeText;
+    setLargeText(next);
+    localStorage.setItem("gramverse-large-text", next ? "1" : "0");
+    document.documentElement.classList.toggle("gv-large-text", next);
+  };
+
+  // Read the page aloud in Hindi (browser voice, no server needed).
+  const toggleListen = () => {
+    if (!("speechSynthesis" in window)) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    const main = document.querySelector("main") || document.body;
+    const text = Array.from(main.querySelectorAll("h1, h2, h3, p, li"))
+      .map((el) => el.innerText.trim())
+      .filter(Boolean)
+      .join(". ")
+      .slice(0, 3000);
+    if (!text) return;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "hi-IN";
+    utter.rate = 0.92;
+    const hindiVoice = window.speechSynthesis.getVoices()
+      .find((v) => v.lang && v.lang.toLowerCase().startsWith("hi"));
+    if (hindiVoice) utter.voice = hindiVoice;
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+    setSpeaking(true);
+  };
 
   // Kisi bhi link par click ho to mobile menu band ho jaye
   const closeMenu = () => setMenuOpen(false);
@@ -64,7 +104,9 @@ function Header() {
 
         <div className={`gv-header-menu${menuOpen ? " open" : ""}`}>
           <nav className="gv-nav" aria-label="Main navigation">
-            {NAV_LINKS.map((link) => (
+            {[...NAV_LINKS,
+              ...(["admin", "panchayat", "official"].includes(user?.role)
+                ? [{ to: "/admin", label: "Admin Panel" }] : [])].map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
@@ -80,6 +122,26 @@ function Header() {
           </nav>
 
           <div className="gv-header-actions">
+            <button
+              type="button"
+              className="gv-lang-btn"
+              onClick={toggleLargeText}
+              aria-pressed={largeText}
+              aria-label="Toggle large text for easy reading"
+              title="Large text"
+            >
+              {largeText ? "A−" : "A+"}
+            </button>
+            <button
+              type="button"
+              className="gv-lang-btn"
+              onClick={toggleListen}
+              aria-pressed={speaking}
+              aria-label={speaking ? "Stop reading aloud" : "Listen to this page in Hindi"}
+              title="Listen in Hindi"
+            >
+              {speaking ? "⏹ Stop" : "🔊 Listen"}
+            </button>
             <button
               type="button"
               className="gv-lang-btn"

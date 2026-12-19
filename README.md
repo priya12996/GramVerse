@@ -100,6 +100,26 @@ Open-Meteo weather (no keys needed).
   and village; password reset via email OTP with an enumeration-safe response.
 - **Hindi toggle** — header button switches main navigation + hero between
   English and हिंदी (dictionary in `frontend/src/utils/i18n.js`).
+- **Panchayat Admin Panel** (`/admin`) — role-checked (panchayat/admin/
+  official only): publish/edit/delete notices, update complaint status
+  with a note for the citizen, add/edit/delete local numbers, and clean
+  test/E2E complaints. Citizens get 403 from every admin API route.
+- **Complaint markers with photo** — complaints filed with a real location
+  appear on the village map (`GET /complaints/map-markers`); tapping a
+  marker shows the photo, status, description and support count.
+- **Accessibility mode** — header **A+** large-text toggle (remembered)
+  and **🔊 Listen** button that reads the page aloud in Hindi
+  (`hi-IN` browser voice) for elderly villagers.
+- **Real dashboard data** — risk/health indicators are computed from live
+  complaints and outage reports; test/E2E and seeded sample complaints are
+  removed automatically and are no longer seeded.
+- **Mobile (SMS) OTP plug-in** — `GET /auth/sms-otp/status`,
+  `POST /auth/sms-otp/request|verify` (phone verification from Profile).
+  Not live until a paid provider (MSG91/Twilio/Fast2SMS) is configured;
+  until then the API and UI say so clearly and email OTP remains the route.
+- **Mandi prices setup** — set the free `DATA_GOV_IN_API_KEY` in Render
+  (see `backend/.env.example`); the mandi section shows the setup steps
+  until then, never fake prices.
 
 ## Run locally
 

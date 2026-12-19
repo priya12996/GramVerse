@@ -22,4 +22,9 @@ class User(Base):
     # Password-reset OTP (separate from signup OTP), hash only.
     reset_otp = Column(String(128), nullable=True)
     reset_otp_expiry = Column(String(50), nullable=True)
+    # Mobile (SMS) OTP verification — plug-in ready, live only when a
+    # paid SMS provider is configured. Hash only, like the other OTPs.
+    sms_otp = Column(String(128), nullable=True)
+    sms_otp_expiry = Column(String(50), nullable=True)
+    phone_verified = Column(Boolean, default=False)
 

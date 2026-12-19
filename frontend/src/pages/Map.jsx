@@ -18,7 +18,7 @@ import {
 
 import { useAuth } from "../hooks/useAuth";
 import { getNearbyPlaces } from "../services/mapService";
-import { getComplaints } from "../services/complaintService";
+import { getComplaintMapMarkers } from "../services/complaintService";
 
 
 delete L.Icon.Default.prototype._getIconUrl;
@@ -308,7 +308,7 @@ function Map() {
 
   useEffect(() => {
     let isMounted = true;
-    getComplaints()
+    getComplaintMapMarkers()
       .then((data) => {
         if (isMounted) setComplaints(Array.isArray(data) ? data : []);
       })
@@ -366,9 +366,9 @@ function Map() {
             <strong>{places.length} real places</strong> within 5 km of the
             village. If a category has no data it will appear empty — no fake
             points are created.{" "}
-            {complaints.length > 0 &&
-              complaintsWithCoords.length === 0 &&
-              `The database has ${complaints.length} complaints, but their coordinates are not saved, so complaint markers are not shown on the map.`}
+            {complaintsWithCoords.length > 0
+              ? ` ${complaintsWithCoords.length} complaint(s) with a real location are shown as 🚨 markers — tap one to see its photo and status.`
+              : " Complaints appear as 🚨 markers once a villager files one with their location."}
           </>
         )}
         {placesState === "error" &&
@@ -672,6 +672,22 @@ function Map() {
                   {complaint.location && (
                     <p style={{ margin: "4px 0" }}>
                       <strong>Location:</strong> {complaint.location}
+                    </p>
+                  )}
+                  {complaint.description && (
+                    <p style={{ margin: "4px 0" }}>{complaint.description}</p>
+                  )}
+                  {complaint.photo_data && (
+                    <img
+                      src={complaint.photo_data}
+                      alt={`Photo for complaint: ${complaint.title}`}
+                      style={{ width: "100%", maxHeight: "180px", objectFit: "cover",
+                               borderRadius: "10px", marginTop: "8px" }}
+                    />
+                  )}
+                  {typeof complaint.support_count === "number" && (
+                    <p style={{ margin: "6px 0 0" }}>
+                      ✋ {complaint.support_count} villager(s) face this problem too
                     </p>
                   )}
                 </div>

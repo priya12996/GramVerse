@@ -34,6 +34,7 @@ from app.models import (  # noqa: F401
     villager2,
 )
 from app.routes import (
+    admin as admin_routes,
     analytics,
     announcements,
     auth,
@@ -67,7 +68,9 @@ def _ensure_columns():
                        "status_note": "TEXT", "updated_at": "TIMESTAMP",
                        "photo_data": "TEXT"},
         "users": {"reset_otp": "VARCHAR(128)", "reset_otp_expiry": "VARCHAR(50)",
-                  "phone": "VARCHAR(20)", "village": "VARCHAR(100)"},
+                  "phone": "VARCHAR(20)", "village": "VARCHAR(100)",
+                  "sms_otp": "VARCHAR(128)", "sms_otp_expiry": "VARCHAR(50)",
+                  "phone_verified": "BOOLEAN DEFAULT FALSE"},
     }
     insp = _inspect(engine)
     with engine.begin() as conn:
@@ -84,6 +87,20 @@ try:
     _ensure_columns()
 except Exception:
     logger.exception("Column migration failed; continuing")
+
+# Priya (19 Dec 2026): dummy/test complaints must not drive the live
+# dashboard. Remove only explicit test/E2E rows and the exact seeded
+# sample complaints; real user complaints are never touched. Idempotent.
+try:
+    from app.services.cleanup_service import cleanup_test_complaints
+
+    _db = SessionLocal()
+    try:
+        cleanup_test_complaints(_db)
+    finally:
+        _db.close()
+except Exception:
+    logger.exception("Test complaint cleanup failed; continuing")
 
 if SEED_DEMO_DATA:
     try:
@@ -192,6 +209,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     )
 
 
+app.include_router(admin_routes.router)
 app.include_router(auth.router)
 app.include_router(complaints.router)
 app.include_router(village_routes.router)

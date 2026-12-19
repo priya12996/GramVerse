@@ -47,14 +47,8 @@ def seed_demo_data(db: Session) -> bool:
                               latitude=lat, longitude=lng, status=status,
                               risk_score=risk, description="Seeded demo record"))
 
-    complaints = [
-        ("Hand pump not working in Ward 2", "Water supply is disrupted near the main hand pump.", "Water", "Ward 2", "pending"),
-        ("Streetlight damaged near school", "The streetlight outside the primary school is broken.", "Electricity", "School road", "in_progress"),
-        ("Pothole on main village road", "Large pothole causing difficulty for two-wheelers.", "Roads", "Main road", "pending"),
-    ]
-    for title, desc, cat, loc, status in complaints:
-        db.add(Complaint(title=title, description=desc, category=cat,
-                         location=loc, status=status))
+    # No seeded complaints: the dashboard must show only real complaints
+    # filed by users (dummy rows were removed 19 Dec 2026).
 
     db.add(Outage(area="Ward 3 (Sample)", description="Transformer tripping reported in the evening.",
                   status="reported"))

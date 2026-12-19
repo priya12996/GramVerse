@@ -96,6 +96,20 @@ def add_directory_entry(data: DirectoryCreate, db: Session = Depends(get_db),
     return _directory_out(entry)
 
 
+@router.patch("/directory/{entry_id}")
+def update_directory_entry(entry_id: int, data: DirectoryCreate,
+                           db: Session = Depends(get_db),
+                           _admin=Depends(require_roles(*ADMIN_ROLES))):
+    entry = db.query(DirectoryEntry).filter(
+        DirectoryEntry.id == entry_id).first()
+    if not entry:
+        raise HTTPException(status_code=404, detail="Entry not found")
+    for field, value in data.model_dump().items():
+        setattr(entry, field, value)
+    db.commit(); db.refresh(entry)
+    return _directory_out(entry)
+
+
 @router.delete("/directory/{entry_id}")
 def delete_directory_entry(entry_id: int, db: Session = Depends(get_db),
                            _admin=Depends(require_roles(*ADMIN_ROLES))):

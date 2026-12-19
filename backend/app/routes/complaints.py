@@ -156,6 +156,26 @@ def analyze_existing_complaints(
 # MY COMPLAINTS (status tracking for the citizen)
 # ==========================================
 
+@router.get("/map-markers")
+def complaint_map_markers(db: Session = Depends(get_db),
+                          current_user=Depends(get_optional_user)):
+    """Complaints that have real coordinates, for map markers with photo."""
+    rows = (db.query(Complaint)
+            .filter(Complaint.latitude.isnot(None),
+                    Complaint.longitude.isnot(None))
+            .order_by(Complaint.id.desc()).limit(200).all())
+    rows = [c for c in rows if c.latitude != 0 and c.longitude != 0]
+    _with_support(db, rows, current_user)
+    return {"status": "success", "markers": [{
+        "id": c.id, "title": c.title, "description": c.description,
+        "category": c.category, "status": c.status,
+        "location": c.location, "latitude": c.latitude,
+        "longitude": c.longitude, "photo_data": c.photo_data,
+        "support_count": c.support_count,
+        "created_at": c.created_at.isoformat() if c.created_at else None,
+    } for c in rows]}
+
+
 @router.get("/mine", response_model=list[ComplaintResponse])
 def my_complaints(db: Session = Depends(get_db),
                   current_user=Depends(get_current_user)):

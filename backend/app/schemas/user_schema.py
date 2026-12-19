@@ -83,6 +83,14 @@ class PasswordResetConfirm(BaseModel):
         return value.strip().lower() if isinstance(value, str) else value
 
 
+class SmsOtpRequest(BaseModel):
+    phone: str = Field(pattern=r"^\+?[0-9][0-9 \-]{9,18}$")
+
+
+class SmsOtpVerify(BaseModel):
+    otp: str = Field(pattern=r"^\d{6}$")
+
+
 class ProfileUpdate(BaseModel):
     name: Optional[str] = Field(default=None, min_length=2, max_length=100)
     phone: Optional[str] = Field(default=None, max_length=20,
@@ -96,6 +104,7 @@ class ProfileResponse(BaseModel):
     email: str
     role: str
     phone: Optional[str] = None
+    phone_verified: bool = False
     village: Optional[str] = None
 
     class Config:
