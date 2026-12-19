@@ -1,0 +1,263 @@
+/* ================================
+   MARKETPLACE (Gaon Bazaar)
+   Dashboard jaisi styling: header/nav, cards, buttons
+================================ */
+
+.marketplace {
+  min-height: 100vh;
+  background: #f4f7f5;
+  color: #1f2933;
+}
+
+/* Header — Dashboard header jaisa */
+.marketplace-header {
+  height: 70px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.marketplace-logo a {
+  color: #1f7a45;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.marketplace-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.marketplace-nav a {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.marketplace-nav a:hover,
+.marketplace-nav a.active {
+  color: #1f9d55;
+}
+
+.marketplace-main {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 5% 60px;
+}
+
+.marketplace-label {
+  color: #1f9d55;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.marketplace-main h1 {
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.marketplace-subtitle {
+  color: #6b7280;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+/* Category filter buttons */
+.marketplace-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.marketplace-categories button {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.marketplace-categories button:hover {
+  border-color: #1f9d55;
+  color: #1f7a45;
+}
+
+.marketplace-categories button.selected {
+  background: #1f9d55;
+  border-color: #1f9d55;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.marketplace-msg {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.marketplace-empty {
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* Post cards */
+.marketplace-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.marketplace-card .post-type {
+  color: #1f7a45;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.marketplace-card h3 {
+  margin: 6px 0;
+  font-size: 19px;
+}
+
+.marketplace-card p {
+  margin: 4px 0;
+  font-size: 15px;
+}
+
+.marketplace-card .price {
+  font-weight: 700;
+  color: #1f2933;
+}
+
+.marketplace-card .author {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.marketplace-card .author a {
+  color: #1f7a45;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.marketplace-card .card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.marketplace-btn {
+  border: none;
+  background: #1f9d55;
+  color: #ffffff;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.marketplace-btn:hover:not(:disabled) {
+  background: #178a48;
+}
+
+.marketplace-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.marketplace-btn.secondary {
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.marketplace-btn.secondary:hover {
+  border-color: #1f9d55;
+  color: #1f7a45;
+  background: #ffffff;
+}
+
+/* Post form */
+.marketplace-form-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 36px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.marketplace-form-card h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.marketplace-input {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #1f2933;
+  box-sizing: border-box;
+}
+
+.marketplace-input:focus {
+  outline: none;
+  border-color: #1f9d55;
+  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.15);
+}
+
+.marketplace-input:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+@media (max-width: 640px) {
+  .marketplace-header {
+    height: auto;
+    padding: 14px 5%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .marketplace-nav {
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .marketplace-main h1 {
+    font-size: 27px;
+  }
+}

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import "./Marketplace.css";
 import {
   getMarketplace, createMarketplacePost,
   markMarketplaceSold, deleteMarketplacePost,
@@ -60,52 +62,63 @@ export default function Marketplace() {
     catch (e) { setMsg(e.message || "Nahi ho paya."); }
   };
 
-  const card = { border: "1px solid #ddd", borderRadius: "8px",
-                 padding: "14px", marginBottom: "10px" };
-  const input = { display: "block", width: "100%", padding: "8px",
-                  marginBottom: "8px", boxSizing: "border-box" };
 
   return (
-    <div style={{ padding: "24px 16px", maxWidth: "640px", margin: "auto" }}>
+    <div className="marketplace">
+      <header className="marketplace-header">
+        <div className="marketplace-logo">
+          <Link to="/">🌿 <span>GramVerse</span></Link>
+        </div>
+        <nav className="marketplace-nav">
+          <Link to="/">Home</Link>
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/map">Village Map</Link>
+          <Link to="/complaints">Complaints</Link>
+          <Link to="/marketplace" className="active">Marketplace</Link>
+          <Link to="/profile">Profile</Link>
+        </nav>
+      </header>
+
+      <main className="marketplace-main">
+      <span className="marketplace-label">GAON BAZAAR</span>
       <h1>🧺 Gaon Bazaar (Bechna-Kharidna)</h1>
-      <p>Fasal, pashu, auzaar, beej — gaon me hi sauda karein.
+      <p className="marketplace-subtitle">Fasal, pashu, auzaar, beej — gaon me hi sauda karein.
          Sauda se pehle cheez dekh kar daam pakka karein.</p>
 
-      <div style={{ marginBottom: "12px" }}>
+      <div className="marketplace-categories">
         {CATEGORIES.map(([value, label]) => (
           <button key={value} type="button"
-                  onClick={() => { setCategory(value); load(value); }}
-                  style={{ marginRight: "6px", marginBottom: "6px",
-                           fontWeight: category === value ? "bold" : "normal" }}>
+                  className={category === value ? "selected" : ""}
+                  onClick={() => { setCategory(value); load(value); }}>
             {label}
           </button>
         ))}
       </div>
 
-      {msg && <p role="alert">{msg}</p>}
-      {posts === null && <p>Post load ho rahe hain…</p>}
+      {msg && <p role="alert" className="marketplace-msg">{msg}</p>}
+      {posts === null && <p className="marketplace-empty">Post load ho rahe hain…</p>}
       {posts?.length === 0 && !msg &&
-        <p>Abhi koi post nahi hai — pehli post aap lagayein!</p>}
+        <p className="marketplace-empty">Abhi koi post nahi hai — pehli post aap lagayein!</p>}
       {posts?.map((p) => (
-        <div key={p.id} style={card}>
-          <strong>{p.post_type === "sell" ? "🟢 Bechna hai" : "🔵 Kharidna hai"}</strong>
+        <div key={p.id} className="marketplace-card">
+          <strong className="post-type">{p.post_type === "sell" ? "🟢 Bechna hai" : "🔵 Kharidna hai"}</strong>
           {" · "}{CAT_LABEL[p.category] || p.category}
-          <h3 style={{ margin: "6px 0" }}>{p.title}</h3>
+          <h3>{p.title}</h3>
           {p.price != null &&
-            <p style={{ margin: "4px 0" }}>💰 ₹{p.price}{p.unit ? ` / ${p.unit}` : ""}
+            <p className="price">💰 ₹{p.price}{p.unit ? ` / ${p.unit}` : ""}
               {p.quantity ? ` · Matra: ${p.quantity}` : ""}</p>}
-          {p.description && <p style={{ margin: "4px 0" }}>{p.description}</p>}
-          <p style={{ margin: "4px 0", color: "#555" }}>
+          {p.description && <p>{p.description}</p>}
+          <p className="author">
             {p.author_name}{p.village ? ` · ${p.village}` : ""} ·{" "}
             <a href={`tel:${p.phone}`}>📞 {p.phone}</a>
           </p>
           {p.mine && (
-            <div>
-              <button type="button"
+            <div className="card-actions">
+              <button type="button" className="marketplace-btn secondary"
                       onClick={() => act(markMarketplaceSold, p.id, "✅ Sold mark ho gaya.")}>
                 Bik gaya / Kaam ho gaya
               </button>{" "}
-              <button type="button"
+              <button type="button" className="marketplace-btn secondary"
                       onClick={() => act(deleteMarketplacePost, p.id, "Post hata di gayi.")}>
                 Post hatayein
               </button>
@@ -114,47 +127,50 @@ export default function Marketplace() {
         </div>
       ))}
 
+      <section className="marketplace-form-card">
       <h2>Apni post lagayein</h2>
-      {!loggedIn && <p>Post lagane ke liye pehle login karein.</p>}
+      {!loggedIn && <p className="marketplace-empty">Post lagane ke liye pehle login karein.</p>}
       <form onSubmit={submit}>
-        <select style={input} value={form.post_type} disabled={!loggedIn}
+        <select className="marketplace-input" value={form.post_type} disabled={!loggedIn}
                 onChange={(e) => setForm({ ...form, post_type: e.target.value })}>
           <option value="sell">Bechna hai</option>
           <option value="buy">Kharidna hai</option>
         </select>
-        <input style={input} required disabled={!loggedIn}
+        <input className="marketplace-input" required disabled={!loggedIn}
                placeholder="Kya bechna/kharidna hai? (jaise: Gehu 20 quintal)"
                value={form.title}
                onChange={(e) => setForm({ ...form, title: e.target.value })} />
-        <select style={input} value={form.category} disabled={!loggedIn}
+        <select className="marketplace-input" value={form.category} disabled={!loggedIn}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}>
           {CATEGORIES.slice(1).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
-        <input style={input} type="number" min="0" disabled={!loggedIn}
+        <input className="marketplace-input" type="number" min="0" disabled={!loggedIn}
                placeholder="Daam (₹) — khaali chhod sakte hain"
                value={form.price}
                onChange={(e) => setForm({ ...form, price: e.target.value })} />
-        <input style={input} disabled={!loggedIn}
+        <input className="marketplace-input" disabled={!loggedIn}
                placeholder="Unit (quintal / kg / piece)"
                value={form.unit}
                onChange={(e) => setForm({ ...form, unit: e.target.value })} />
-        <input style={input} disabled={!loggedIn}
+        <input className="marketplace-input" disabled={!loggedIn}
                placeholder="Matra (jaise: 20 quintal)"
                value={form.quantity}
                onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
-        <input style={input} disabled={!loggedIn} placeholder="Apna gaon"
+        <input className="marketplace-input" disabled={!loggedIn} placeholder="Apna gaon"
                value={form.village}
                onChange={(e) => setForm({ ...form, village: e.target.value })} />
-        <input style={input} required disabled={!loggedIn}
+        <input className="marketplace-input" required disabled={!loggedIn}
                placeholder="Mobile number (khareeddaar call karega)"
                value={form.phone}
                onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-        <textarea style={input} disabled={!loggedIn} rows={3}
+        <textarea className="marketplace-input" disabled={!loggedIn} rows={3}
                   placeholder="Aur jankari (quality, kab tak uplabdh...)"
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <button type="submit" disabled={!loggedIn}>Post lagayein</button>
+        <button type="submit" className="marketplace-btn" disabled={!loggedIn}>Post lagayein</button>
       </form>
+      </section>
+      </main>
     </div>
   );
 }
