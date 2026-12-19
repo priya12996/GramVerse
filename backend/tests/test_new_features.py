@@ -65,3 +65,24 @@ def test_profile_edit_own_only_fields():
     body = r.json()
     assert body["name"] == "Priya Test" and body["village"] == "Haldaur"
     assert client.get("/auth/me", headers=h).json()["phone"] == "+91 9876543210"
+
+def test_weather_alert_rules():
+    from app.routes.village_info import build_weather_alerts
+    daily = {"time": ["2026-12-20", "2026-12-21"],
+             "precipitation_sum": [25.0, 0.0],
+             "precipitation_probability_max": [90, 10],
+             "temperature_2m_max": [22.0, 41.0],
+             "temperature_2m_min": [3.0, 20.0],
+             "wind_speed_10m_max": [10.0, 55.0]}
+    alerts = " ".join(build_weather_alerts(daily))
+    assert "tez barish" in alerts and "garmi" in alerts
+    assert "thand" in alerts and "aandhi" in alerts
+
+def test_schemes_and_mandi_honest_state():
+    r = client.get("/village-info/schemes").json()
+    assert any("PM-KISAN" in s["name"] and s["url"].startswith("https://")
+               for s in r["schemes"])
+    m = client.get("/village-info/mandi").json()
+    assert m["status"] in ("not_configured", "success", "error")
+    if m["status"] == "not_configured":
+        assert m["prices"] == []

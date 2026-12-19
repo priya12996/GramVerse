@@ -8,6 +8,7 @@ import LocationButton from "../assets/components/LocationButton";
 // import WeatherCard from "../components/WeatherCard";
 import WeatherCard from "../assets/components/WeatherCard";
 import AnnouncementBoard from "../assets/components/AnnouncementBoard";
+import VillageInfo from "../assets/components/VillageInfo";
 import "./Dashboard.css";
 
 // python -m uvicorn app.main:app --reload
@@ -441,6 +442,7 @@ const modules = [
           </div>
 
 <WeatherCard/>
+<VillageInfo />
 <AnnouncementBoard />
           {/* ================= VILLAGE HEALTH ================= */}
 

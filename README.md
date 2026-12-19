@@ -58,6 +58,11 @@ Open-Meteo weather (no keys needed).
   info, events and alerts via `/announcements/`; the board shows labelled
   sample notices only when the backend is unreachable.
 - **Profile edit** — `GET/PATCH /auth/me` for name, mobile number and village.
+- **Village info (roz ke kaam)** — `/village-info/weather-alerts` real
+  Open-Meteo forecast se barish/garmi/pala/aandhi alert, `/village-info/schemes`
+  sarkari yojana list official links ke saath, `/village-info/mandi` Agmarknet
+  mandi bhav jab `DATA_GOV_IN_API_KEY` env set ho (bina key ke saaf
+  not-configured status, nakli bhav nahi).
 - **Hindi toggle** — header button switches main navigation + hero between
   English and हिंदी (dictionary in `frontend/src/utils/i18n.js`).
 

@@ -42,6 +42,7 @@ from app.routes import (
     infrastructure as infrastructure_routes,
     map_places,
     village as village_routes,
+    village_info,
     water,
 )
 
@@ -198,6 +199,7 @@ app.include_router(infrastructure_routes.router)
 app.include_router(community_routes.router)
 app.include_router(map_places.router)
 app.include_router(announcements.router)
+app.include_router(village_info.router)
 
 
 @app.get("/")
