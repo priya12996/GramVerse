@@ -4,9 +4,29 @@ import { API_BASE_URL, DEMO_MODE } from "../utils/constants";
 // wake the backend, so the timeout is generous instead of failing fast.
 const TIMEOUT_MS = 60000;
 
-async function request(endpoint, options = {}) {
-  if (DEMO_MODE) throw new Error("Backend not deployed yet — demo mode");
+// While the free instance is waking up, Render can also answer 502/503/504
+// (or the fetch fails outright) instead of holding the request open. That
+// is what made Crop Health show "Unable to reach the GramVerse backend"
+// on 18 Dec 2026 even though nothing had crashed. GETs are safe to retry,
+// so retry those with backoff until the backend is awake. Writes (POST /
+// PUT / PATCH / DELETE) are never auto-retried: a retried register or
+// complaint could create a duplicate, so those get a clear "server is
+// waking up, try again in a minute" message instead.
+const WAKE_RETRY_DELAYS_MS = [3000, 6000, 12000, 20000];
+const WAKE_STATUSES = new Set([502, 503, 504]);
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Fire-and-forget ping when the app first loads, so the backend starts
+// waking while the user is still reading the home page instead of only
+// when they submit a form. Safe to call repeatedly; errors are ignored
+// because the real request that follows handles failures properly.
+export function wakeBackend() {
+  if (DEMO_MODE) return;
+  fetch(`${API_BASE_URL}/health`).catch(() => {});
+}
+
+async function requestOnce(endpoint, options) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   const token = localStorage.getItem("access_token");
@@ -24,11 +44,17 @@ async function request(endpoint, options = {}) {
     });
   } catch (err) {
     if (err.name === "AbortError") {
-      throw new Error(
+      const error = new Error(
         "The server took too long to respond (it may be waking up). Please try again."
       );
+      error.waking = true;
+      throw error;
     }
-    throw new Error("Unable to reach the GramVerse backend — showing demo data where available.");
+    const error = new Error(
+      "Unable to reach the GramVerse backend — showing demo data where available."
+    );
+    error.waking = true;
+    throw error;
   } finally {
     clearTimeout(timer);
   }
@@ -41,6 +67,14 @@ async function request(endpoint, options = {}) {
   }
 
   if (!response.ok) {
+    if (WAKE_STATUSES.has(response.status) && !data?.message) {
+      const error = new Error(
+        "The server is waking up (free hosting sleeps when idle). Please wait a minute and try again."
+      );
+      error.status = response.status;
+      error.waking = true;
+      throw error;
+    }
     // Backend errors are structured: {status:"error", message, detail, errors?}
     const message =
       data?.message ||
@@ -55,6 +89,22 @@ async function request(endpoint, options = {}) {
   }
 
   return data;
+}
+
+async function request(endpoint, options = {}) {
+  if (DEMO_MODE) throw new Error("Backend not deployed yet — demo mode");
+
+  const method = (options.method || "GET").toUpperCase();
+  const maxRetries = method === "GET" ? WAKE_RETRY_DELAYS_MS.length : 0;
+
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await requestOnce(endpoint, options);
+    } catch (err) {
+      if (!err.waking || attempt >= maxRetries) throw err;
+      await sleep(WAKE_RETRY_DELAYS_MS[attempt]);
+    }
+  }
 }
 
 export function get(endpoint) {
