@@ -26,10 +26,10 @@ export function wakeBackend() {
   fetch(`${API_BASE_URL}/health`).catch(() => {});
 }
 
-async function requestOnce(endpoint, options) {
+async function requestOnce(endpoint, options, skipAuth = false) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  const token = localStorage.getItem("access_token");
+  const token = skipAuth ? null : localStorage.getItem("access_token");
 
   let response;
   try {
@@ -97,10 +97,27 @@ async function request(endpoint, options = {}) {
   const method = (options.method || "GET").toUpperCase();
   const maxRetries = method === "GET" ? WAKE_RETRY_DELAYS_MS.length : 0;
 
+  // A stale/expired login token makes even PUBLIC list endpoints (outage
+  // board, lost & found, blood donors) answer 401, because the backend
+  // rejects a token that is sent but invalid. That left the homepage Water
+  // card stuck on its plain label while Village/Agriculture (no-auth and
+  // external calls) showed live data. For a GET, retry once without the
+  // token: public data loads, and a truly protected GET just 401s again.
+  let skipAuth = false;
   for (let attempt = 0; ; attempt += 1) {
     try {
-      return await requestOnce(endpoint, options);
+      return await requestOnce(endpoint, options, skipAuth);
     } catch (err) {
+      if (
+        method === "GET" &&
+        err.status === 401 &&
+        !skipAuth &&
+        localStorage.getItem("access_token")
+      ) {
+        skipAuth = true;
+        attempt -= 1;
+        continue;
+      }
       if (!err.waking || attempt >= maxRetries) throw err;
       await sleep(WAKE_RETRY_DELAYS_MS[attempt]);
     }

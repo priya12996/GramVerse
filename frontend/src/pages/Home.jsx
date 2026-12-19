@@ -34,8 +34,14 @@ function Home() {
       .catch(() => {});
     getOutages()
       .then((o) => {
-        if (cancelled || !o?.summary) return;
-        setLive((prev) => ({ ...prev, waterReports: o.summary.paani ?? 0 }));
+        if (cancelled || !o) return;
+        const count =
+          o.summary?.paani ??
+          (Array.isArray(o.reports)
+            ? o.reports.filter((r) => r.outage_type === "paani").length
+            : null);
+        if (count == null) return;
+        setLive((prev) => ({ ...prev, waterReports: count }));
       })
       .catch(() => {});
     // Bijnor coordinates — same centre the village map uses.
