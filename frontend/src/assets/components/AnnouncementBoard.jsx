@@ -13,7 +13,7 @@ const SAMPLE = [
   { id: "s3", title: "Free Health Check-up Camp", category: "event", sample: true,
     body: "A free health check-up camp will be organized at the Primary Health Centre." },
 ];
-const LABELS = { notice: "📢 Notice", scheme: "🏛️ Yojana/Scheme",
+const LABELS = { notice: "📢 Notice", scheme: "🏛️ Scheme",
                  event: "📅 Event", alert: "⚠️ Alert" };
 
 export default function AnnouncementBoard() {
@@ -39,24 +39,24 @@ export default function AnnouncementBoard() {
     try {
       await createAnnouncement(form);
       setForm({ title: "", body: "", category: "notice" });
-      setMsg("Announcement publish ho gaya ✅"); load();
+      setMsg("Announcement published ✅"); load();
     } catch (err) {
       setMsg(err.status === 404
-        ? "Backend update pending hai — announcement abhi publish nahi ho sakta."
-        : err.message || "Publish nahi ho paya.");
+        ? "Backend update pending — announcements cannot be published yet."
+        : err.message || "Could not publish.");
     }
   };
 
   return (
     <section style={{ margin: "24px 0" }}>
-      <h2>📢 Village Announcements / Gaon ki suchna</h2>
+      <h2>📢 Village Announcements</h2>
       {!real && items && (
-        <p className="gv-alert gv-alert-warning" role="note">📢 <strong>Sample announcements:</strong> backend se real
-          suchna abhi load nahi hui, isliye neeche sample notices dikh rahe hain.</p>
+        <p className="gv-alert gv-alert-warning" role="note">📢 <strong>Sample announcements:</strong> real
+          announcements could not be loaded from the backend yet, so sample notices are shown below.</p>
       )}
       {real && items.length === 0 && (
-        <div className="gv-empty">Abhi koi announcement nahi hai. Panchayat yahan notice, yojana ki
-           jankari aur event dalegi.</div>
+        <div className="gv-empty">No announcements yet. The panchayat will post notices, scheme
+           information and events here.</div>
       )}
       {(items || []).map((a) => (
         <article key={a.id} className="gv-card" style={{ padding: "16px 18px", marginBottom: "12px", boxShadow: "none", background: "var(--gv-surface-muted)" }}>
@@ -75,18 +75,18 @@ export default function AnnouncementBoard() {
       ))}
       {canPost && (
         <form onSubmit={submit} style={{ marginTop: "16px" }}>
-          <h3>Naya announcement (panchayat/admin)</h3>
+          <h3>New announcement (panchayat/admin)</h3>
           <input required minLength={3} maxLength={200} placeholder="Title"
             value={form.title} className="gv-input" style={{ marginBottom: "10px" }}
             onChange={(e) => setForm({ ...form, title: e.target.value })} />
           <textarea required minLength={3} maxLength={2000} rows={3}
-            placeholder="Suchna detail me likhiye (yojana, date, jagah…)"
+            placeholder="Write the announcement in detail (scheme, date, place…)"
             value={form.body} className="gv-textarea" style={{ marginBottom: "10px" }}
             onChange={(e) => setForm({ ...form, body: e.target.value })} />
           <select value={form.category} className="gv-select" style={{ width: "auto", display: "inline-block", marginRight: "10px", verticalAlign: "middle" }}
             onChange={(e) => setForm({ ...form, category: e.target.value })}>
             <option value="notice">Notice</option>
-            <option value="scheme">Yojana / Scheme</option>
+            <option value="scheme">Scheme</option>
             <option value="event">Event</option>
             <option value="alert">Alert</option>
           </select>

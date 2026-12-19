@@ -5,34 +5,34 @@ import { get } from "../../services/api";
 // (official links), mandi bhav (backend key lage tab real, warna saaf status).
 // Backend purana ho to mausam seedha Open-Meteo se aata hai — sample nahi.
 const FALLBACK_SCHEMES = [
-  { name: "PM-KISAN Samman Nidhi", for: "Kisan parivar", url: "https://pmkisan.gov.in/",
-    benefit: "Saal me ₹6,000 (3 kishton me) seedha bank khate me" },
-  { name: "Ayushman Bharat (PM-JAY)", for: "Garib parivar", url: "https://pmjay.gov.in/",
-    benefit: "Saal me ₹5 lakh tak muft ilaaj" },
-  { name: "PM Awas Yojana – Gramin", for: "Kachcha ghar wale parivar", url: "https://pmayg.nic.in/",
-    benefit: "Pakka ghar banane ke liye sarkari sahayta" },
-  { name: "PM Ujjwala Yojana", for: "Mahilaen (BPL parivar)", url: "https://www.pmuy.gov.in/",
-    benefit: "Muft LPG gas connection" },
-  { name: "PM Fasal Bima Yojana", for: "Kisan", url: "https://pmfby.gov.in/",
-    benefit: "Fasal nuksan par beema suraksha" },
-  { name: "e-Shram Card", for: "Asangathit mazdoor", url: "https://eshram.gov.in/",
-    benefit: "Mazdooron ke liye pehchan card aur yojanaon ka labh" },
+  { name: "PM-KISAN Samman Nidhi", for: "Farmer families", url: "https://pmkisan.gov.in/",
+    benefit: "₹6,000 per year (in 3 instalments) directly into the bank account" },
+  { name: "Ayushman Bharat (PM-JAY)", for: "Low-income families", url: "https://pmjay.gov.in/",
+    benefit: "Free treatment up to ₹5 lakh per year in government/empanelled hospitals" },
+  { name: "PM Awas Yojana – Gramin", for: "Families without a permanent house", url: "https://pmayg.nic.in/",
+    benefit: "Government assistance to build a permanent house" },
+  { name: "PM Ujjwala Yojana", for: "Women (BPL families)", url: "https://www.pmuy.gov.in/",
+    benefit: "Free LPG gas connection" },
+  { name: "PM Fasal Bima Yojana", for: "Farmers", url: "https://pmfby.gov.in/",
+    benefit: "Insurance cover for crop loss at a low premium" },
+  { name: "e-Shram Card", for: "Unorganised workers", url: "https://eshram.gov.in/",
+    benefit: "Identity card for workers and access to scheme benefits" },
 ];
 
 function alertsFromDaily(daily) {
   const out = [];
   (daily?.time || []).slice(0, 3).forEach((date, i) => {
-    const day = i === 0 ? "Aaj" : i === 1 ? "Kal" : date;
+    const day = i === 0 ? "Today" : i === 1 ? "Tomorrow" : date;
     const rain = daily.precipitation_sum?.[i];
     const prob = daily.precipitation_probability_max?.[i];
     const tmax = daily.temperature_2m_max?.[i];
     const tmin = daily.temperature_2m_min?.[i];
     const wind = daily.wind_speed_10m_max?.[i];
-    if (rain >= 10) out.push(`🌧️ ${day} tez barish ki sambhavna (${Math.round(rain)} mm) — fasal/khaad ka kaam sambhal kar karein.`);
-    else if (prob >= 60) out.push(`🌦️ ${day} barish ki sambhavna ${Math.round(prob)}% hai.`);
-    if (tmax >= 40) out.push(`🥵 ${day} bahut garmi (${Math.round(tmax)}°C) — dopahar me khet ka kaam taal dein.`);
-    if (tmin != null && tmin <= 4) out.push(`🥶 ${day} kadake ki thand/pala (${Math.round(tmin)}°C) — fasal aur pashuon ko dhak kar rakhein.`);
-    if (wind >= 40) out.push(`💨 ${day} tez hawa/aandhi (${Math.round(wind)} km/h) — pedon se door rahein.`);
+    if (rain >= 10) out.push(`🌧️ ${day}: heavy rain likely (${Math.round(rain)} mm) — take care with crop/fertiliser work.`);
+    else if (prob >= 60) out.push(`🌦️ ${day}: chance of rain ${Math.round(prob)}%.`);
+    if (tmax >= 40) out.push(`🥵 ${day}: extreme heat (${Math.round(tmax)}°C) — avoid field work in the afternoon.`);
+    if (tmin != null && tmin <= 4) out.push(`🥶 ${day}: severe cold/frost (${Math.round(tmin)}°C) — cover crops and livestock.`);
+    if (wind >= 40) out.push(`💨 ${day}: strong wind/storm (${Math.round(wind)} km/h) — stay away from trees.`);
   });
   return out;
 }
@@ -63,7 +63,7 @@ export default function VillageInfo() {
       } catch { /* fallback list upar hai */ }
       try { setMandi(await get("/village-info/mandi")); }
       catch { setMandi({ status: "pending",
-        message: "Mandi bhav backend update ke baad live hoga." }); }
+        message: "Mandi prices will go live after the backend update." }); }
     })();
   }, []);
 
@@ -71,21 +71,21 @@ export default function VillageInfo() {
                       boxShadow: "none", background: "var(--gv-surface-muted)" };
   return (
     <section style={{ margin: "24px 0" }}>
-      <h2>🌦️ Mausam Alert (Bijnor, real forecast)</h2>
-      {alerts === null && <p className="gv-muted">Mausam load ho raha hai…</p>}
-      {alerts?.length === 0 && <p className="gv-alert">Agle 3 din koi khaas mausam alert nahi hai ✅</p>}
+      <h2>🌦️ Weather Alert (Bijnor, real forecast)</h2>
+      {alerts === null && <p className="gv-muted">Loading weather…</p>}
+      {alerts?.length === 0 && <p className="gv-alert">No major weather alerts for the next 3 days ✅</p>}
       {alerts?.map((a, i) => <div key={i} className="gv-alert gv-alert-warning" style={{ marginBottom: "10px" }}>{a}</div>)}
 
-      <h2>🏛️ Sarkari Yojana Jankari</h2>
+      <h2>🏛️ Government Schemes</h2>
       {schemes.map((s) => (
         <div key={s.name} className="gv-card" style={cardStyle}>
           <strong>{s.name}</strong> — {s.for}
           <p style={{ margin: "6px 0" }}>{s.benefit}</p>
-          <a href={s.url} target="_blank" rel="noreferrer" style={{ fontWeight: 600, fontSize: "14px" }}>Official website par apply/status dekhein →</a>
+          <a href={s.url} target="_blank" rel="noreferrer" style={{ fontWeight: 600, fontSize: "14px" }}>Apply / check status on the official website →</a>
         </div>
       ))}
 
-      <h2>🧺 Mandi Bhav</h2>
+      <h2>🧺 Mandi Prices</h2>
       {mandi?.status === "success" && mandi.prices.length > 0 ? (
         mandi.prices.slice(0, 15).map((p, i) => (
           <div key={i} className="gv-card" style={cardStyle}>
@@ -94,7 +94,7 @@ export default function VillageInfo() {
           </div>
         ))
       ) : (
-        <p className="gv-muted">{mandi?.message || "Mandi bhav load ho raha hai…"}</p>
+        <p className="gv-muted">{mandi?.message || "Loading mandi prices…"}</p>
       )}
     </section>
   );

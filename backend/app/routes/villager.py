@@ -24,29 +24,29 @@ router = APIRouter(tags=["Villager Features"])
 # Asal rashtriya helpline number (Bharat sarkar).
 NATIONAL_HELPLINES = [
     {"name": "Emergency (Police/Fire/Ambulance)", "phone": "112",
-     "category": "emergency", "note": "Kisi bhi aapat sthiti me sabse pehle"},
+     "category": "emergency", "note": "Call this first in any emergency"},
     {"name": "Ambulance", "phone": "108", "category": "hospital",
-     "note": "Muft ambulance seva"},
-    {"name": "Fire Brigade (Aag)", "phone": "101", "category": "emergency",
+     "note": "Free ambulance service"},
+    {"name": "Fire Brigade", "phone": "101", "category": "emergency",
      "note": ""},
-    {"name": "Mahila Helpline", "phone": "181", "category": "women",
-     "note": "Mahilaon ki suraksha/sahayta"},
-    {"name": "Mahila Police Helpline", "phone": "1091", "category": "women",
+    {"name": "Women Helpline", "phone": "181", "category": "women",
+     "note": "Safety and support for women"},
+    {"name": "Women Police Helpline", "phone": "1091", "category": "women",
      "note": ""},
     {"name": "Child Helpline", "phone": "1098", "category": "children",
-     "note": "Bacchon ki suraksha ke liye"},
+     "note": "For children's safety"},
     {"name": "Cyber Fraud Helpline", "phone": "1930", "category": "fraud",
-     "note": "Online thagi ho to turant call karein"},
-    {"name": "Bijli Shikayat", "phone": "1912", "category": "electricity",
-     "note": "Bijli vibhag ki shikayat"},
-    {"name": "Kisan Call Centre", "phone": "1800-180-1551",
-     "category": "kisan", "note": "Fasal ki muft salah, subah 6 – raat 10"},
+     "note": "Call immediately if you face online fraud"},
+    {"name": "Electricity Complaint", "phone": "1912", "category": "electricity",
+     "note": "Complaints to the electricity department"},
+    {"name": "Farmer Call Centre", "phone": "1800-180-1551",
+     "category": "kisan", "note": "Free crop advice, 6 AM - 10 PM"},
     {"name": "PM-KISAN Helpline", "phone": "155261", "category": "kisan",
-     "note": "PM-KISAN kisht ki jankari"},
-    {"name": "Pashu Ambulance (UP)", "phone": "1962", "category": "pashu",
-     "note": "Bimar pashu ke liye"},
-    {"name": "Railway Jankari", "phone": "139", "category": "travel",
-     "note": "Train ki jankari"},
+     "note": "PM-KISAN instalment information"},
+    {"name": "Animal Ambulance (UP)", "phone": "1962", "category": "pashu",
+     "note": "For sick animals"},
+    {"name": "Railway Enquiry", "phone": "139", "category": "travel",
+     "note": "Train information"},
 ]
 
 PHONE_RE = re.compile(r"^\+?[0-9][0-9 \-]{5,18}$")
@@ -55,7 +55,7 @@ PHONE_RE = re.compile(r"^\+?[0-9][0-9 \-]{5,18}$")
 def _clean_phone(value: str) -> str:
     value = (value or "").strip()
     if not PHONE_RE.match(value):
-        raise ValueError("Sahi phone number daalein (sirf ank, + aur - chalega)")
+        raise ValueError("Please enter a valid phone number (only digits, + and - are allowed)")
     return value
 
 
@@ -83,7 +83,7 @@ def get_directory(db: Session = Depends(get_db)):
     return {"status": "success",
             "helplines": NATIONAL_HELPLINES,
             "local": [_directory_out(e) for e in local],
-            "note": "Sthaniya number panchayat/admin jodti hai."}
+            "note": "Local numbers are added by the panchayat/admin."}
 
 
 @router.post("/directory/")
@@ -102,7 +102,7 @@ def delete_directory_entry(entry_id: int, db: Session = Depends(get_db),
     entry = db.query(DirectoryEntry).filter(
         DirectoryEntry.id == entry_id).first()
     if not entry:
-        raise HTTPException(status_code=404, detail="Entry nahi mili")
+        raise HTTPException(status_code=404, detail="Entry not found")
     db.delete(entry)
     db.commit()
     return {"status": "success", "deleted_id": entry_id}
@@ -111,66 +111,66 @@ def delete_directory_entry(entry_id: int, db: Session = Depends(get_db),
 # ------------------------------------------------------------ fasal calendar
 # Mahina -> (mausam, bovaai, katai, is mahine ke kaam/salah)
 CROP_CALENDAR = {
-    1: ("Rabi", ["Sarson (pachheti)", "Sabzi (tamatar, mirch nursery)"],
-        ["Ganna katai jaari"],
-        ["Gehu me dusri sinchai aur urea ki dusri khuraak (21-25 din par pehli ho chuki ho to).",
-         "Pale se bachav: raat ko halki sinchai/dhuan, aalu-sarson dhakein.",
-         "Sarson me maahu (aphid) dekhein, zyada ho to KVK se salah lein."]),
-    2: ("Rabi", ["Zaid moong/urad ki taiyaari", "Kharbooza-tarjbooj (nadi kinare)"],
-        ["Sarson katai shuru (pachheti)"],
-        ["Gehu me baali aane par sinchai zaroor karein.",
-         "Aalu khodai aur bhandaran ki taiyaari karein.",
-         "Aam ke pedon me baur par keet-nigrah rakhein, dawai KVK salah se."]),
-    3: ("Rabi/Zaid", ["Moong, urad, lobhiya (Zaid)", "Bhindi, lauki, karela"],
-        ["Sarson, chana, masoor katai", "Aalu khodai"],
-        ["Gehu pakne ke kareeb ho to sinchai band karein.",
-         "Zaid dalhan ke liye beej upchaar karke bovaai karein.",
-         "Kataai ke baad khali khet me hari khaad (dhaincha) ki yojana banayein."]),
-    4: ("Zaid", ["Moong/urad (pachheti)", "Chara (jowar, makka)"],
-        ["Gehu katai", "Chana/masoor katai"],
-        ["Gehu katai ke baad bhoosa surakshit rakhein, aag se door.",
-         "Garmi me pashuon ko chhaon aur saaf paani dein.",
-         "Kharif ke liye beej aur khaad ki advance booking karein."]),
-    5: ("Zaid", ["Dhaincha (hari khaad)", "Sabzi (bhindi, lauki)"],
-        ["Moong katai shuru"],
-        ["Khet ki gehri jutai karke dhoop lagayein (keet kam hote hain).",
-         "Dhan ki nursery ke liye jagah aur beej taiyaar karein.",
-         "Mitti parikshan karayein — khaad ki sahi matra pata chalegi."]),
-    6: ("Kharif shuru", ["Dhan nursery", "Makka, jowar, bajra", "Arhar, moong"],
-        ["Moong katai"],
-        ["Mansoon aane par dhan nursery daalein (25-30 din ki paudh ropai ke liye).",
-         "Barsaat se pehle naali/medh theek karein taaki paani na ruke.",
-         "Beej upchaar zaroor karein (fungicide + jeevanu khaad)."]),
-    7: ("Kharif", ["Dhan ropai", "Bajra, til, soyabean", "Sabzi"],
+    1: ("Rabi", ["Mustard (late-sown)", "Vegetables (tomato, chilli nursery)"],
+        ["Sugarcane harvesting continues"],
+        ["Give wheat its second irrigation and second dose of urea (if the first was done at 21-25 days).",
+         "Protect from frost: light irrigation/smoke at night, cover potato and mustard.",
+         "Check mustard for aphids; if heavy, take advice from the KVK."]),
+    2: ("Rabi", ["Prepare for zaid green gram/black gram", "Muskmelon-watermelon (river banks)"],
+        ["Mustard harvesting begins (late-sown)"],
+        ["Irrigate wheat when the ears emerge.",
+         "Prepare for potato digging and storage.",
+         "Watch mango blossom for pests; spray only on KVK advice."]),
+    3: ("Rabi/Zaid", ["Green gram, black gram, cowpea (zaid)", "Okra, bottle gourd, bitter gourd"],
+        ["Mustard, chickpea, lentil harvesting", "Potato digging"],
+        ["Stop irrigating wheat as it nears ripening.",
+         "Treat seed and sow zaid pulses.",
+         "Plan green manure (dhaincha) in fields left empty after harvest."]),
+    4: ("Zaid", ["Green gram/black gram (late-sown)", "Fodder (sorghum, maize)"],
+        ["Wheat harvesting", "Chickpea/lentil harvesting"],
+        ["Store wheat straw safely after harvest, away from fire.",
+         "Give livestock shade and clean water in the heat.",
+         "Book seed and fertiliser in advance for kharif."]),
+    5: ("Zaid", ["Dhaincha (green manure)", "Vegetables (okra, bottle gourd)"],
+        ["Green gram harvesting begins"],
+        ["Deep-plough fields and expose them to the sun (reduces pests).",
+         "Prepare the site and seed for the paddy nursery.",
+         "Get soil tested — it tells you the right fertiliser dose."]),
+    6: ("Kharif begins", ["Paddy nursery", "Maize, sorghum, pearl millet", "Pigeon pea, green gram"],
+        ["Green gram harvesting"],
+        ["Sow the paddy nursery when the monsoon arrives (25-30 day seedlings for transplanting).",
+         "Repair drains/bunds before the rains so water does not stagnate.",
+         "Always treat seed (fungicide + biofertiliser)."]),
+    7: ("Kharif", ["Paddy transplanting", "Pearl millet, sesame, soybean", "Vegetables"],
         [],
-        ["Dhan ropai samay par karein, 2-3 paudh per jagah.",
-         "Khaad ki pehli khuraak ropai ke samay dein.",
-         "Khet me 2-5 cm paani banaye rakhein, zyada bharav na ho."]),
-    8: ("Kharif", ["Sabzi (phool gobhi nursery)"],
-        ["Makka katai shuru (ageti)"],
-        ["Dhan me urea ki dusri khuraak kalle nikalne par dein.",
-         "Keet-bimari ki niyamit nigrani karein, photo lekar KVK dikhayein.",
-         "Ganna me bandhai (tying) karein taaki gire nahi."]),
-    9: ("Kharif/Rabi taiyaari", ["Sarson nursery taiyaari", "Sabzi"],
-        ["Makka, bajra, moong katai"],
-        ["Dhan me baali aane par paani banaye rakhein.",
-         "Rabi ke liye beej (gehu, sarson, chana) ka intzaam karein.",
-         "Kataai ke baad fasal avashesh jalayein nahi, mitti me milayein."]),
-    10: ("Rabi shuru", ["Sarson, chana, masoor, matar", "Aalu bovaai shuru"],
-         ["Dhan katai", "Soyabean/til katai"],
-         ["Sarson-chana ki bovaai October ke dusre pakhwade tak karein.",
-          "Aalu ke liye pramanit beej aur khet ki taiyaari karein.",
-          "Dhan katai ke baad gehu ke liye khet taiyaar karein."]),
-    11: ("Rabi", ["Gehu bovaai (sabse sahi samay)", "Aalu, lahsun, pyaaz"],
-         ["Dhan katai jaari", "Ganna katai shuru"],
-         ["Gehu ki bovaai 15-25 November sabse upyukt hai.",
-          "Gehu me pehli sinchai 21 din (CRI stage) par zaroor karein.",
-          "Sarson me pehli sinchai phool aane se pehle dein."]),
-    12: ("Rabi", ["Gehu (pachheti kismein)", "Sabzi"],
-         ["Ganna katai"],
-         ["Gehu me kharpatwar niyantran 30-35 din par karein.",
-          "Pale ki chetaavni par halki sinchai karein.",
-          "Pashuon ko thand se bachayein, hara chara aur mineral mixture dein."]),
+        ["Transplant paddy on time, 2-3 seedlings per hill.",
+         "Apply the first fertiliser dose at transplanting.",
+         "Maintain 2-5 cm of water in the field; avoid excess flooding."]),
+    8: ("Kharif", ["Vegetables (cauliflower nursery)"],
+        ["Maize harvesting begins (early)"],
+        ["Apply the second urea dose to paddy at tillering.",
+         "Monitor regularly for pests and disease; take a photo to the KVK.",
+         "Tie up sugarcane so it does not fall over."]),
+    9: ("Kharif / Rabi preparation", ["Prepare mustard nursery", "Vegetables"],
+        ["Maize, pearl millet, green gram harvesting"],
+        ["Maintain water in paddy when ears emerge.",
+         "Arrange seed for rabi (wheat, mustard, chickpea).",
+         "Do not burn crop residue after harvest; mix it into the soil."]),
+    10: ("Rabi begins", ["Mustard, chickpea, lentil, peas", "Potato sowing begins"],
+         ["Paddy harvesting", "Soybean/sesame harvesting"],
+         ["Sow mustard and chickpea by the second fortnight of October.",
+          "Prepare certified seed and the field for potato.",
+          "Prepare fields for wheat after paddy harvest."]),
+    11: ("Rabi", ["Wheat sowing (best time)", "Potato, garlic, onion"],
+         ["Paddy harvesting continues", "Sugarcane harvesting begins"],
+         ["15-25 November is the best time to sow wheat.",
+          "Give wheat its first irrigation at 21 days (CRI stage).",
+          "Give mustard its first irrigation before flowering."]),
+    12: ("Rabi", ["Wheat (late-sown varieties)", "Vegetables"],
+         ["Sugarcane harvesting"],
+         ["Control weeds in wheat at 30-35 days.",
+          "Irrigate lightly if frost is forecast.",
+          "Protect livestock from the cold; give green fodder and mineral mixture."]),
 }
 
 
@@ -184,9 +184,9 @@ def crop_calendar(month: int):
 def get_crop_calendar(month: int = Query(default=None, ge=1, le=12)):
     m = month or date.today().month
     return {"status": "success", **crop_calendar(m),
-            "note": "Ye aam salah hai (Uttar Bharat/UP). Apne khet ke hisaab "
-                    "se sthaniya KVK ya Kisan Call Centre 1800-180-1551 se "
-                    "pushti karein."}
+            "note": "This is general advice (North India/UP). Please confirm "
+                    "with your local KVK or the Farmer Call Centre on "
+                    "1800-180-1551 for your own field."}
 
 
 # --------------------------------------------------------------- marketplace
@@ -225,8 +225,8 @@ def list_marketplace(category: str = Query(default=None, max_length=50),
         q = q.filter(MarketplacePost.post_type == post_type)
     posts = q.order_by(MarketplacePost.id.desc()).limit(100).all()
     return {"status": "success", "posts": [_post_out(p) for p in posts],
-            "note": "Sauda karne se pehle cheez dekh kar, daam pakka karke "
-                    "hi paisa dein. GramVerse sirf jankari ka madhyam hai."}
+            "note": "Inspect the item and confirm the price before paying. "
+                    "GramVerse is only an information platform."}
 
 
 @router.post("/marketplace/")
@@ -245,10 +245,10 @@ def _own_post(post_id, db, user):
     post = db.query(MarketplacePost).filter(
         MarketplacePost.id == post_id).first()
     if not post:
-        raise HTTPException(status_code=404, detail="Post nahi mili")
+        raise HTTPException(status_code=404, detail="Post not found")
     if post.user_id != user.id and user.role not in ADMIN_ROLES:
         raise HTTPException(status_code=403,
-                            detail="Sirf post karne wala ye kar sakta hai")
+                            detail="Only the person who created this post can do this")
     return post
 
 

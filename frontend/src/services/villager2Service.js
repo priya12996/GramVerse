@@ -5,13 +5,13 @@ import { get, post, patch, del } from "./api";
 // saaf Hindi message dikhta hai, nakli data kabhi nahi.
 
 export const BACKEND_OLD_MSG =
-  "Ye feature backend update ke baad live hoga. Thodi der baad phir try karein.";
+  "This feature will go live after the backend update. Please try again in a little while.";
 
 // Error ko user ke samajh aane wale Hindi message me badlo.
 export function featureError(e, fallback) {
   if (e?.status === 404) return BACKEND_OLD_MSG;
-  if (e?.status === 401) return "Pehle login karein, phir try karein.";
-  return e?.message || fallback || "Kuch gadbad ho gayi, dobara try karein.";
+  if (e?.status === 401) return "Please log in first, then try again.";
+  return e?.message || fallback || "Something went wrong, please try again.";
 }
 
 export function isLoggedIn() {
@@ -23,11 +23,12 @@ export function timeAgoHindi(iso) {
   if (!iso) return "";
   const then = new Date(iso.endsWith("Z") ? iso : `${iso}Z`).getTime();
   const mins = Math.max(0, Math.round((Date.now() - then) / 60000));
-  if (mins < 1) return "abhi-abhi";
-  if (mins < 60) return `${mins} minute pehle`;
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} minute${mins === 1 ? "" : "s"} ago`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours} ghante pehle`;
-  return `${Math.floor(hours / 24)} din pehle`;
+  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  const days = Math.floor(hours / 24);
+  return `${days} day${days === 1 ? "" : "s"} ago`;
 }
 
 // ---------------------------------------------------------- outage board

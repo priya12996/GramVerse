@@ -57,7 +57,7 @@ function Login() {
      <div className="gv-auth-card">
       <h1>🌿 GramVerse Login</h1>
       <p className="gv-subtitle" style={{ marginBottom: "20px" }}>
-        Apne account se login karke dashboard kholein.
+        Log in to your account to open the dashboard.
       </p>
       <form onSubmit={handleLogin}>
         <div className="gv-field">
@@ -84,29 +84,29 @@ function Login() {
 
       <p style={{ marginTop: "16px" }}>
         <button type="button" className="gv-btn gv-btn-ghost" onClick={() => setShowReset(!showReset)}>
-          Password bhool gaye?
+          Forgot your password?
         </button>
       </p>
       {showReset && (
         <div style={{ padding: "16px", border: "1px solid var(--gv-border)", borderRadius: "var(--gv-radius)", background: "var(--gv-surface-muted)" }}>
-          <p>Upar wale email par reset OTP bhejenge.</p>
+          <p>We will send a reset OTP to the email above.</p>
           <button type="button" className="gv-btn gv-btn-ghost" style={{ marginTop: "10px" }} disabled={busy || !email} onClick={async () => {
             setBusy(true);
             try { const d = await forgotPassword(email);
               setMessage(d.demo_otp ? `Demo OTP: ${d.demo_otp}` : d.message);
             } catch (e) { setMessage(e.message); } finally { setBusy(false); }
-          }}>OTP bhejo</button>
+          }}>Send OTP</button>
           <div style={{ marginTop: "12px" }}>
             <input placeholder="6-digit OTP" value={resetOtp}
               onChange={(e) => setResetOtp(e.target.value)} className="gv-input" style={{ marginBottom: "8px" }} />
-            <input type="password" placeholder="Naya password (min 8)" value={newPassword}
+            <input type="password" placeholder="New password (min 8)" value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)} className="gv-input" style={{ marginBottom: "8px" }} />
             <button type="button" className="gv-btn gv-btn-primary" disabled={busy} onClick={async () => {
               setBusy(true);
               try { const d = await resetPassword(email, resetOtp, newPassword);
                 setMessage(d.message); if (d.status === "success") setShowReset(false);
               } catch (e) { setMessage(e.message); } finally { setBusy(false); }
-            }}>Password reset karo</button>
+            }}>Reset password</button>
           </div>
         </div>
       )}

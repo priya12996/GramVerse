@@ -48,7 +48,7 @@ def test_crop_calendar_every_month():
         r = client.get(f"/village-info/crop-calendar?month={m}").json()
         assert r["month"] == m and r["season"] and r["kaam_salah"]
     nov = client.get("/village-info/crop-calendar?month=11").json()
-    assert any("Gehu" in b for b in nov["bovaai"])
+    assert any("Wheat" in b for b in nov["bovaai"])
     assert client.get("/village-info/crop-calendar?month=13").status_code == 422
 
 

@@ -50,9 +50,9 @@ function Complaints() {
 
   return (
     <div className="gv-page gv-page-narrow">
-      <h1 className="gv-page-title">📢 Shikayat / Complaints</h1>
+      <h1 className="gv-page-title">📢 Complaints</h1>
       <p className="gv-subtitle">
-        Gaon ki problem — sadak, paani, bijli, safai — yahan darj karein aur status dekhein.
+        Report village problems — roads, water, electricity, sanitation — and track their status here.
       </p>
 
       <ComplaintForm onSubmit={handleSubmit} />
@@ -64,17 +64,17 @@ function Complaints() {
       {!loading && !backendDown && message && <p className="gv-alert">{message}</p>}
       {!loading && !backendDown && complaints.length === 0 && (
         <div className="gv-empty">
-          No complaints yet — pehli complaint aap upar wale form se darj kar sakte hain.
+          No complaints yet — you can file the first complaint using the form above.
         </div>
       )}
 
       {mine && mine.length > 0 && (
         <>
-          <h2 className="gv-section-title">Meri complaints — status</h2>
+          <h2 className="gv-section-title">My complaints — status</h2>
           {mine.map((c) => (
             <ComplaintCard key={`mine-${c.id}`} complaint={c} />
           ))}
-          <h2 className="gv-section-title">Sab complaints</h2>
+          <h2 className="gv-section-title">All complaints</h2>
         </>
       )}
       {complaints.map((c) => (

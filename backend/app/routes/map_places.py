@@ -17,7 +17,7 @@ def nearby_places(
     except Exception:
         raise HTTPException(
             status_code=502,
-            detail="OpenStreetMap se real data abhi nahi mil paaya. Thodi der baad try karein.",
+            detail="Real data from OpenStreetMap is not available right now. Please try again in a little while.",
         )
     counts = {}
     for place in places:

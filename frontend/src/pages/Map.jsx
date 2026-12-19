@@ -93,14 +93,14 @@ const CATEGORY_LABELS = {
 };
 
 const FALLBACK_NAMES = {
-  house: "Settlement (OSM me naam nahi hai)",
-  school: "School (OSM me naam nahi hai)",
-  hospital: "Health facility (OSM me naam nahi hai)",
-  water: "Water point (OSM me naam nahi hai)",
-  electricity: "Electricity facility (OSM me naam nahi hai)",
-  agriculture: "Agricultural land (OSM me naam nahi hai)",
-  panchayat: "Government office (OSM me naam nahi hai)",
-  road: "Road (OSM me naam nahi hai)",
+  house: "Settlement (unnamed in OSM)",
+  school: "School (unnamed in OSM)",
+  hospital: "Health facility (unnamed in OSM)",
+  water: "Water point (unnamed in OSM)",
+  electricity: "Electricity facility (unnamed in OSM)",
+  agriculture: "Agricultural land (unnamed in OSM)",
+  panchayat: "Government office (unnamed in OSM)",
+  road: "Road (unnamed in OSM)",
 };
 
 
@@ -342,8 +342,8 @@ function Map() {
       </h1>
 
       <p className="gv-subtitle" style={{ marginBottom: "16px" }}>
-        Registered village ke aas-paas ki asli jagahen — schools,
-        hospitals, roads, paani, bijli — OpenStreetMap ke real data se.
+        Real places around the registered village — schools, hospitals,
+        roads, water and electricity — from real OpenStreetMap data.
       </p>
 
       <p
@@ -359,20 +359,20 @@ function Map() {
         }}
       >
         {placesState === "loading" &&
-          "📍 OpenStreetMap se aas-paas ki real jagahen load ho rahi hain…"}
+          "📍 Loading real places nearby from OpenStreetMap…"}
         {placesState === "ready" && (
           <>
-            📍 <strong>OpenStreetMap se real data:</strong> village ke 5 km
-            ke andar <strong>{places.length} asli jagahen</strong> mili
-            hain. Kisi category me data na mile to woh khaali dikhegi —
-            nakli point nahi banaya jata.{" "}
+            📍 <strong>Real data from OpenStreetMap:</strong> found{" "}
+            <strong>{places.length} real places</strong> within 5 km of the
+            village. If a category has no data it will appear empty — no fake
+            points are created.{" "}
             {complaints.length > 0 &&
               complaintsWithCoords.length === 0 &&
-              `Database me ${complaints.length} complaints hain, lekin unke coordinates saved nahi hain, isliye complaint markers map par nahi dikh rahe.`}
+              `The database has ${complaints.length} complaints, but their coordinates are not saved, so complaint markers are not shown on the map.`}
           </>
         )}
         {placesState === "error" &&
-          "⚠️ OpenStreetMap se real data abhi load nahi ho paaya. Map par sirf registered village dikh raha hai — sample points nahi dikhaye jate. Thodi der baad page refresh karein."}
+          "⚠️ Real data from OpenStreetMap could not be loaded right now. Only the registered village is shown on the map — no sample points are displayed. Please refresh the page in a little while."}
       </p>
 
 
@@ -635,7 +635,7 @@ function Map() {
                     </p>
                   )}
                   <p style={{ margin: "4px 0" }}>
-                    <strong>Village se doori:</strong> {place.distance_km} km
+                    <strong>Distance from village:</strong> {place.distance_km} km
                   </p>
                   <p
                     style={{
@@ -645,7 +645,7 @@ function Map() {
                       fontWeight: 600,
                     }}
                   >
-                    ✅ OpenStreetMap se real data
+                    ✅ Real data from OpenStreetMap
                   </p>
                 </div>
               </Popup>
@@ -751,9 +751,8 @@ function Map() {
                   color: "#92400e",
                 }}
               >
-                📍 Location (latitude/longitude) abhi add nahi hai,
-                isliye ye village map par marker ke roop me nahi
-                dikh raha.
+                📍 Location (latitude/longitude) has not been added yet,
+                so this village is not shown as a marker on the map.
               </p>
             )}
 

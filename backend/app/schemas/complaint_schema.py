@@ -21,7 +21,7 @@ class ComplaintBase(BaseModel):
         if not v.startswith(("data:image/jpeg;base64,",
                              "data:image/png;base64,",
                              "data:image/webp;base64,")):
-            raise ValueError("Photo sirf JPEG/PNG/WebP image ho sakti hai")
+            raise ValueError("The photo must be a JPEG/PNG/WebP image")
         return v
     longitude: Optional[float] = Field(default=None, ge=-180, le=180)
 

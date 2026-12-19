@@ -32,7 +32,7 @@ export default function BloodDonors() {
     } catch (e) {
       setDonors([]);
       setMsg(featureError(e,
-        "Donor list load nahi ho payi — server jaag raha hoga, thodi der baad try karein."));
+        "Could not load the donor list — the server may be waking up, please try again in a little while."));
     }
   };
 
@@ -41,7 +41,7 @@ export default function BloodDonors() {
   const submit = async (ev) => {
     ev.preventDefault();
     if (!form.consent) {
-      setMsg("Pehle consent wala checkbox tick karein — bina sahmati register nahi hoga.");
+      setMsg("Please tick the consent checkbox first — registration is not possible without consent.");
       return;
     }
     setBusy(true);
@@ -53,10 +53,10 @@ export default function BloodDonors() {
         phone: form.phone.trim(),
         consent: true,
       });
-      setMsg("✅ Dhanyavaad! Aap blood donor ke roop me register ho gaye.");
+      setMsg("✅ Thank you! You are now registered as a blood donor.");
       load();
     } catch (e) {
-      setMsg(featureError(e, "Register nahi ho paya, dobara try karein."));
+      setMsg(featureError(e, "Registration failed, please try again."));
     } finally {
       setBusy(false);
     }
@@ -64,23 +64,23 @@ export default function BloodDonors() {
 
   const act = async (fn, doneMsg) => {
     try { await fn(); setMsg(doneMsg); load(); }
-    catch (e) { setMsg(featureError(e, "Nahi ho paya, dobara try karein.")); }
+    catch (e) { setMsg(featureError(e, "Something went wrong, please try again.")); }
   };
 
   return (
     <div className="gv-page">
       <h1 className="gv-section-title">🩸 Blood Donor Directory</h1>
       <p>
-        Zaroorat padne par apne gaon ke aas-paas ke blood donor dhoondhein
-        aur seedha call karein. Aapat sthiti me <a href="tel:108">108</a>{" "}
-        ambulance par bhi call karein.
+        Find blood donors near your village when you need one and call them
+        directly. In an emergency, also call the <a href="tel:108">108</a>{" "}
+        ambulance.
       </p>
       <p role="note" className="gv-alert">
-        🔒 Privacy: Is directory me sirf wahi log hain jinhone khud register
-        karke sahmati di hai. <strong>Register karne par aapka naam aur
-        mobile number sabko dikhega</strong> taaki zarooratmand call kar
-        sake. Aap kabhi bhi apna record hata sakte hain ya "abhi uplabdh
-        nahi" mark kar sakte hain.
+        🔒 Privacy: This directory only lists people who registered themselves
+        and gave consent. <strong>When you register, your name and mobile
+        number will be visible to everyone</strong> so that people in need can
+        call you. You can remove your record at any time or mark yourself
+        "not available right now".
       </p>
 
       {msg && <p role="alert" className="gv-alert">{msg}</p>}
@@ -89,7 +89,7 @@ export default function BloodDonors() {
         <button type="button"
                 className={group === "" ? "gv-btn gv-btn-primary" : "gv-btn gv-btn-ghost"}
                 onClick={() => { setGroup(""); load("", availableOnly); }}>
-          Sab group
+          All groups
         </button>
         {BLOOD_GROUPS.map((g) => (
           <button key={g} type="button"
@@ -105,15 +105,15 @@ export default function BloodDonors() {
                  setAvailableOnly(e.target.checked);
                  load(group, e.target.checked);
                }} />{" "}
-        Sirf abhi uplabdh donor dikhayein
+        Show only currently available donors
       </label>
 
-      {donors === null && <p className="gv-empty">Donor list load ho rahi hai…</p>}
+      {donors === null && <p className="gv-empty">Loading donor list…</p>}
       {donors?.length === 0 && !msg && (
         <p className="gv-empty">
           {group
-            ? `${group} group ka abhi koi donor register nahi hai.`
-            : "Abhi koi donor register nahi hai — pehle donor aap banein!"}
+            ? `No donor with blood group ${group} is registered yet.`
+            : "No donors registered yet — be the first donor!"}
         </p>
       )}
 
@@ -122,13 +122,13 @@ export default function BloodDonors() {
           <div key={d.id} className="gv-card">
             <span className="gv-badge">🩸 {d.blood_group}</span>{" "}
             <span className="gv-badge">
-              {d.available ? "✅ Uplabdh hai" : "⏸️ Abhi uplabdh nahi"}
+              {d.available ? "✅ Available" : "⏸️ Not available right now"}
             </span>
             <h3 style={{ margin: "0.5rem 0 0.25rem" }}>{d.name}</h3>
             {d.village && <p style={{ margin: "0.25rem 0" }}>📍 {d.village}</p>}
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
               <a className="gv-btn gv-btn-primary" href={`tel:${d.phone}`}>
-                📞 Call karein: {d.phone}
+                📞 Call: {d.phone}
               </a>
               {d.mine && (
                 <>
@@ -136,14 +136,14 @@ export default function BloodDonors() {
                           onClick={() => act(
                             () => setDonorAvailability(d.id, !d.available),
                             d.available
-                              ? "Aapko 'abhi uplabdh nahi' mark kar diya."
-                              : "Aapko 'uplabdh' mark kar diya.")}>
-                    {d.available ? "Abhi uplabdh nahi" : "Uplabdh hoon"}
+                              ? "You have been marked as 'not available right now'."
+                              : "You have been marked as 'available'.")}>
+                    {d.available ? "Not available right now" : "I am available"}
                   </button>
                   <button type="button" className="gv-btn gv-btn-ghost"
                           onClick={() => act(() => deleteBloodDonor(d.id),
-                            "Aapka donor record hata diya gaya.")}>
-                    Mera record hatayein
+                            "Your donor record has been removed.")}>
+                    Remove my record
                   </button>
                 </>
               )}
@@ -153,14 +153,14 @@ export default function BloodDonors() {
       </div>
 
       <section className="gv-card" style={{ marginTop: "1.5rem" }}>
-        <h2 className="gv-section-title">Blood donor banein (register karein)</h2>
+        <h2 className="gv-section-title">Become a blood donor (register)</h2>
         {!loggedIn ? (
           <p className="gv-empty">
-            Donor register karne ke liye pehle <Link to="/login">login karein</Link>.
+            Please <Link to="/login">log in</Link> first to register as a donor.
           </p>
         ) : (
           <form onSubmit={submit}>
-            <input className="gv-input" required placeholder="Aapka naam"
+            <input className="gv-input" required placeholder="Your name"
                    value={form.name}
                    onChange={(e) => setForm({ ...form, name: e.target.value })} />
             <select className="gv-select" value={form.blood_group}
@@ -169,24 +169,24 @@ export default function BloodDonors() {
                 <option key={g} value={g}>{g}</option>
               ))}
             </select>
-            <input className="gv-input" placeholder="Apna gaon"
+            <input className="gv-input" placeholder="Your village"
                    value={form.village}
                    onChange={(e) => setForm({ ...form, village: e.target.value })} />
             <input className="gv-input" required
-                   placeholder="Mobile number (sabko dikhega, log call karenge)"
+                   placeholder="Mobile number (visible to everyone, people will call you)"
                    value={form.phone}
                    onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             <label style={{ display: "block", margin: "0.75rem 0" }}>
               <input type="checkbox" checked={form.consent}
                      onChange={(e) => setForm({ ...form, consent: e.target.checked })} />{" "}
-              Main sahmat hoon ki mera naam, blood group, gaon aur mobile
-              number is directory me sabko dikhaya jaye taaki zaroorat padne
-              par log mujhe call kar sakein. (Bina is sahmati ke register
-              nahi hoga.)
+              I agree that my name, blood group, village and mobile number
+              will be shown to everyone in this directory so that people can
+              call me when needed. (Registration is not possible without this
+              consent.)
             </label>
             <button type="submit" className="gv-btn gv-btn-primary"
                     disabled={busy || !form.consent}>
-              {busy ? "Register ho raha hai…" : "Donor register karein"}
+              {busy ? "Registering…" : "Register as donor"}
             </button>
           </form>
         )}

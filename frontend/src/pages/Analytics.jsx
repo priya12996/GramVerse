@@ -20,7 +20,7 @@ function Analytics() {
       <p className="gv-subtitle">Live statistics pulled from the GramVerse backend.</p>
 
       {message && <p className="gv-alert gv-alert-warning" role="alert">{message}</p>}
-      {!summary && !message && <p className="gv-muted">Analytics load ho raha hai…</p>}
+      {!summary && !message && <p className="gv-muted">Loading analytics…</p>}
 
       {summary && (
         <>

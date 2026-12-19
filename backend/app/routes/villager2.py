@@ -39,7 +39,7 @@ OUTAGE_EXPIRY_HOURS = 24
 def _clean_phone(value: str) -> str:
     value = (value or "").strip()
     if not PHONE_RE.match(value):
-        raise ValueError("Sahi phone number daalein (sirf ank, + aur - chalega)")
+        raise ValueError("Please enter a valid phone number (only digits, + and - are allowed)")
     return value
 
 
@@ -111,8 +111,8 @@ def list_outages(outage_type: str = Query(default=None, max_length=20),
             "by_area": sorted(by_area.values(),
                               key=lambda e: -e["count"]),
         },
-        "note": "Ye gaon walo ki khud ki report hain. Bijli shikayat ke "
-                "liye 1912 par bhi call karein.",
+        "note": "These are reports from villagers themselves. For electricity "
+                "complaints, also call 1912.",
     }
 
 
@@ -131,11 +131,11 @@ def _outage_for_action(report_id, db, user):
     report = db.query(OutageReport).filter(
         OutageReport.id == report_id).first()
     if not report:
-        raise HTTPException(status_code=404, detail="Report nahi mili")
+        raise HTTPException(status_code=404, detail="Report not found")
     if report.user_id != user.id and user.role not in ADMIN_ROLES:
         raise HTTPException(
             status_code=403,
-            detail="Sirf report karne wala ya panchayat/admin ye kar sakta hai")
+            detail="Only the person who reported it or the panchayat/admin can do this")
     return report
 
 
@@ -200,8 +200,8 @@ def list_lost_found(post_type: str = Query(default=None, max_length=10),
     posts = q.order_by(LostFoundPost.id.desc()).limit(100).all()
     return {"status": "success",
             "posts": [_lost_found_out(p, user) for p in posts],
-            "note": "Sampark karne se pehle pehchan pakki karein — document/"
-                    "mobile ke number ka kuch hissa poochh kar tasalli karein."}
+            "note": "Verify identity before making contact — ask for part of "
+                    "the document/mobile number to confirm."}
 
 
 @router.post("/lost-found/")
@@ -219,10 +219,10 @@ def _own_lost_found(post_id, db, user):
     post = db.query(LostFoundPost).filter(
         LostFoundPost.id == post_id).first()
     if not post:
-        raise HTTPException(status_code=404, detail="Post nahi mili")
+        raise HTTPException(status_code=404, detail="Post not found")
     if post.user_id != user.id:
         raise HTTPException(status_code=403,
-                            detail="Sirf post karne wala ye kar sakta hai")
+                            detail="Only the person who created this post can do this")
     return post
 
 
@@ -264,7 +264,7 @@ class BloodDonorCreate(BaseModel):
         value = (value or "").strip().upper().replace(" ", "")
         if value not in BLOOD_GROUPS:
             raise ValueError(
-                "Sahi blood group chunein (A+, A-, B+, B-, AB+, AB-, O+, O-)")
+                "Please choose a valid blood group (A+, A-, B+, B-, AB+, AB-, O+, O-)")
         return value
 
     @field_validator("consent")
@@ -272,8 +272,8 @@ class BloodDonorCreate(BaseModel):
     def _consent(cls, value):
         if value is not True:
             raise ValueError(
-                "Consent zaroori hai — aapka naam aur mobile number "
-                "directory me sabko dikhega")
+                "Consent is required — your name and mobile number will be "
+                "visible to everyone in the directory")
         return value
 
 
@@ -311,9 +311,9 @@ def list_blood_donors(blood_group: str = Query(default=None, max_length=5),
     return {"status": "success",
             "donors": [_donor_out(d, user) for d in donors],
             "blood_groups": list(BLOOD_GROUPS),
-            "note": "Ye donor khud register hue hain aur unhone number "
-                    "dikhane ki sahmati di hai. Aapat sthiti me 108 "
-                    "ambulance par bhi call karein."}
+            "note": "These donors registered themselves and consented to show "
+                    "their number. In an emergency, also call the 108 "
+                    "ambulance."}
 
 
 @router.post("/blood-donors/")
@@ -344,11 +344,11 @@ def set_donor_availability(donor_id: int, data: AvailabilityUpdate,
                            current_user=Depends(get_current_user)):
     donor = db.query(BloodDonor).filter(BloodDonor.id == donor_id).first()
     if not donor:
-        raise HTTPException(status_code=404, detail="Donor record nahi mila")
+        raise HTTPException(status_code=404, detail="Donor record not found")
     if donor.user_id != current_user.id:
         raise HTTPException(
             status_code=403,
-            detail="Sirf donor khud apni availability badal sakta hai")
+            detail="Only the donor can change their own availability")
     donor.available = data.available
     db.commit()
     db.refresh(donor)
@@ -360,12 +360,12 @@ def delete_blood_donor(donor_id: int, db: Session = Depends(get_db),
                        current_user=Depends(get_current_user)):
     donor = db.query(BloodDonor).filter(BloodDonor.id == donor_id).first()
     if not donor:
-        raise HTTPException(status_code=404, detail="Donor record nahi mila")
+        raise HTTPException(status_code=404, detail="Donor record not found")
     if (donor.user_id != current_user.id
             and current_user.role not in ADMIN_ROLES):
         raise HTTPException(
             status_code=403,
-            detail="Sirf donor khud ya panchayat/admin record hata sakta hai")
+            detail="Only the donor or the panchayat/admin can remove this record")
     db.delete(donor)
     db.commit()
     return {"status": "success", "deleted_id": donor_id}

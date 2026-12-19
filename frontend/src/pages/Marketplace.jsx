@@ -10,8 +10,8 @@ import {
 // Post backend DB me real save hoti hai; sirf post karne wala sold/delete
 // kar sakta hai. Backend purana ho to saaf message, nakli post nahi.
 const CATEGORIES = [
-  ["", "Sab"], ["fasal", "🌾 Fasal"], ["pashu", "🐄 Pashu"],
-  ["auzaar", "🚜 Auzaar/Machine"], ["beej", "🌱 Beej/Khaad"], ["other", "📦 Anya"],
+  ["", "All"], ["fasal", "🌾 Crops"], ["pashu", "🐄 Livestock"],
+  ["auzaar", "🚜 Tools/Machines"], ["beej", "🌱 Seeds/Fertilizer"], ["other", "📦 Other"],
 ];
 const CAT_LABEL = Object.fromEntries(CATEGORIES);
 
@@ -33,8 +33,8 @@ export default function Marketplace() {
     } catch (e) {
       setPosts([]);
       setMsg(e.status === 404
-        ? "Marketplace backend update ke baad live hoga."
-        : "Post load nahi ho paye — server jaag raha hoga, thodi der baad try karein.");
+        ? "The marketplace will go live after the backend update."
+        : "Could not load posts — the server may be waking up, please try again in a little while.");
     }
   };
 
@@ -47,19 +47,19 @@ export default function Marketplace() {
         ...form,
         price: form.price === "" ? null : Number(form.price),
       });
-      setMsg("✅ Aapki post lag gayi!");
+      setMsg("✅ Your post is live!");
       setForm({ ...form, title: "", price: "", quantity: "", description: "" });
       load();
     } catch (e) {
       setMsg(e.status === 404
-        ? "Marketplace backend update ke baad live hoga."
-        : e.message || "Post nahi lagi, dobara try karein.");
+        ? "The marketplace will go live after the backend update."
+        : e.message || "Post could not be published, please try again.");
     }
   };
 
   const act = async (fn, id, doneMsg) => {
     try { await fn(id); setMsg(doneMsg); load(); }
-    catch (e) { setMsg(e.message || "Nahi ho paya."); }
+    catch (e) { setMsg(e.message || "Something went wrong."); }
   };
 
 
@@ -67,10 +67,10 @@ export default function Marketplace() {
     <div className="marketplace">
 
       <main className="marketplace-main">
-      <span className="marketplace-label">GAON BAZAAR</span>
-      <h1>🧺 Gaon Bazaar (Bechna-Kharidna)</h1>
-      <p className="marketplace-subtitle">Fasal, pashu, auzaar, beej — gaon me hi sauda karein.
-         Sauda se pehle cheez dekh kar daam pakka karein.</p>
+      <span className="marketplace-label">VILLAGE MARKETPLACE</span>
+      <h1>🧺 Village Marketplace (Buy &amp; Sell)</h1>
+      <p className="marketplace-subtitle">Crops, livestock, tools and seeds — buy and sell right here in the village.
+         Inspect the item and confirm the price before paying.</p>
 
       <div className="marketplace-categories">
         {CATEGORIES.map(([value, label]) => (
@@ -83,17 +83,17 @@ export default function Marketplace() {
       </div>
 
       {msg && <p role="alert" className="marketplace-msg">{msg}</p>}
-      {posts === null && <p className="marketplace-empty">Post load ho rahe hain…</p>}
+      {posts === null && <p className="marketplace-empty">Loading posts…</p>}
       {posts?.length === 0 && !msg &&
-        <p className="marketplace-empty">Abhi koi post nahi hai — pehli post aap lagayein!</p>}
+        <p className="marketplace-empty">No posts yet — be the first to post!</p>}
       {posts?.map((p) => (
         <div key={p.id} className="marketplace-card">
-          <strong className="post-type">{p.post_type === "sell" ? "🟢 Bechna hai" : "🔵 Kharidna hai"}</strong>
+          <strong className="post-type">{p.post_type === "sell" ? "🟢 Selling" : "🔵 Buying"}</strong>
           {" · "}{CAT_LABEL[p.category] || p.category}
           <h3>{p.title}</h3>
           {p.price != null &&
             <p className="price">💰 ₹{p.price}{p.unit ? ` / ${p.unit}` : ""}
-              {p.quantity ? ` · Matra: ${p.quantity}` : ""}</p>}
+              {p.quantity ? ` · Quantity: ${p.quantity}` : ""}</p>}
           {p.description && <p>{p.description}</p>}
           <p className="author">
             {p.author_name}{p.village ? ` · ${p.village}` : ""} ·{" "}
@@ -102,12 +102,12 @@ export default function Marketplace() {
           {p.mine && (
             <div className="card-actions">
               <button type="button" className="marketplace-btn secondary"
-                      onClick={() => act(markMarketplaceSold, p.id, "✅ Sold mark ho gaya.")}>
-                Bik gaya / Kaam ho gaya
+                      onClick={() => act(markMarketplaceSold, p.id, "✅ Marked as sold.")}>
+                Mark as sold / done
               </button>{" "}
               <button type="button" className="marketplace-btn secondary"
-                      onClick={() => act(deleteMarketplacePost, p.id, "Post hata di gayi.")}>
-                Post hatayein
+                      onClick={() => act(deleteMarketplacePost, p.id, "Post removed.")}>
+                Remove post
               </button>
             </div>
           )}
@@ -115,16 +115,16 @@ export default function Marketplace() {
       ))}
 
       <section className="marketplace-form-card">
-      <h2>Apni post lagayein</h2>
-      {!loggedIn && <p className="marketplace-empty">Post lagane ke liye pehle login karein.</p>}
+      <h2>Create your post</h2>
+      {!loggedIn && <p className="marketplace-empty">Please log in first to create a post.</p>}
       <form onSubmit={submit}>
         <select className="marketplace-input" value={form.post_type} disabled={!loggedIn}
                 onChange={(e) => setForm({ ...form, post_type: e.target.value })}>
-          <option value="sell">Bechna hai</option>
-          <option value="buy">Kharidna hai</option>
+          <option value="sell">Selling</option>
+          <option value="buy">Buying</option>
         </select>
         <input className="marketplace-input" required disabled={!loggedIn}
-               placeholder="Kya bechna/kharidna hai? (jaise: Gehu 20 quintal)"
+               placeholder="What do you want to sell/buy? (e.g. Wheat, 20 quintals)"
                value={form.title}
                onChange={(e) => setForm({ ...form, title: e.target.value })} />
         <select className="marketplace-input" value={form.category} disabled={!loggedIn}
@@ -132,7 +132,7 @@ export default function Marketplace() {
           {CATEGORIES.slice(1).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
         <input className="marketplace-input" type="number" min="0" disabled={!loggedIn}
-               placeholder="Daam (₹) — khaali chhod sakte hain"
+               placeholder="Price (₹) — you may leave this blank"
                value={form.price}
                onChange={(e) => setForm({ ...form, price: e.target.value })} />
         <input className="marketplace-input" disabled={!loggedIn}
@@ -140,21 +140,21 @@ export default function Marketplace() {
                value={form.unit}
                onChange={(e) => setForm({ ...form, unit: e.target.value })} />
         <input className="marketplace-input" disabled={!loggedIn}
-               placeholder="Matra (jaise: 20 quintal)"
+               placeholder="Quantity (e.g. 20 quintals)"
                value={form.quantity}
                onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
-        <input className="marketplace-input" disabled={!loggedIn} placeholder="Apna gaon"
+        <input className="marketplace-input" disabled={!loggedIn} placeholder="Your village"
                value={form.village}
                onChange={(e) => setForm({ ...form, village: e.target.value })} />
         <input className="marketplace-input" required disabled={!loggedIn}
-               placeholder="Mobile number (khareeddaar call karega)"
+               placeholder="Mobile number (buyers will call you)"
                value={form.phone}
                onChange={(e) => setForm({ ...form, phone: e.target.value })} />
         <textarea className="marketplace-input" disabled={!loggedIn} rows={3}
-                  placeholder="Aur jankari (quality, kab tak uplabdh...)"
+                  placeholder="More details (quality, available until...)"
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <button type="submit" className="marketplace-btn" disabled={!loggedIn}>Post lagayein</button>
+        <button type="submit" className="marketplace-btn" disabled={!loggedIn}>Publish Post</button>
       </form>
       </section>
       </main>

@@ -124,7 +124,7 @@ export default function CommunityHub() {
     } catch {
       // Keep the typed text and the real posts on screen; only tell
       // the user the post did not go through.
-      setPostError("Post nahi ho paya — aapka likha text yahi safe hai, dobara try karein.");
+      setPostError("The post could not be published — your text is safe here, please try again.");
     }
   }
 
@@ -161,8 +161,8 @@ export default function CommunityHub() {
         <div className="community-columns">
           <section className="community-panel announcements-panel">
             <div className="section-heading compact"><div><span className="eyebrow">WHAT'S HAPPENING</span><h2>Village updates</h2></div><span className="count-pill">{visiblePosts.length} updates</span></div>
-            {showSamplePosts && <p className="demo-note">⚠️ Sample announcements — backend unreachable hai, ye demo updates hain, real village updates nahi.</p>}
-            <div className="announcement-list">{loading ? <p className="empty-tasks">Loading village updates…</p> : showEmptyPosts ? <p className="empty-tasks">Abhi koi village update nahi hai — pehla update aap neeche wale form se post karein.</p> : visiblePosts.map((item) => <article className="announcement-item" key={item.title + item.date}><div className="announcement-date">{item.date.split(" ")[0]}<strong>{item.date.split(" ")[1]}</strong></div><div className="announcement-body"><span className="announcement-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.text}</p></div><span className="announcement-icon">{item.icon}</span></article>)}</div>
+            {showSamplePosts && <p className="demo-note">⚠️ Sample announcements — the backend is unreachable, so these are demo updates, not real village updates.</p>}
+            <div className="announcement-list">{loading ? <p className="empty-tasks">Loading village updates…</p> : showEmptyPosts ? <p className="empty-tasks">No village updates yet — post the first update using the form below.</p> : visiblePosts.map((item) => <article className="announcement-item" key={item.title + item.date}><div className="announcement-date">{item.date.split(" ")[0]}<strong>{item.date.split(" ")[1]}</strong></div><div className="announcement-body"><span className="announcement-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.text}</p></div><span className="announcement-icon">{item.icon}</span></article>)}</div>
             <form className="task-form" onSubmit={addPost}>
               <label htmlFor="post-title">Post a village update</label>
               <input id="post-title" value={postTitle} onChange={(e) => setPostTitle(e.target.value)} placeholder="Update title" maxLength={200} />

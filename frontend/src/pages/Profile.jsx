@@ -13,7 +13,7 @@ function Profile() {
     if (!localStorage.getItem("access_token")) return;
     getMyProfile()
       .then((p) => setForm({ name: p.name || "", phone: p.phone || "", village: p.village || "" }))
-      .catch(() => setMsg("Profile backend se load nahi hui (backend update pending ho sakta hai)."));
+      .catch(() => setMsg("Could not load your profile from the backend (a backend update may be pending)."));
   }, []);
 
   const save = async (e) => {
@@ -23,18 +23,18 @@ function Profile() {
       const updated = { ...user, name: p.name, phone: p.phone, village: p.village };
       localStorage.setItem("user", JSON.stringify(updated));
       setUser(updated);
-      setMsg("Profile save ho gayi ✅");
+      setMsg("Profile saved ✅");
     } catch (err) {
       setMsg(err.status === 404
-        ? "Profile edit jald live hoga (backend update pending hai)."
-        : err.message || "Save nahi ho paya.");
+        ? "Profile editing will go live soon (backend update pending)."
+        : err.message || "Could not save.");
     }
   };
 
   return (
     <div className="gv-page gv-page-narrow" style={{ maxWidth: "560px" }}>
       <h1 className="gv-page-title">👤 My Profile</h1>
-      <p className="gv-subtitle">Apni jankari dekhein aur update karein.</p>
+      <p className="gv-subtitle">View and update your information.</p>
       <div className="gv-card">
         <p style={{ marginBottom: "8px" }}><strong>Email:</strong> {user?.email}</p>
         <p style={{ marginBottom: "20px" }}>
@@ -43,7 +43,7 @@ function Profile() {
         </p>
         <form onSubmit={save}>
           <div className="gv-field">
-            <label className="gv-label">Naam</label>
+            <label className="gv-label">Name</label>
             <input required minLength={2} maxLength={100} value={form.name}
               className="gv-input"
               onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -55,12 +55,12 @@ function Profile() {
               onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           </div>
           <div className="gv-field">
-            <label className="gv-label">Mera gaon</label>
+            <label className="gv-label">My village</label>
             <input maxLength={100} placeholder="e.g. Haldaur" value={form.village}
               className="gv-input"
               onChange={(e) => setForm({ ...form, village: e.target.value })} />
           </div>
-          <button type="submit" className="gv-btn gv-btn-primary" style={{ width: "100%" }}>Profile Save Karo</button>
+          <button type="submit" className="gv-btn gv-btn-primary" style={{ width: "100%" }}>Save Profile</button>
           {msg && <p className="gv-alert gv-alert-info" style={{ marginTop: "16px", marginBottom: 0 }}>{msg}</p>}
         </form>
       </div>

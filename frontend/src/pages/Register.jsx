@@ -76,7 +76,7 @@ function Register() {
      <div className="gv-auth-card">
       <h1>🌿 GramVerse Registration</h1>
       <p className="gv-subtitle" style={{ marginBottom: "20px" }}>
-        Naya account banayein — email par OTP aayega.
+        Create a new account — an OTP will be sent to your email.
       </p>
       {!awaitingOtp ? (
         <form onSubmit={handleRegister}>
@@ -96,7 +96,7 @@ function Register() {
               placeholder="Create password (min 8 characters)" required minLength={8} autoComplete="new-password" className="gv-input" />
           </div>
           <button type="submit" className="gv-btn gv-btn-primary" disabled={busy}>{busy ? "Please wait… (server may be waking up)" : "Register & get OTP on email"}</button>
-          <p style={{ fontSize: "14px", color: "#555" }}>OTP aapke email par aayega aur 10 minute valid rahega.</p>
+          <p style={{ fontSize: "14px", color: "#555" }}>The OTP will be sent to your email and will be valid for 10 minutes.</p>
         </form>
       ) : (
         <form onSubmit={handleVerify}>
@@ -112,7 +112,7 @@ function Register() {
             </p>
           )}
           <button type="submit" className="gv-btn gv-btn-primary" disabled={busy}>{busy ? "Please wait…" : "Verify OTP"}</button>
-          <p style={{ fontSize: "14px", color: "#555" }}>OTP 10 minute me expire ho jata hai. Nahi aaya?</p>
+          <p style={{ fontSize: "14px", color: "#555" }}>The OTP expires in 10 minutes. Didn't receive it?</p>
           <button type="button" className="gv-btn gv-btn-ghost" onClick={handleResend} disabled={busy}>Resend OTP</button>
         </form>
       )}

@@ -56,7 +56,7 @@ def require_roles(*roles):
         if user.role not in roles:
             raise HTTPException(
                 status_code=403,
-                detail="Sirf panchayat/admin ye action kar sakte hain",
+                detail="Only the panchayat/admin can perform this action",
             )
         return user
     return dependency

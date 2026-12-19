@@ -8,12 +8,12 @@ import "./Header.css";
 const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
   { to: "/dashboard", label: "Dashboard" },
-  { to: "/complaints", label: "Shikayat" },
-  { to: "/marketplace", label: "Gaon Bazaar" },
-  { to: "/directory", label: "Zaroori Number" },
+  { to: "/complaints", label: "Complaints" },
+  { to: "/marketplace", label: "Village Marketplace" },
+  { to: "/directory", label: "Important Numbers" },
   { to: "/map", label: "Map" },
-  { to: "/outage", label: "Bijli-Paani" },
-  { to: "/lost-found", label: "Khoya-Paya" },
+  { to: "/outage", label: "Power & Water" },
+  { to: "/lost-found", label: "Lost & Found" },
   { to: "/blood-donors", label: "Blood Donor" },
   { to: "/community", label: "Community" },
 ];
@@ -55,7 +55,7 @@ function Header() {
         <button
           type="button"
           className="gv-hamburger"
-          aria-label={menuOpen ? "Menu band karein" : "Menu kholein"}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >

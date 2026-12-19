@@ -10,11 +10,11 @@ import {
 // karo" ya delete kar sakta hai. Nakli data nahi — backend purana ho
 // to saaf message.
 const POST_TYPES = [
-  ["", "Sab"], ["khoya", "🔍 Khoya hai"], ["paya", "✅ Paya hai (mila hai)"],
+  ["", "All"], ["khoya", "🔍 Lost"], ["paya", "✅ Found"],
 ];
 const CATEGORIES = [
-  ["", "Sab"], ["pashu", "🐄 Pashu"], ["document", "📄 Document"],
-  ["mobile", "📱 Mobile"], ["anya", "📦 Anya"],
+  ["", "All"], ["pashu", "🐄 Livestock"], ["document", "📄 Document"],
+  ["mobile", "📱 Mobile"], ["anya", "📦 Other"],
 ];
 const CAT_LABEL = Object.fromEntries(CATEGORIES.slice(1));
 
@@ -38,7 +38,7 @@ export default function LostFound() {
     } catch (e) {
       setPosts([]);
       setMsg(featureError(e,
-        "Post load nahi ho paye — server jaag raha hoga, thodi der baad try karein."));
+        "Could not load posts — the server may be waking up, please try again in a little while."));
     }
   };
 
@@ -56,11 +56,11 @@ export default function LostFound() {
         village: form.village.trim() || null,
         phone: form.phone.trim(),
       });
-      setMsg("✅ Aapki post lag gayi!");
+      setMsg("✅ Your post is live!");
       setForm({ ...form, title: "", description: "" });
       load();
     } catch (e) {
-      setMsg(featureError(e, "Post nahi lagi, dobara try karein."));
+      setMsg(featureError(e, "Post could not be published, please try again."));
     } finally {
       setBusy(false);
     }
@@ -68,17 +68,17 @@ export default function LostFound() {
 
   const act = async (fn, id, doneMsg) => {
     try { await fn(id); setMsg(doneMsg); load(); }
-    catch (e) { setMsg(featureError(e, "Nahi ho paya, dobara try karein.")); }
+    catch (e) { setMsg(featureError(e, "Something went wrong, please try again.")); }
   };
 
   return (
     <div className="gv-page">
-      <h1 className="gv-section-title">🔍 Khoya-Paya (Lost &amp; Found)</h1>
+      <h1 className="gv-section-title">🔍 Lost &amp; Found</h1>
       <p>
-        Pashu, document, mobile ya koi cheez kho gayi hai — ya aapko kuch
-        mila hai? Yahan post karein taaki sahi malik tak baat pahunche.
-        Sampark karne se pehle pehchan pakki karein (document/mobile ke
-        number ka kuch hissa poochh kar tasalli karein).
+        Have you lost livestock, a document, a mobile phone or something else —
+        or found something? Post it here so it can reach the right owner.
+        Verify identity before handing over (ask for part of the document/mobile
+        number to confirm).
       </p>
 
       {msg && <p role="alert" className="gv-alert">{msg}</p>}
@@ -102,16 +102,16 @@ export default function LostFound() {
         ))}
       </div>
 
-      {posts === null && <p className="gv-empty">Post load ho rahe hain…</p>}
+      {posts === null && <p className="gv-empty">Loading posts…</p>}
       {posts?.length === 0 && !msg && (
-        <p className="gv-empty">Abhi koi post nahi hai — pehli post aap lagayein!</p>
+        <p className="gv-empty">No posts yet — be the first to post!</p>
       )}
 
       <div className="gv-grid">
         {posts?.map((p) => (
           <div key={p.id} className="gv-card">
             <span className="gv-badge">
-              {p.post_type === "khoya" ? "🔍 Khoya hai" : "✅ Paya hai"}
+              {p.post_type === "khoya" ? "🔍 Lost" : "✅ Found"}
             </span>{" "}
             <span className="gv-badge">{CAT_LABEL[p.category] || p.category}</span>
             <h3 style={{ margin: "0.5rem 0 0.25rem" }}>{p.title}</h3>
@@ -122,19 +122,19 @@ export default function LostFound() {
             </p>
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
               <a className="gv-btn gv-btn-primary" href={`tel:${p.phone}`}>
-                📞 Call karein: {p.phone}
+                📞 Call: {p.phone}
               </a>
               {p.mine && (
                 <>
                   <button type="button" className="gv-btn gv-btn-ghost"
                           onClick={() => act(closeLostFoundPost, p.id,
-                            "✅ Post band kar di gayi. Badhai ho!")}>
-                    Mil gaya / Band karo
+                            "✅ Post closed. Congratulations!")}>
+                    Found it / Close post
                   </button>
                   <button type="button" className="gv-btn gv-btn-ghost"
                           onClick={() => act(deleteLostFoundPost, p.id,
-                            "Post hata di gayi.")}>
-                    Post hatayein
+                            "Post removed.")}>
+                    Remove post
                   </button>
                 </>
               )}
@@ -144,17 +144,17 @@ export default function LostFound() {
       </div>
 
       <section className="gv-card" style={{ marginTop: "1.5rem" }}>
-        <h2 className="gv-section-title">Apni post lagayein</h2>
+        <h2 className="gv-section-title">Create your post</h2>
         {!loggedIn ? (
           <p className="gv-empty">
-            Post lagane ke liye pehle <Link to="/login">login karein</Link>.
+            Please <Link to="/login">log in</Link> first to create a post.
           </p>
         ) : (
           <form onSubmit={submit}>
             <select className="gv-select" value={form.post_type}
                     onChange={(e) => setForm({ ...form, post_type: e.target.value })}>
-              <option value="khoya">🔍 Khoya hai (meri cheez kho gayi)</option>
-              <option value="paya">✅ Paya hai (mujhe kuch mila hai)</option>
+              <option value="khoya">🔍 Lost (I lost something)</option>
+              <option value="paya">✅ Found (I found something)</option>
             </select>
             <select className="gv-select" value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}>
@@ -163,22 +163,22 @@ export default function LostFound() {
               ))}
             </select>
             <input className="gv-input" required
-                   placeholder="Kya khoya/mila? (jaise: Kaali bhains, Aadhaar card)"
+                   placeholder="What was lost/found? (e.g. Black buffalo, Aadhaar card)"
                    value={form.title}
                    onChange={(e) => setForm({ ...form, title: e.target.value })} />
             <textarea className="gv-textarea" rows={3}
-                      placeholder="Pehchan / jankari (rang, nishan, kahan khoya/mila, kab...)"
+                      placeholder="Identifying details (colour, marks, where lost/found, when...)"
                       value={form.description}
                       onChange={(e) => setForm({ ...form, description: e.target.value })} />
-            <input className="gv-input" placeholder="Apna gaon"
+            <input className="gv-input" placeholder="Your village"
                    value={form.village}
                    onChange={(e) => setForm({ ...form, village: e.target.value })} />
             <input className="gv-input" required
-                   placeholder="Sampark mobile number (log call karenge)"
+                   placeholder="Contact mobile number (people will call you)"
                    value={form.phone}
                    onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             <button type="submit" className="gv-btn gv-btn-primary" disabled={busy}>
-              {busy ? "Post bhej rahe hain…" : "Post lagayein"}
+              {busy ? "Posting…" : "Publish Post"}
             </button>
           </form>
         )}

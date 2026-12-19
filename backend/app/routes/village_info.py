@@ -19,29 +19,29 @@ router = APIRouter(prefix="/village-info", tags=["Village Info"])
 _cache = {}
 
 SCHEMES = [
-    {"name": "PM-KISAN Samman Nidhi", "for": "Kisan parivar",
-     "benefit": "Saal me ₹6,000 (3 kishton me) seedha bank khate me",
+    {"name": "PM-KISAN Samman Nidhi", "for": "Farmer families",
+     "benefit": "₹6,000 per year (in 3 instalments) directly into the bank account",
      "url": "https://pmkisan.gov.in/"},
-    {"name": "Ayushman Bharat (PM-JAY)", "for": "Garib parivar",
-     "benefit": "Saal me ₹5 lakh tak muft ilaaj sarkari/empanelled hospital me",
+    {"name": "Ayushman Bharat (PM-JAY)", "for": "Low-income families",
+     "benefit": "Free treatment up to ₹5 lakh per year in government/empanelled hospitals",
      "url": "https://pmjay.gov.in/"},
-    {"name": "PM Awas Yojana – Gramin", "for": "Kachcha ghar wale parivar",
-     "benefit": "Pakka ghar banane ke liye sarkari sahayta",
+    {"name": "PM Awas Yojana – Gramin", "for": "Families without a permanent house",
+     "benefit": "Government assistance to build a permanent house",
      "url": "https://pmayg.nic.in/"},
-    {"name": "PM Ujjwala Yojana", "for": "Mahilaen (BPL parivar)",
-     "benefit": "Muft LPG gas connection",
+    {"name": "PM Ujjwala Yojana", "for": "Women (BPL families)",
+     "benefit": "Free LPG gas connection",
      "url": "https://www.pmuy.gov.in/"},
-    {"name": "PM Fasal Bima Yojana", "for": "Kisan",
-     "benefit": "Fasal nuksan par beema suraksha, kam premium",
+    {"name": "PM Fasal Bima Yojana", "for": "Farmers",
+     "benefit": "Insurance cover for crop loss at a low premium",
      "url": "https://pmfby.gov.in/"},
-    {"name": "Jan Dhan Yojana", "for": "Sabke liye",
-     "benefit": "Zero-balance bank khata, RuPay card aur beema",
+    {"name": "Jan Dhan Yojana", "for": "Everyone",
+     "benefit": "Zero-balance bank account, RuPay card and insurance",
      "url": "https://pmjdy.gov.in/"},
-    {"name": "PM Kisan Maandhan (Pension)", "for": "Chhote kisan (18–40 saal)",
-     "benefit": "60 saal ke baad ₹3,000/mahina pension",
+    {"name": "PM Kisan Maandhan (Pension)", "for": "Small farmers (18-40 years)",
+     "benefit": "₹3,000/month pension after the age of 60",
      "url": "https://maandhan.in/"},
-    {"name": "e-Shram Card", "for": "Asangathit mazdoor",
-     "benefit": "Mazdooron ke liye pehchan card aur yojanaon ka labh",
+    {"name": "e-Shram Card", "for": "Unorganised workers",
+     "benefit": "Identity card for workers and access to scheme benefits",
      "url": "https://eshram.gov.in/"},
 ]
 
@@ -62,21 +62,21 @@ def build_weather_alerts(daily):
     wind = daily.get("wind_speed_10m_max") or []
     dates = daily.get("time") or []
     for i, date in enumerate(dates[:3]):
-        day = "Aaj" if i == 0 else ("Kal" if i == 1 else date)
+        day = "Today" if i == 0 else ("Tomorrow" if i == 1 else date)
         if i < len(rain) and rain[i] is not None and rain[i] >= 10:
-            alerts.append(f"🌧️ {day} tez barish ki sambhavna ({rain[i]:.0f} mm) — "
-                          "fasal/khaad ka kaam sambhal kar karein.")
+            alerts.append(f"🌧️ {day}: heavy rain likely ({rain[i]:.0f} mm) — "
+                          "take care with crop/fertiliser work.")
         elif i < len(prob) and prob[i] is not None and prob[i] >= 60:
-            alerts.append(f"🌦️ {day} barish ki sambhavna {prob[i]:.0f}% hai.")
+            alerts.append(f"🌦️ {day}: chance of rain {prob[i]:.0f}%.")
         if i < len(tmax) and tmax[i] is not None and tmax[i] >= 40:
-            alerts.append(f"🥵 {day} bahut garmi ({tmax[i]:.0f}°C) — dopahar me "
-                          "khet ka kaam taal dein, paani peete rahein.")
+            alerts.append(f"🥵 {day}: extreme heat ({tmax[i]:.0f}°C) — avoid field "
+                          "work in the afternoon and keep drinking water.")
         if i < len(tmin) and tmin[i] is not None and tmin[i] <= 4:
-            alerts.append(f"🥶 {day} kadake ki thand/pala ({tmin[i]:.0f}°C) — "
-                          "fasal aur pashuon ko dhak kar rakhein.")
+            alerts.append(f"🥶 {day}: severe cold/frost ({tmin[i]:.0f}°C) — "
+                          "cover crops and livestock.")
         if i < len(wind) and wind[i] is not None and wind[i] >= 40:
-            alerts.append(f"💨 {day} tez hawa/aandhi ({wind[i]:.0f} km/h) — "
-                          "pedon aur kacche chhappar se door rahein.")
+            alerts.append(f"💨 {day}: strong wind/storm ({wind[i]:.0f} km/h) — "
+                          "stay away from trees and weak thatched roofs.")
     return alerts
 
 
@@ -99,7 +99,7 @@ def weather_alerts(lat: float = Query(29.372, ge=-90, le=90),
         data = _fetch_json(url)
     except Exception:
         return {"status": "error", "source": "Open-Meteo",
-                "message": "Mausam data abhi nahi mil paya, thodi der baad try karein.",
+                "message": "Weather data is not available right now, please try again in a little while.",
                 "alerts": []}
     daily = data.get("daily") or {}
     result = {
@@ -115,7 +115,7 @@ def weather_alerts(lat: float = Query(29.372, ge=-90, le=90),
 @router.get("/schemes")
 def schemes():
     return {"status": "success", "schemes": SCHEMES,
-            "note": "Apply/status ke liye official website par jayein."}
+            "note": "Visit the official website to apply or check your status."}
 
 
 @router.get("/mandi")
@@ -124,9 +124,9 @@ def mandi_bhav(district: str = Query("Bijnor", max_length=60),
     api_key = os.getenv("DATA_GOV_IN_API_KEY", "").strip()
     if not api_key:
         return {"status": "not_configured", "prices": [],
-                "message": "Mandi bhav ke liye data.gov.in ki free API key "
-                           "backend me lagani hai (DATA_GOV_IN_API_KEY). "
-                           "Tab tak nakli bhav nahi dikhaya jayega."}
+                "message": "Mandi prices need a free data.gov.in API key in the "
+                           "backend (DATA_GOV_IN_API_KEY). Until then, no fake "
+                           "prices will be shown."}
     # Agmarknet daily mandi prices on data.gov.in
     resource = "9ef84268-d588-465a-a308-a864a43d0070"
     url = (f"https://api.data.gov.in/resource/{resource}?"
@@ -137,7 +137,7 @@ def mandi_bhav(district: str = Query("Bijnor", max_length=60),
         data = _fetch_json(url)
     except Exception:
         return {"status": "error", "prices": [],
-                "message": "Mandi bhav abhi nahi mil paya."}
+                "message": "Mandi prices are not available right now."}
     prices = [{
         "commodity": r.get("commodity"), "market": r.get("market"),
         "min_price": r.get("min_price"), "max_price": r.get("max_price"),

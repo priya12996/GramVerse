@@ -46,32 +46,32 @@ function Home() {
     },
     {
       icon: "🧺",
-      title: "Gaon Bazaar",
-      description: "Fasal, pashu, auzaar, beej bechna-kharidna — gaon me hi sauda karein.",
+      title: "Village Marketplace",
+      description: "Buy and sell crops, livestock, tools and seeds — right here in the village.",
       path: "/marketplace",
     },
     {
       icon: "📞",
-      title: "Important Number + Fasal Calendar",
-      description: "Sarkari helpline, gaon ke number aur mahine ke hisaab se fasal salah.",
+      title: "Important Numbers + Crop Calendar",
+      description: "Government helplines, local village numbers and month-wise crop advice.",
       path: "/directory",
     },
     {
       icon: "🔌",
-      title: "Bijli-Paani Board",
-      description: "Bijli ya paani gayi hai to report karein, area ki live sthiti dekhein.",
+      title: "Power & Water Board",
+      description: "Report a power or water outage and see the live status in your area.",
       path: "/outage",
     },
     {
       icon: "🔎",
-      title: "Khoya-Paya",
-      description: "Pashu, document ya mobile khoya-paya — gaon me post lagayein.",
+      title: "Lost & Found",
+      description: "Lost or found livestock, documents or a mobile phone — post it for the village.",
       path: "/lost-found",
     },
     {
       icon: "🩸",
       title: "Blood Donor",
-      description: "Zaroorat par blood group ke hisaab se donor dhoondhein, ya donor banein.",
+      description: "Find a blood donor by blood group when you need one, or register as a donor.",
       path: "/blood-donors",
     },
     {
@@ -476,11 +476,11 @@ function Home() {
             </Link>
 
             <Link to="/marketplace">
-              Gaon Bazaar
+              Village Marketplace
             </Link>
 
             <Link to="/directory">
-              Zaroori Number
+              Important Numbers
             </Link>
 
             <Link to="/community">

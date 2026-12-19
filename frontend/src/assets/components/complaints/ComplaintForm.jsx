@@ -90,7 +90,7 @@ function ComplaintForm({ onSubmit }) {
   const handlePhoto = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) { setPhotoMsg("Sirf photo/image file chunein."); return; }
+    if (!file.type.startsWith("image/")) { setPhotoMsg("Please choose a photo/image file only."); return; }
     const img = new Image();
     img.onload = () => {
       const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
@@ -99,11 +99,11 @@ function ComplaintForm({ onSubmit }) {
       canvas.height = Math.round(img.height * scale);
       canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
       const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
-      if (dataUrl.length > 440000) { setPhotoMsg("Photo bahut badi hai, dusri chhoti photo try karein."); return; }
-      setPhoto(dataUrl); setPhotoMsg("📷 Photo lag gayi.");
+      if (dataUrl.length > 440000) { setPhotoMsg("The photo is too large, please try a smaller photo."); return; }
+      setPhoto(dataUrl); setPhotoMsg("📷 Photo attached.");
       URL.revokeObjectURL(img.src);
     };
-    img.onerror = () => setPhotoMsg("Photo padh nahi paye, dusri try karein.");
+    img.onerror = () => setPhotoMsg("Could not read the photo, please try another one.");
     img.src = URL.createObjectURL(file);
   };
   const [submitError, setSubmitError] = useState("");
@@ -125,7 +125,7 @@ function ComplaintForm({ onSubmit }) {
       setPhoto(null); setPhotoMsg("");
     } catch {
       setSubmitError(
-        "Complaint submit nahi ho payi — aapka likha text yahi safe hai, dobara try karein."
+        "The complaint could not be submitted — your text is safe here, please try again."
       );
     } finally {
       setSubmitting(false);
@@ -156,7 +156,7 @@ function ComplaintForm({ onSubmit }) {
           required
           minLength={3}
           maxLength={2000}
-          placeholder="Problem detail me likhiye"
+          placeholder="Describe the problem in detail"
           rows={3}
           className="gv-textarea"
         />
@@ -195,19 +195,19 @@ function ComplaintForm({ onSubmit }) {
 
       <div className="gv-field">
         <button type="button" onClick={() => {
-          if (!navigator.geolocation) { setLocMsg("Is device par location available nahi hai."); return; }
-          setLocMsg("Location le rahe hain…");
+          if (!navigator.geolocation) { setLocMsg("Location is not available on this device."); return; }
+          setLocMsg("Getting your location…");
           navigator.geolocation.getCurrentPosition(
             (pos) => { setCoords({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
-                       setLocMsg("📍 Location mil gayi — complaint map par dikhegi."); },
-            () => setLocMsg("Location nahi mili — bina location ke bhi complaint bhej sakte hain."),
+                       setLocMsg("📍 Location added — the complaint will show on the map."); },
+            () => setLocMsg("Could not get your location — you can still submit the complaint without it."),
             { timeout: 10000 });
-        }} className="gv-btn gv-btn-ghost">📍 Meri location lagao (map ke liye)</button>
+        }} className="gv-btn gv-btn-ghost">📍 Add my location (for the map)</button>
         {locMsg && <p style={{ margin: "6px 0" }}>{locMsg}</p>}
       </div>
 
       <div className="gv-field">
-        <label className="gv-label">Photo (optional) — problem ki photo lagayein</label>
+        <label className="gv-label">Photo (optional) — attach a photo of the problem</label>
         <input type="file" accept="image/*" onChange={handlePhoto} />
         {photoMsg && <p style={{ margin: "6px 0" }}>{photoMsg}</p>}
         {photo && <img src={photo} alt="Complaint photo preview" style={{ maxWidth: "220px", borderRadius: "8px" }} />}

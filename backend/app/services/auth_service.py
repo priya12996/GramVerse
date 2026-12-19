@@ -257,7 +257,7 @@ async def resend_otp(email: str, db: Session):
 async def request_password_reset(email: str, db: Session):
     """Email a 6-digit reset OTP. Generic response (no email enumeration)."""
     generic = {"status": "success",
-               "message": "Agar ye email registered hai to password reset OTP bhej diya gaya hai."}
+               "message": "If this email is registered, a password reset OTP has been sent."}
     user = db.query(User).filter(User.email == email).first()
     if not user or not user.is_verified:
         return generic
@@ -288,4 +288,4 @@ def confirm_password_reset(email: str, otp: str, new_password: str, db: Session)
     user.reset_otp = None
     user.reset_otp_expiry = None
     db.commit()
-    return {"status": "success", "message": "Password reset ho gaya. Ab naye password se login karein."}
+    return {"status": "success", "message": "Password has been reset. Please log in with your new password."}

@@ -18,8 +18,8 @@ function ComplaintCard({ complaint }) {
     } catch (e) {
       setComments([]);
       setCommentMsg(e.status === 404
-        ? "Baatcheet feature backend update ke baad live hoga."
-        : "Comments load nahi ho paye.");
+        ? "The discussion feature will go live after the backend update."
+        : "Could not load comments.");
     }
   };
 
@@ -31,8 +31,8 @@ function ComplaintCard({ complaint }) {
       loadComments();
     } catch (e) {
       setCommentMsg(e.status === 404
-        ? "Baatcheet feature backend update ke baad live hoga."
-        : e.message || "Comment nahi gaya, dobara try karein.");
+        ? "The discussion feature will go live after the backend update."
+        : e.message || "Comment could not be sent, please try again.");
     }
   };
   const loggedIn = Boolean(localStorage.getItem("access_token"));
@@ -43,8 +43,8 @@ function ComplaintCard({ complaint }) {
       setCount(r.support_count); setMine(r.supported_by_me); setMsg("");
     } catch (e) {
       setMsg(e.status === 404
-        ? "Support feature jald live hoga (backend update pending hai)."
-        : e.message || "Support nahi ho paya, dobara try karein.");
+        ? "The support feature will go live soon (backend update pending)."
+        : e.message || "Could not add your support, please try again.");
     }
   };
 
@@ -69,27 +69,27 @@ function ComplaintCard({ complaint }) {
         {complaint.latitude != null && complaint.longitude != null && (
           <>
             {" · "}
-            <a href="/map">📍 Map par dekhein</a>
+            <a href="/map">📍 View on map</a>
           </>
         )}
         <div style={{ marginTop: "10px" }}>
           <button type="button" className="gv-btn gv-btn-ghost" style={{ padding: "7px 13px", fontSize: "13.5px" }} onClick={support} disabled={!loggedIn}
-                  title={loggedIn ? "" : "Support karne ke liye login karein"}>
-            {mine ? "✅ Aapne support kiya" : "✋ Main bhi ye problem face karta/karti hoon"} ({count})
+                  title={loggedIn ? "" : "Log in to support"}>
+            {mine ? "✅ You supported this" : "✋ I face this problem too"} ({count})
           </button>
-          {!loggedIn && <span> Login karke support karein</span>}
+          {!loggedIn && <span> Log in to support</span>}
           {msg && <p role="alert" style={{ margin: "6px 0" }}>{msg}</p>}
         </div>
         <div style={{ marginTop: "10px" }}>
           {comments === null ? (
             <button type="button" className="gv-btn gv-btn-ghost" style={{ padding: "7px 13px", fontSize: "13.5px" }} onClick={loadComments}>
-              💬 Baatcheet / Update dekhein
+              💬 View discussion / updates
             </button>
           ) : (
             <div>
-              <strong>💬 Baatcheet</strong>
+              <strong>💬 Discussion</strong>
               {comments.length === 0 && !commentMsg &&
-                <p style={{ margin: "6px 0" }}>Abhi koi comment nahi hai.</p>}
+                <p style={{ margin: "6px 0" }}>No comments yet.</p>}
               {comments.map((c) => (
                 <p key={c.id} style={{ margin: "6px 0",
                     background: c.is_official ? "#e8f5e9" : "#f7f7f7",
@@ -103,12 +103,12 @@ function ComplaintCard({ complaint }) {
                 <div>
                   <input value={commentText}
                          onChange={(e) => setCommentText(e.target.value)}
-                         placeholder="Apni baat / update likhein…"
+                         placeholder="Write your message / update…"
                          className="gv-input" style={{ width: "70%", display: "inline-block", marginRight: "8px", padding: "8px 12px" }} />
-                  <button type="button" className="gv-btn gv-btn-primary" style={{ padding: "8px 14px", fontSize: "13.5px" }} onClick={sendComment}>Bhejein</button>
+                  <button type="button" className="gv-btn gv-btn-primary" style={{ padding: "8px 14px", fontSize: "13.5px" }} onClick={sendComment}>Send</button>
                 </div>
               ) : (
-                <p style={{ margin: "6px 0" }}>Comment karne ke liye login karein.</p>
+                <p style={{ margin: "6px 0" }}>Log in to comment.</p>
               )}
             </div>
           )}

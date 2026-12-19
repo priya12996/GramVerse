@@ -75,8 +75,8 @@ def test_weather_alert_rules():
              "temperature_2m_min": [3.0, 20.0],
              "wind_speed_10m_max": [10.0, 55.0]}
     alerts = " ".join(build_weather_alerts(daily))
-    assert "tez barish" in alerts and "garmi" in alerts
-    assert "thand" in alerts and "aandhi" in alerts
+    assert "heavy rain" in alerts and "extreme heat" in alerts
+    assert "severe cold" in alerts and "strong wind" in alerts
 
 def test_schemes_and_mandi_honest_state():
     r = client.get("/village-info/schemes").json()

@@ -6,15 +6,15 @@ import { getDirectory, getCropCalendar } from "../services/villagerService";
 // Backend purana ho to helpline ki asal list yahin se dikhti hai —
 // number asal hain, sample nahi. Sthaniya number backend update ke baad.
 const FALLBACK_HELPLINES = [
-  { name: "Emergency (Police/Fire/Ambulance)", phone: "112", note: "Aapat sthiti me sabse pehle" },
-  { name: "Ambulance", phone: "108", note: "Muft ambulance seva" },
-  { name: "Mahila Helpline", phone: "181", note: "" },
+  { name: "Emergency (Police/Fire/Ambulance)", phone: "112", note: "Call this first in any emergency" },
+  { name: "Ambulance", phone: "108", note: "Free ambulance service" },
+  { name: "Women Helpline", phone: "181", note: "" },
   { name: "Child Helpline", phone: "1098", note: "" },
-  { name: "Cyber Fraud Helpline", phone: "1930", note: "Online thagi ho to turant call karein" },
-  { name: "Bijli Shikayat", phone: "1912", note: "" },
-  { name: "Kisan Call Centre", phone: "1800-180-1551", note: "Fasal ki muft salah" },
+  { name: "Cyber Fraud Helpline", phone: "1930", note: "Call immediately if you face online fraud" },
+  { name: "Electricity Complaint", phone: "1912", note: "" },
+  { name: "Farmer Call Centre", phone: "1800-180-1551", note: "Free crop advice" },
   { name: "PM-KISAN Helpline", phone: "155261", note: "" },
-  { name: "Pashu Ambulance (UP)", phone: "1962", note: "" },
+  { name: "Animal Ambulance (UP)", phone: "1962", note: "" },
 ];
 const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
@@ -40,8 +40,8 @@ export default function Directory() {
     getCropCalendar(month)
       .then((r) => { setCalendar(r); setCalMsg(""); })
       .catch((e) => setCalMsg(e.status === 404
-        ? "Fasal calendar backend update ke baad live hoga."
-        : "Calendar load nahi ho paya, thodi der baad try karein."));
+        ? "The crop calendar will go live after the backend update."
+        : "Could not load the calendar, please try again in a little while."));
   }, [month]);
 
   const numberCard = (n, i) => (
@@ -57,7 +57,7 @@ export default function Directory() {
         href={`tel:${n.phone}`}
         className="gv-btn gv-btn-ghost"
         style={{ marginTop: "12px", fontSize: "16px", fontWeight: 700 }}
-        aria-label={`${n.name} ko call karein: ${n.phone}`}
+        aria-label={`Call ${n.name}: ${n.phone}`}
       >
         📞 {n.phone}
       </a>
@@ -76,28 +76,28 @@ export default function Directory() {
 
   return (
     <div className="gv-page">
-      <h1 className="gv-page-title">📞 Zaroori Number</h1>
+      <h1 className="gv-page-title">📞 Important Numbers</h1>
       <p className="gv-subtitle">
-        Sarkari helpline aur gaon ke sthaniya number — number par tap karke seedha call karein.
+        Government helplines and local village numbers — tap a number to call directly.
       </p>
 
-      <h2 className="gv-section-title" style={{ marginTop: 0 }}>Sarkari Helpline</h2>
+      <h2 className="gv-section-title" style={{ marginTop: 0 }}>Government Helplines</h2>
       <div className="gv-grid">{helplines.map(numberCard)}</div>
 
-      <h2 className="gv-section-title">Gaon ke Sthaniya Number</h2>
-      {local === null && <p className="gv-muted">Load ho raha hai…</p>}
+      <h2 className="gv-section-title">Local Village Numbers</h2>
+      {local === null && <p className="gv-muted">Loading…</p>}
       {local?.length === 0 && (
         <div className="gv-empty">
-          Abhi sthaniya number nahi jode gaye hain. Panchayat hospital,
-          thana, ration dukaan ke number yahan jodegi.
+          No local numbers have been added yet. The panchayat will add numbers
+          for the hospital, police station and ration shop here.
         </div>
       )}
       {local?.length > 0 && <div className="gv-grid">{local.map(numberCard)}</div>}
 
-      <h2 className="gv-section-title">🌾 Fasal Calendar</h2>
+      <h2 className="gv-section-title">🌾 Crop Calendar</h2>
       <div className="gv-card">
         <div className="gv-field" style={{ maxWidth: "280px" }}>
-          <label className="gv-label" htmlFor="directory-month">Mahina chunein</label>
+          <label className="gv-label" htmlFor="directory-month">Select month</label>
           <select
             id="directory-month"
             className="gv-select"
@@ -111,17 +111,17 @@ export default function Directory() {
         </div>
 
         {calMsg && <p className="gv-alert gv-alert-warning" role="alert">{calMsg}</p>}
-        {!calendar && !calMsg && <p className="gv-muted">Calendar load ho raha hai…</p>}
+        {!calendar && !calMsg && <p className="gv-muted">Loading calendar…</p>}
         {calendar && (
           <>
             <p style={{ marginBottom: "16px" }}>
-              <strong>Mausam:</strong>{" "}
+              <strong>Season:</strong>{" "}
               <span className="gv-badge">{calendar.season}</span>
             </p>
             <div className="gv-grid">
-              {calendarList("🌱 Is mahine bovaai", calendar.bovaai)}
-              {calendarList("✂️ Is mahine katai", calendar.katai)}
-              {calendarList("✅ Is mahine ke kaam / salah", calendar.kaam_salah)}
+              {calendarList("🌱 Sowing this month", calendar.bovaai)}
+              {calendarList("✂️ Harvesting this month", calendar.katai)}
+              {calendarList("✅ Tasks / advice for this month", calendar.kaam_salah)}
             </div>
             {calendar.note && (
               <p className="gv-muted" style={{ fontSize: "13.5px", marginTop: "16px" }}>
