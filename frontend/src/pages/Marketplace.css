@@ -261,3 +261,191 @@
     font-size: 27px;
   }
 }
+
+/* ================================
+   CLASSY / PREMIUM override —
+   deep green, ivory, gold.
+================================ */
+
+.marketplace {
+  background:
+    radial-gradient(700px 340px at 90% -5%, rgba(201, 162, 75, 0.14), transparent 60%),
+    var(--gv-grad-ivory);
+  background-attachment: fixed;
+  color: var(--gv-text);
+}
+
+.marketplace-header {
+  background: rgba(250, 247, 240, 0.85);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--gv-gold-line);
+}
+
+.marketplace-logo a {
+  font-family: var(--gv-font-display);
+  color: var(--gv-primary-dark);
+  font-weight: 700;
+}
+
+.marketplace-nav a:hover,
+.marketplace-nav a.active {
+  color: var(--gv-gold-dark);
+}
+
+.marketplace-main {
+  padding: 48px 5% 72px;
+}
+
+.marketplace-label {
+  color: var(--gv-gold-dark);
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+}
+
+.marketplace-main h1 {
+  font-size: clamp(32px, 4.5vw, 44px);
+  font-weight: 600;
+}
+
+.marketplace-subtitle {
+  color: var(--gv-muted);
+  font-size: 15.5px;
+  margin-bottom: 28px;
+}
+
+.marketplace-categories button {
+  border: 1px solid var(--gv-border-strong);
+  background: rgba(255, 253, 248, 0.75);
+  color: var(--gv-text);
+  padding: 9px 18px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
+}
+
+.marketplace-categories button:hover {
+  border-color: var(--gv-gold-line);
+  background: var(--gv-gold-tint);
+  color: var(--gv-primary-deep);
+  transform: translateY(-1px);
+}
+
+.marketplace-categories button.selected {
+  background: var(--gv-grad-primary);
+  border-color: transparent;
+  color: #fdfaf3;
+  box-shadow: 0 8px 20px rgba(14, 59, 38, 0.28),
+    inset 0 0 0 1px rgba(201, 162, 75, 0.55);
+}
+
+.marketplace-msg {
+  background: var(--gv-success-bg);
+  border-color: var(--gv-success-border);
+  color: var(--gv-success);
+  border-radius: var(--gv-radius);
+}
+
+.marketplace-card {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--gv-shadow-sm);
+  transition: transform 0.28s ease, box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.marketplace-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gv-gold-line);
+  box-shadow: var(--gv-shadow-md);
+}
+
+.marketplace-card .post-type {
+  color: var(--gv-gold-dark);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marketplace-card h3 {
+  font-family: var(--gv-font-display);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--gv-heading);
+}
+
+.marketplace-card .price {
+  font-family: var(--gv-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--gv-primary-dark);
+}
+
+.marketplace-card .author {
+  color: var(--gv-muted);
+}
+
+.marketplace-card .author a {
+  color: var(--gv-gold-dark);
+}
+
+.marketplace-btn {
+  background: var(--gv-grad-primary);
+  color: #fdfaf3;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(14, 59, 38, 0.26);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.marketplace-btn:hover:not(:disabled) {
+  background: var(--gv-grad-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(14, 59, 38, 0.32);
+}
+
+.marketplace-btn.secondary {
+  background: rgba(255, 253, 248, 0.7);
+  color: var(--gv-primary-dark);
+  border: 1px solid var(--gv-border-strong);
+  box-shadow: none;
+}
+
+.marketplace-btn.secondary:hover {
+  border-color: var(--gv-gold-line);
+  background: var(--gv-gold-tint);
+  color: var(--gv-primary-deep);
+}
+
+.marketplace-form-card {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-top: 4px solid var(--gv-gold);
+  border-radius: var(--gv-radius-lg);
+  padding: 30px;
+  box-shadow: var(--gv-shadow-md);
+}
+
+.marketplace-form-card h2 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.marketplace-input {
+  padding: 12px 15px;
+  border: 1px solid var(--gv-border-strong);
+  border-radius: var(--gv-radius);
+  background: #fffefb;
+  color: var(--gv-text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.marketplace-input:focus {
+  border-color: var(--gv-gold);
+  box-shadow: var(--gv-focus-ring);
+  background: #ffffff;
+}

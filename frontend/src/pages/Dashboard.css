@@ -948,3 +948,253 @@
 .dashboard .dashboard-live > div {
   margin-bottom: 0 !important;
 }
+
+/* ================================
+   CLASSY / PREMIUM — deep green,
+   ivory, gold. Sirf visual override.
+================================ */
+
+.dashboard {
+  background:
+    radial-gradient(800px 380px at 90% -5%, rgba(201, 162, 75, 0.14), transparent 60%),
+    var(--gv-grad-ivory);
+  background-attachment: fixed;
+}
+
+.dashboard .dashboard-main {
+  padding: 48px 24px 72px;
+}
+
+.dashboard .dashboard-label,
+.dashboard .panel-label {
+  color: var(--gv-gold-dark);
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+}
+
+.dashboard .dashboard-heading h1 {
+  font-size: clamp(34px, 4.5vw, 46px);
+  font-weight: 600;
+}
+
+.dashboard .dashboard-heading p {
+  color: var(--gv-muted);
+  font-size: 15.5px;
+}
+
+.dashboard .map-button {
+  background: var(--gv-grad-primary);
+  color: #fdfaf3;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(14, 59, 38, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dashboard .map-button:hover {
+  background: var(--gv-grad-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(14, 59, 38, 0.34);
+}
+
+/* Stat cards — icon circle, bade serif numbers, halki gold border */
+.dashboard .stats-grid {
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.dashboard .stat-card {
+  padding: 26px;
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-lg);
+  box-shadow: var(--gv-shadow-sm);
+  transition: transform 0.28s ease, box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.dashboard .stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gv-gold-line);
+  box-shadow: var(--gv-shadow-md);
+}
+
+.dashboard .stat-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--gv-gold-tint), var(--gv-primary-tint));
+  border: 1px solid var(--gv-gold-line);
+  font-size: 24px;
+}
+
+.dashboard .stat-card h3 {
+  color: var(--gv-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboard .stat-value {
+  font-family: var(--gv-font-display);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--gv-heading);
+  line-height: 1.1;
+}
+
+.dashboard .stat-card p {
+  color: var(--gv-faint);
+  font-size: 12.5px;
+}
+
+.dashboard .stat-card.warning {
+  border-left: 4px solid #d9a441;
+}
+
+.dashboard .stat-card.danger {
+  border-left: 4px solid #c94f4f;
+}
+
+/* Panels + modules */
+.dashboard .panel,
+.dashboard .module-card,
+.dashboard .dashboard-live > section {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-lg);
+  box-shadow: var(--gv-shadow-sm);
+}
+
+.dashboard .panel {
+  padding: 28px;
+}
+
+.dashboard .panel-header h2,
+.dashboard .section-title h2,
+.dashboard .quick-actions h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.dashboard .risk-status {
+  background: var(--gv-gold-tint);
+  border: 1px solid var(--gv-gold-line);
+  color: var(--gv-gold-dark);
+  border-radius: 999px;
+  padding: 5px 13px;
+}
+
+.dashboard .risk-item {
+  border-radius: var(--gv-radius);
+  transition: background-color 0.22s ease;
+}
+
+.dashboard .risk-item:hover {
+  background: var(--gv-surface-muted);
+}
+
+.dashboard .risk-icon {
+  border-radius: 50%;
+  background: var(--gv-primary-tint);
+  border: 1px solid var(--gv-border);
+}
+
+.dashboard .health-circle {
+  border-color: var(--gv-primary-tint-strong);
+  border-top-color: var(--gv-gold);
+  box-shadow: inset 0 0 0 6px var(--gv-surface-muted);
+}
+
+.dashboard .health-number {
+  font-family: var(--gv-font-display);
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--gv-primary-dark);
+}
+
+.dashboard .module-card {
+  padding: 28px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.dashboard .module-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gv-gold-line);
+  box-shadow: var(--gv-shadow-md);
+}
+
+.dashboard .module-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--gv-gold-tint), var(--gv-primary-tint));
+  border: 1px solid var(--gv-gold-line);
+}
+
+.dashboard .module-card h3 {
+  font-family: var(--gv-font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--gv-heading);
+}
+
+.dashboard .module-button,
+.dashboard .view-all {
+  color: var(--gv-gold-dark);
+  font-weight: 700;
+}
+
+.dashboard .complaints-table th {
+  background: var(--gv-surface-muted);
+  color: var(--gv-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11.5px;
+}
+
+.dashboard .complaints-table td {
+  border-bottom-color: var(--gv-border);
+}
+
+.dashboard .quick-grid a {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-lg);
+  padding: 18px;
+  box-shadow: var(--gv-shadow-sm);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.dashboard .quick-grid a:hover {
+  color: var(--gv-primary-dark);
+  border-color: var(--gv-gold-line);
+  transform: translateY(-3px);
+  box-shadow: var(--gv-shadow-md);
+}
+
+.dashboard .dashboard-footer {
+  background: linear-gradient(135deg, var(--gv-primary-deep), var(--gv-primary-dark));
+  border-top: 2px solid var(--gv-gold-line);
+  color: rgba(253, 250, 243, 0.78);
+  padding: 30px 5%;
+}
+
+@media (max-width: 640px) {
+  .dashboard .dashboard-main {
+    padding: 30px 16px 52px;
+  }
+
+  .dashboard .stat-card {
+    padding: 22px;
+  }
+
+  .dashboard .stat-value {
+    font-size: 34px;
+  }
+}

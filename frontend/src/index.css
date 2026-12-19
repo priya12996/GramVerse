@@ -1,30 +1,39 @@
 /* ============================================================
-   GramVerse design system
-   Ek hi jagah se rang, font, spacing aur common UI classes.
-   Naye pages inhi gv- classes par banein taaki poori site
-   ek jaisi professional dashboard look rakhe.
+   GramVerse design system — CLASSY / PREMIUM
+   Deep green + warm ivory/cream + subtle gold accent.
+   Headings: Fraunces serif, body: Plus Jakarta Sans,
+   Devanagari fallback: Noto Sans Devanagari.
+   gv- class naam wahi purane hain — sirf look premium hua hai.
    ============================================================ */
 
 :root {
-  /* Green palette — site ke existing greens se match */
-  --gv-primary: #1f7a45;
-  --gv-primary-dark: #14532d;
-  --gv-primary-hover: #17653a;
-  --gv-accent: #1f9d55;
-  --gv-accent-bright: #2ecc71;
-  --gv-primary-tint: #e9f8ef;
-  --gv-primary-tint-strong: #d7f0e0;
+  /* Deep green palette */
+  --gv-primary: #17603c;
+  --gv-primary-dark: #0e3b26;
+  --gv-primary-deep: #092a1b;
+  --gv-primary-hover: #114e30;
+  --gv-accent: #1e7a4a;
+  --gv-accent-bright: #2e9e63;
+  --gv-primary-tint: #eef4ec;
+  --gv-primary-tint-strong: #ddebd9;
 
-  /* Surfaces + text */
-  --gv-bg: #f4f7f5;
-  --gv-surface: #ffffff;
-  --gv-surface-muted: #f8faf9;
-  --gv-text: #1f2933;
-  --gv-heading: #17281e;
-  --gv-muted: #5f6f66;
-  --gv-faint: #8a978e;
-  --gv-border: #e2e8e2;
-  --gv-border-strong: #cbd8cd;
+  /* Gold accent — halka, chamkeela nahi */
+  --gv-gold: #b98a2f;
+  --gv-gold-soft: #c9a24b;
+  --gv-gold-dark: #8f6a20;
+  --gv-gold-tint: #f6ecd4;
+  --gv-gold-line: rgba(185, 138, 47, 0.35);
+
+  /* Warm ivory surfaces + text */
+  --gv-bg: #faf7f0;
+  --gv-surface: #fffdf8;
+  --gv-surface-muted: #f5f0e4;
+  --gv-text: #26332a;
+  --gv-heading: #12291b;
+  --gv-muted: #5d6b60;
+  --gv-faint: #8b978c;
+  --gv-border: #e7dfcd;
+  --gv-border-strong: #d5c9a8;
 
   /* Status */
   --gv-danger: #b91c1c;
@@ -40,20 +49,33 @@
   --gv-info-bg: #eff6ff;
   --gv-info-border: #bfdbfe;
 
-  /* Shape + elevation */
-  --gv-radius-sm: 8px;
-  --gv-radius: 12px;
-  --gv-radius-lg: 16px;
-  --gv-shadow-sm: 0 1px 3px rgba(20, 60, 35, 0.06), 0 4px 14px rgba(20, 60, 35, 0.05);
-  --gv-shadow-md: 0 10px 30px rgba(20, 60, 35, 0.10);
-  --gv-focus-ring: 0 0 0 3px rgba(31, 157, 85, 0.22);
+  /* Shape + elevation — bade soft shadows, consistent radius */
+  --gv-radius-sm: 10px;
+  --gv-radius: 14px;
+  --gv-radius-lg: 20px;
+  --gv-radius-xl: 26px;
+  --gv-shadow-sm: 0 1px 2px rgba(18, 41, 27, 0.04),
+    0 8px 24px rgba(18, 41, 27, 0.06);
+  --gv-shadow-md: 0 2px 4px rgba(18, 41, 27, 0.05),
+    0 18px 44px rgba(18, 41, 27, 0.12);
+  --gv-shadow-lg: 0 4px 8px rgba(18, 41, 27, 0.06),
+    0 28px 64px rgba(18, 41, 27, 0.16);
+  --gv-focus-ring: 0 0 0 3px rgba(185, 138, 47, 0.28);
+
+  /* Gradients */
+  --gv-grad-primary: linear-gradient(135deg, #1e7a4a 0%, #0e3b26 100%);
+  --gv-grad-gold: linear-gradient(135deg, #d3ab55 0%, #b98a2f 100%);
+  --gv-grad-ivory: linear-gradient(180deg, #fdfaf3 0%, #faf7f0 55%, #f4eee0 100%);
 
   /* Layout */
   --gv-container: 1180px;
-  --gv-header-height: 64px;
+  --gv-header-height: 68px;
 
-  --gv-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --gv-font: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue",
+    Arial, sans-serif;
+  --gv-font-display: "Fraunces", "Noto Sans Devanagari", Georgia,
+    "Times New Roman", serif;
 }
 
 /* ---------- Base ---------- */
@@ -70,17 +92,26 @@ html {
 
 body {
   font-family: var(--gv-font);
-  background: var(--gv-bg);
+  background: var(--gv-grad-ivory);
+  background-attachment: fixed;
   color: var(--gv-text);
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, h4 {
-  line-height: 1.2;
-  font-weight: 700;
+h1, h2 {
+  font-family: var(--gv-font-display);
+  line-height: 1.14;
+  font-weight: 600;
   letter-spacing: -0.01em;
+  color: var(--gv-heading);
+}
+
+h3, h4 {
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.005em;
 }
 
 a {
@@ -109,56 +140,86 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gv-accent);
+  outline: 2px solid var(--gv-gold);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--gv-primary-tint-strong);
+  background: var(--gv-gold-tint);
+  color: var(--gv-primary-deep);
+}
+
+/* Theme-matched scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--gv-surface-muted);
+}
+::-webkit-scrollbar-thumb {
+  background: #bfc9b4;
+  border-radius: 999px;
+  border: 2px solid var(--gv-surface-muted);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gv-accent);
+}
+html {
+  scrollbar-color: #bfc9b4 var(--gv-surface-muted);
 }
 
 /* ---------- Layout ---------- */
 
-/* Har page ka main container: center, max-width, saans lene ki jagah */
 .gv-page {
   width: 100%;
   max-width: var(--gv-container);
   margin: 0 auto;
-  padding: 32px 24px 56px;
+  padding: 44px 24px 72px;
 }
 
-/* Sankra container (form/detail pages ke liye) */
 .gv-page-narrow {
   max-width: 720px;
 }
 
 .gv-page-title {
-  font-size: clamp(26px, 4vw, 34px);
-  color: var(--gv-heading);
-  margin-bottom: 6px;
+  font-size: clamp(30px, 4.5vw, 42px);
+  margin-bottom: 8px;
 }
 
 .gv-subtitle {
   color: var(--gv-muted);
-  font-size: 15px;
-  margin-bottom: 24px;
+  font-size: 15.5px;
+  margin-bottom: 28px;
 }
 
 .gv-section-title {
-  font-size: clamp(20px, 3vw, 24px);
-  color: var(--gv-heading);
-  margin: 32px 0 16px;
+  font-size: clamp(23px, 3vw, 30px);
+  margin: 40px 0 18px;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.gv-section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--gv-grad-gold);
 }
 
 .gv-muted {
   color: var(--gv-muted);
 }
 
-/* Cards ka responsive grid */
 .gv-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 /* ---------- Card ---------- */
@@ -167,8 +228,16 @@ button:disabled {
   background: var(--gv-surface);
   border: 1px solid var(--gv-border);
   border-radius: var(--gv-radius-lg);
-  padding: 24px;
+  padding: 26px;
   box-shadow: var(--gv-shadow-sm);
+  transition: transform 0.28s ease, box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.gv-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gv-gold-line);
+  box-shadow: var(--gv-shadow-md);
 }
 
 /* ---------- Buttons ---------- */
@@ -178,22 +247,26 @@ button:disabled {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 11px 22px;
   border: 1px solid transparent;
-  border-radius: var(--gv-radius);
+  border-radius: 999px;
   background: var(--gv-surface);
   color: var(--gv-text);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease,
-    color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease,
+    color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .gv-btn:hover {
   transform: translateY(-1px);
+}
+
+.gv-btn:active {
+  transform: translateY(0);
 }
 
 .gv-btn:disabled {
@@ -201,54 +274,57 @@ button:disabled {
 }
 
 .gv-btn-primary {
-  background: var(--gv-primary);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(31, 122, 69, 0.25);
+  background: var(--gv-grad-primary);
+  color: #fdfaf3;
+  box-shadow: 0 10px 24px rgba(14, 59, 38, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .gv-btn-primary:hover {
-  background: var(--gv-primary-hover);
   color: #ffffff;
+  box-shadow: 0 14px 32px rgba(14, 59, 38, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .gv-btn-ghost {
-  background: transparent;
+  background: rgba(255, 253, 248, 0.6);
   border-color: var(--gv-border-strong);
-  color: var(--gv-primary);
+  color: var(--gv-primary-dark);
 }
 
 .gv-btn-ghost:hover {
-  background: var(--gv-primary-tint);
-  border-color: var(--gv-accent);
-  color: var(--gv-primary-hover);
+  background: var(--gv-gold-tint);
+  border-color: var(--gv-gold-line);
+  color: var(--gv-primary-deep);
 }
 
 /* ---------- Form controls ---------- */
 
 .gv-field {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .gv-label {
   display: block;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--gv-heading);
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .gv-input,
 .gv-select,
 .gv-textarea {
   width: 100%;
-  padding: 11px 14px;
+  padding: 12px 15px;
   border: 1px solid var(--gv-border-strong);
   border-radius: var(--gv-radius);
-  background: var(--gv-surface);
+  background: #fffefb;
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.45;
   outline: none;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .gv-input::placeholder,
@@ -259,8 +335,9 @@ button:disabled {
 .gv-input:focus,
 .gv-select:focus,
 .gv-textarea:focus {
-  border-color: var(--gv-accent);
+  border-color: var(--gv-gold);
   box-shadow: var(--gv-focus-ring);
+  background: #ffffff;
 }
 
 .gv-textarea {
@@ -274,40 +351,45 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: var(--gv-primary-tint);
-  color: var(--gv-primary-hover);
+  background: var(--gv-gold-tint);
+  border: 1px solid var(--gv-gold-line);
+  color: var(--gv-gold-dark);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1.5;
   white-space: nowrap;
 }
 
 .gv-badge-warning {
   background: var(--gv-warning-bg);
+  border-color: var(--gv-warning-border);
   color: var(--gv-warning);
 }
 
 .gv-badge-danger {
   background: var(--gv-danger-bg);
+  border-color: var(--gv-danger-border);
   color: var(--gv-danger);
 }
 
 .gv-badge-info {
   background: var(--gv-info-bg);
+  border-color: var(--gv-info-border);
   color: var(--gv-info);
 }
 
 .gv-alert {
-  padding: 14px 16px;
+  padding: 15px 18px;
   border: 1px solid var(--gv-success-border);
   border-left: 4px solid var(--gv-accent);
   border-radius: var(--gv-radius);
   background: var(--gv-success-bg);
   color: var(--gv-success);
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.6;
   margin-bottom: 16px;
 }
 
@@ -332,12 +414,11 @@ button:disabled {
   color: var(--gv-info);
 }
 
-/* Khali list / no-data state */
 .gv-empty {
-  padding: 40px 20px;
+  padding: 44px 22px;
   border: 1.5px dashed var(--gv-border-strong);
   border-radius: var(--gv-radius-lg);
-  background: var(--gv-surface);
+  background: rgba(255, 253, 248, 0.7);
   color: var(--gv-muted);
   font-size: 15px;
   text-align: center;
@@ -348,61 +429,83 @@ button:disabled {
 .gv-auth-wrap {
   display: flex;
   justify-content: center;
-  padding: 40px 16px 64px;
+  padding: 52px 16px 76px;
 }
 
 .gv-auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 450px;
   background: var(--gv-surface);
   border: 1px solid var(--gv-border);
-  border-radius: 20px;
-  padding: 32px 28px;
-  box-shadow: var(--gv-shadow-md);
+  border-top: 4px solid var(--gv-gold);
+  border-radius: var(--gv-radius-xl);
+  padding: 38px 34px;
+  box-shadow: var(--gv-shadow-lg);
 }
 
 .gv-auth-card h1 {
-  font-size: 26px;
-  color: var(--gv-heading);
-  margin-bottom: 6px;
+  font-size: 31px;
+  margin-bottom: 8px;
 }
 
 .gv-auth-card .gv-btn {
   width: 100%;
+  padding: 13px 22px;
 }
 
 /* ---------- Mobile ---------- */
 
 @media (max-width: 640px) {
   .gv-page {
-    padding: 20px 16px 44px;
+    padding: 28px 16px 52px;
   }
 
   .gv-card {
-    padding: 18px;
-    border-radius: var(--gv-radius);
+    padding: 20px;
+    border-radius: var(--gv-radius-lg);
   }
 
   .gv-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
   }
 
   .gv-section-title {
-    margin: 24px 0 12px;
+    margin: 30px 0 14px;
   }
 
   .gv-btn {
-    padding: 10px 14px;
+    padding: 11px 18px;
     font-size: 14px;
   }
 
   .gv-auth-wrap {
-    padding: 24px 12px 48px;
+    padding: 28px 12px 52px;
   }
 
   .gv-auth-card {
-    padding: 24px 18px;
+    padding: 28px 20px;
     border-radius: var(--gv-radius-lg);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .gv-card:hover,
+  .gv-btn:hover {
+    transform: none;
   }
 }
