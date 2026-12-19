@@ -45,6 +45,18 @@ function Home() {
       path: "/electricity",
     },
     {
+      icon: "🧺",
+      title: "Gaon Bazaar",
+      description: "Fasal, pashu, auzaar, beej bechna-kharidna — gaon me hi sauda karein.",
+      path: "/marketplace",
+    },
+    {
+      icon: "📞",
+      title: "Important Number + Fasal Calendar",
+      description: "Sarkari helpline, gaon ke number aur mahine ke hisaab se fasal salah.",
+      path: "/directory",
+    },
+    {
       icon: "📊",
       title: "Analytics",
       description: "View village statistics, trends, predictions and development insights.",

@@ -218,3 +218,54 @@ def toggle_support(complaint_id: int, db: Session = Depends(get_db),
         ComplaintSupport.complaint_id == complaint_id).count()
     return {"status": "success", "complaint_id": complaint_id,
             "support_count": count, "supported_by_me": supported}
+
+
+# ==========================================
+# COMMENT / UPDATE THREAD
+# ==========================================
+
+from pydantic import BaseModel, Field  # noqa: E402
+
+from app.models.villager import ComplaintComment  # noqa: E402
+
+
+class CommentCreate(BaseModel):
+    body: str = Field(min_length=1, max_length=1000)
+
+
+def _comment_out(c):
+    return {"id": c.id, "complaint_id": c.complaint_id,
+            "author_name": c.author_name, "body": c.body,
+            "is_official": bool(c.is_official),
+            "created_at": c.created_at.isoformat() if c.created_at else None}
+
+
+@router.get("/{complaint_id}/comments")
+def list_comments(complaint_id: int, db: Session = Depends(get_db)):
+    complaint = db.query(Complaint).filter(
+        Complaint.id == complaint_id).first()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+    rows = (db.query(ComplaintComment)
+            .filter(ComplaintComment.complaint_id == complaint_id)
+            .order_by(ComplaintComment.id.asc()).limit(200).all())
+    return {"status": "success", "complaint_id": complaint_id,
+            "comments": [_comment_out(c) for c in rows]}
+
+
+@router.post("/{complaint_id}/comments")
+def add_comment(complaint_id: int, data: CommentCreate,
+                db: Session = Depends(get_db),
+                current_user=Depends(get_current_user)):
+    complaint = db.query(Complaint).filter(
+        Complaint.id == complaint_id).first()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+    comment = ComplaintComment(
+        complaint_id=complaint_id, user_id=current_user.id,
+        author_name=current_user.name, body=data.body.strip(),
+        is_official=current_user.role in ADMIN_ROLES)
+    db.add(comment)
+    db.commit()
+    db.refresh(comment)
+    return _comment_out(comment)

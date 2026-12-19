@@ -1,10 +1,40 @@
 import { useState } from "react";
 import { toggleComplaintSupport } from "../../../services/complaintService";
+import { getComplaintComments, addComplaintComment } from "../../../services/villagerService";
 
 function ComplaintCard({ complaint }) {
   const [count, setCount] = useState(complaint.support_count ?? 0);
   const [mine, setMine] = useState(Boolean(complaint.supported_by_me));
   const [msg, setMsg] = useState("");
+  const [comments, setComments] = useState(null);
+  const [commentText, setCommentText] = useState("");
+  const [commentMsg, setCommentMsg] = useState("");
+
+  const loadComments = async () => {
+    try {
+      const r = await getComplaintComments(complaint.id);
+      setComments(r.comments || []);
+      setCommentMsg("");
+    } catch (e) {
+      setComments([]);
+      setCommentMsg(e.status === 404
+        ? "Baatcheet feature backend update ke baad live hoga."
+        : "Comments load nahi ho paye.");
+    }
+  };
+
+  const sendComment = async () => {
+    if (!commentText.trim()) return;
+    try {
+      await addComplaintComment(complaint.id, commentText.trim());
+      setCommentText("");
+      loadComments();
+    } catch (e) {
+      setCommentMsg(e.status === 404
+        ? "Baatcheet feature backend update ke baad live hoga."
+        : e.message || "Comment nahi gaya, dobara try karein.");
+    }
+  };
   const loggedIn = Boolean(localStorage.getItem("access_token"));
 
   const support = async () => {
@@ -56,6 +86,39 @@ function ComplaintCard({ complaint }) {
           </button>
           {!loggedIn && <span> Login karke support karein</span>}
           {msg && <p role="alert" style={{ margin: "6px 0" }}>{msg}</p>}
+        </div>
+        <div style={{ marginTop: "10px" }}>
+          {comments === null ? (
+            <button type="button" onClick={loadComments}>
+              💬 Baatcheet / Update dekhein
+            </button>
+          ) : (
+            <div>
+              <strong>💬 Baatcheet</strong>
+              {comments.length === 0 && !commentMsg &&
+                <p style={{ margin: "6px 0" }}>Abhi koi comment nahi hai.</p>}
+              {comments.map((c) => (
+                <p key={c.id} style={{ margin: "6px 0",
+                    background: c.is_official ? "#e8f5e9" : "#f7f7f7",
+                    padding: "8px", borderRadius: "6px" }}>
+                  <strong>{c.author_name || "User"}</strong>
+                  {c.is_official ? " 🏛️ (Panchayat)" : ""}: {c.body}
+                </p>
+              ))}
+              {commentMsg && <p role="alert" style={{ margin: "6px 0" }}>{commentMsg}</p>}
+              {loggedIn ? (
+                <div>
+                  <input value={commentText}
+                         onChange={(e) => setCommentText(e.target.value)}
+                         placeholder="Apni baat / update likhein…"
+                         style={{ width: "70%", padding: "6px" }} />
+                  <button type="button" onClick={sendComment}>Bhejein</button>
+                </div>
+              ) : (
+                <p style={{ margin: "6px 0" }}>Comment karne ke liye login karein.</p>
+              )}
+            </div>
+          )}
         </div>
         {complaint.status_note && (
           <p style={{ margin: "8px 0 0" }}>Panchayat note: {complaint.status_note}</p>

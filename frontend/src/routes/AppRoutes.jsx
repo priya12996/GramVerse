@@ -14,6 +14,8 @@ import Infrastructure from "../pages/Infrastructure";
 import Profile from "../pages/Profile";
 import NotFound from "../pages/NotFound";
 import CommunityHub from "../pages/CommunityHub";
+import Marketplace from "../pages/Marketplace";
+import Directory from "../pages/Directory";
 import ProtectedRoute from "./ProtectedRoute";
 
 
@@ -25,6 +27,8 @@ function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/community" element={<CommunityHub />} />
+      <Route path="/marketplace" element={<Marketplace />} />
+      <Route path="/directory" element={<Directory />} />
 
       <Route path="/map" element={<Map />} />
       <Route path="/crop-health" element={<CropHealth />} />

@@ -30,6 +30,7 @@ from app.models import (  # noqa: F401
     prediction,
     user,
     village,
+    villager,
 )
 from app.routes import (
     analytics,
@@ -43,6 +44,7 @@ from app.routes import (
     map_places,
     village as village_routes,
     village_info,
+    villager as villager_routes,
     water,
 )
 
@@ -200,6 +202,7 @@ app.include_router(community_routes.router)
 app.include_router(map_places.router)
 app.include_router(announcements.router)
 app.include_router(village_info.router)
+app.include_router(villager_routes.router)
 
 
 @app.get("/")
