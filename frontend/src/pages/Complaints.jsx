@@ -49,27 +49,32 @@ function Complaints() {
   };
 
   return (
-    <div style={{ padding: "24px 16px", maxWidth: "600px", margin: "auto" }}>
-      <h1>Complaints</h1>
+    <div className="gv-page gv-page-narrow">
+      <h1 className="gv-page-title">📢 Shikayat / Complaints</h1>
+      <p className="gv-subtitle">
+        Gaon ki problem — sadak, paani, bijli, safai — yahan darj karein aur status dekhein.
+      </p>
 
       <ComplaintForm onSubmit={handleSubmit} />
 
-      {loading && <p>Loading complaints… (first load can take a while if the server is waking up)</p>}
+      {loading && <p className="gv-muted">Loading complaints… (first load can take a while if the server is waking up)</p>}
       {!loading && backendDown && (
-        <p role="alert">{message}</p>
+        <p className="gv-alert gv-alert-warning" role="alert">{message}</p>
       )}
-      {!loading && !backendDown && message && <p>{message}</p>}
+      {!loading && !backendDown && message && <p className="gv-alert">{message}</p>}
       {!loading && !backendDown && complaints.length === 0 && (
-        <p>No complaints yet — pehli complaint aap upar wale form se darj kar sakte hain.</p>
+        <div className="gv-empty">
+          No complaints yet — pehli complaint aap upar wale form se darj kar sakte hain.
+        </div>
       )}
 
       {mine && mine.length > 0 && (
         <>
-          <h2>Meri complaints — status</h2>
+          <h2 className="gv-section-title">Meri complaints — status</h2>
           {mine.map((c) => (
             <ComplaintCard key={`mine-${c.id}`} complaint={c} />
           ))}
-          <h2>Sab complaints</h2>
+          <h2 className="gv-section-title">Sab complaints</h2>
         </>
       )}
       {complaints.map((c) => (

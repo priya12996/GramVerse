@@ -49,21 +49,14 @@ function ComplaintCard({ complaint }) {
   };
 
   return (
-    <div
-      style={{
-        border: "1px solid #ddd",
-        borderRadius: "8px",
-        padding: "15px",
-        marginBottom: "12px",
-      }}
-    >
+    <div className="gv-card" style={{ padding: "18px 20px", marginBottom: "14px" }}>
       <h3 style={{ margin: "0 0 8px" }}>{complaint.title}</h3>
       <p style={{ margin: "0 0 8px" }}>{complaint.description}</p>
       {complaint.photo_data && (
         <img src={complaint.photo_data} alt="Complaint photo"
              style={{ maxWidth: "100%", maxHeight: "260px", borderRadius: "8px", marginBottom: "8px" }} />
       )}
-      <div style={{ fontSize: "14px", color: "#555" }}>
+      <div style={{ fontSize: "14px", color: "var(--gv-muted)" }}>
         <span>Category: {complaint.category}</span>
         {" · "}
         <span>Status: {complaint.status}</span>
@@ -80,7 +73,7 @@ function ComplaintCard({ complaint }) {
           </>
         )}
         <div style={{ marginTop: "10px" }}>
-          <button type="button" onClick={support} disabled={!loggedIn}
+          <button type="button" className="gv-btn gv-btn-ghost" style={{ padding: "7px 13px", fontSize: "13.5px" }} onClick={support} disabled={!loggedIn}
                   title={loggedIn ? "" : "Support karne ke liye login karein"}>
             {mine ? "✅ Aapne support kiya" : "✋ Main bhi ye problem face karta/karti hoon"} ({count})
           </button>
@@ -89,7 +82,7 @@ function ComplaintCard({ complaint }) {
         </div>
         <div style={{ marginTop: "10px" }}>
           {comments === null ? (
-            <button type="button" onClick={loadComments}>
+            <button type="button" className="gv-btn gv-btn-ghost" style={{ padding: "7px 13px", fontSize: "13.5px" }} onClick={loadComments}>
               💬 Baatcheet / Update dekhein
             </button>
           ) : (
@@ -111,8 +104,8 @@ function ComplaintCard({ complaint }) {
                   <input value={commentText}
                          onChange={(e) => setCommentText(e.target.value)}
                          placeholder="Apni baat / update likhein…"
-                         style={{ width: "70%", padding: "6px" }} />
-                  <button type="button" onClick={sendComment}>Bhejein</button>
+                         className="gv-input" style={{ width: "70%", display: "inline-block", marginRight: "8px", padding: "8px 12px" }} />
+                  <button type="button" className="gv-btn gv-btn-primary" style={{ padding: "8px 14px", fontSize: "13.5px" }} onClick={sendComment}>Bhejein</button>
                 </div>
               ) : (
                 <p style={{ margin: "6px 0" }}>Comment karne ke liye login karein.</p>

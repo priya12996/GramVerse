@@ -1,18 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Home.css";
 import { STRINGS } from "../utils/i18n";
 import { Link } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
 
 function Home() {
-  const { user } = useAuth();
   const [lang, setLang] = useState(() => localStorage.getItem("gramverse-lang") || "en");
   const t = STRINGS[lang] || STRINGS.en;
-  const toggleLang = () => {
-    const next = lang === "en" ? "hi" : "en";
-    setLang(next);
-    localStorage.setItem("gramverse-lang", next);
-  };
+  // Bhasha toggle shared Header me hai — wahan badle to hero bhi badle
+  useEffect(() => {
+    const syncLang = () =>
+      setLang(localStorage.getItem("gramverse-lang") || "en");
+    window.addEventListener("gramverse-lang-change", syncLang);
+    return () => window.removeEventListener("gramverse-lang-change", syncLang);
+  }, []);
   const features = [
     {
       icon: "🗺️",
@@ -57,6 +57,24 @@ function Home() {
       path: "/directory",
     },
     {
+      icon: "🔌",
+      title: "Bijli-Paani Board",
+      description: "Bijli ya paani gayi hai to report karein, area ki live sthiti dekhein.",
+      path: "/outage",
+    },
+    {
+      icon: "🔎",
+      title: "Khoya-Paya",
+      description: "Pashu, document ya mobile khoya-paya — gaon me post lagayein.",
+      path: "/lost-found",
+    },
+    {
+      icon: "🩸",
+      title: "Blood Donor",
+      description: "Zaroorat par blood group ke hisaab se donor dhoondhein, ya donor banein.",
+      path: "/blood-donors",
+    },
+    {
       icon: "📊",
       title: "Analytics",
       description: "View village statistics, trends, predictions and development insights.",
@@ -66,54 +84,6 @@ function Home() {
 
   return (
     <div className="home">
-
-      {/* ================= HEADER ================= */}
-      <header className="header">
-
-        <div className="logo">
-          <Link to="/">
-            🌿 <span>GramVerse</span>
-          </Link>
-        </div>
-
-        <nav className="navbar">
-
-          <Link to="/" className="nav-link">
-            {t.home}
-          </Link>
-
-          <Link to="/map" className="nav-link">
-            {t.villageMap}
-          </Link>
-
-          <Link to="/complaints" className="nav-link">
-            {t.complaints}
-          </Link>
-
-          <Link to="/dashboard" className="nav-link dashboard-nav">
-            {t.dashboard}
-          </Link>
-
-          <button type="button" className="nav-link" onClick={toggleLang}
-            aria-label="Switch language / भाषा बदलें"
-            style={{ background: "none", border: "none", cursor: "pointer", font: "inherit" }}>
-            {lang === "en" ? "हिंदी" : "English"}
-          </button>
-
-                    {user ? (
-            <Link to="/profile" className="login-button">
-              👤 {user.name}
-            </Link>
-          ) : (
-            <Link to="/login" className="login-button">
-              {t.login}
-            </Link>
-          )}
-
-        </nav>
-
-      </header>
-
 
       {/* ================= HERO SECTION ================= */}
       <main>
@@ -138,16 +108,12 @@ function Home() {
 
             <div className="hero-buttons">
 
-              <Link to="/dashboard">
-                <button className="primary-button">
-                  {t.exploreDashboard}
-                </button>
+              <Link to="/dashboard" className="primary-button">
+                {t.exploreDashboard}
               </Link>
 
-              <Link to="/map">
-                <button className="secondary-button">
-                  {t.exploreVillage}
-                </button>
+              <Link to="/map" className="secondary-button">
+                {t.exploreVillage}
               </Link>
 
             </div>
@@ -464,10 +430,8 @@ function Home() {
               discover how AI can support rural development.
             </p>
 
-            <Link to="/dashboard">
-              <button className="primary-button">
-                Open GramVerse Dashboard →
-              </button>
+            <Link to="/dashboard" className="primary-button">
+              Open GramVerse Dashboard →
             </Link>
 
           </div>
@@ -509,6 +473,18 @@ function Home() {
 
             <Link to="/dashboard">
               Dashboard
+            </Link>
+
+            <Link to="/marketplace">
+              Gaon Bazaar
+            </Link>
+
+            <Link to="/directory">
+              Zaroori Number
+            </Link>
+
+            <Link to="/community">
+              Community
             </Link>
 
           </div>

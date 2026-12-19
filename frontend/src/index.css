@@ -1,14 +1,408 @@
+/* ============================================================
+   GramVerse design system
+   Ek hi jagah se rang, font, spacing aur common UI classes.
+   Naye pages inhi gv- classes par banein taaki poori site
+   ek jaisi professional dashboard look rakhe.
+   ============================================================ */
+
+:root {
+  /* Green palette — site ke existing greens se match */
+  --gv-primary: #1f7a45;
+  --gv-primary-dark: #14532d;
+  --gv-primary-hover: #17653a;
+  --gv-accent: #1f9d55;
+  --gv-accent-bright: #2ecc71;
+  --gv-primary-tint: #e9f8ef;
+  --gv-primary-tint-strong: #d7f0e0;
+
+  /* Surfaces + text */
+  --gv-bg: #f4f7f5;
+  --gv-surface: #ffffff;
+  --gv-surface-muted: #f8faf9;
+  --gv-text: #1f2933;
+  --gv-heading: #17281e;
+  --gv-muted: #5f6f66;
+  --gv-faint: #8a978e;
+  --gv-border: #e2e8e2;
+  --gv-border-strong: #cbd8cd;
+
+  /* Status */
+  --gv-danger: #b91c1c;
+  --gv-danger-bg: #fef2f2;
+  --gv-danger-border: #fecaca;
+  --gv-warning: #92400e;
+  --gv-warning-bg: #fffbeb;
+  --gv-warning-border: #fde68a;
+  --gv-success: #166534;
+  --gv-success-bg: #f0fdf4;
+  --gv-success-border: #bbf7d0;
+  --gv-info: #1e40af;
+  --gv-info-bg: #eff6ff;
+  --gv-info-border: #bfdbfe;
+
+  /* Shape + elevation */
+  --gv-radius-sm: 8px;
+  --gv-radius: 12px;
+  --gv-radius-lg: 16px;
+  --gv-shadow-sm: 0 1px 3px rgba(20, 60, 35, 0.06), 0 4px 14px rgba(20, 60, 35, 0.05);
+  --gv-shadow-md: 0 10px 30px rgba(20, 60, 35, 0.10);
+  --gv-focus-ring: 0 0 0 3px rgba(31, 157, 85, 0.22);
+
+  /* Layout */
+  --gv-container: 1180px;
+  --gv-header-height: 64px;
+
+  --gv-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  font-family: var(--gv-font);
+  background: var(--gv-bg);
+  color: var(--gv-text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 
-  font-family: Arial, Helvetica, sans-serif;
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
 
-  background: #f6f8fb;
+a {
+  color: var(--gv-primary);
+}
 
-  color: #222;
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gv-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--gv-primary-tint-strong);
+}
+
+/* ---------- Layout ---------- */
+
+/* Har page ka main container: center, max-width, saans lene ki jagah */
+.gv-page {
+  width: 100%;
+  max-width: var(--gv-container);
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+/* Sankra container (form/detail pages ke liye) */
+.gv-page-narrow {
+  max-width: 720px;
+}
+
+.gv-page-title {
+  font-size: clamp(26px, 4vw, 34px);
+  color: var(--gv-heading);
+  margin-bottom: 6px;
+}
+
+.gv-subtitle {
+  color: var(--gv-muted);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.gv-section-title {
+  font-size: clamp(20px, 3vw, 24px);
+  color: var(--gv-heading);
+  margin: 32px 0 16px;
+}
+
+.gv-muted {
+  color: var(--gv-muted);
+}
+
+/* Cards ka responsive grid */
+.gv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- Card ---------- */
+
+.gv-card {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-lg);
+  padding: 24px;
+  box-shadow: var(--gv-shadow-sm);
+}
+
+/* ---------- Buttons ---------- */
+
+.gv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--gv-radius);
+  background: var(--gv-surface);
+  color: var(--gv-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gv-btn:hover {
+  transform: translateY(-1px);
+}
+
+.gv-btn:disabled {
+  transform: none;
+}
+
+.gv-btn-primary {
+  background: var(--gv-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(31, 122, 69, 0.25);
+}
+
+.gv-btn-primary:hover {
+  background: var(--gv-primary-hover);
+  color: #ffffff;
+}
+
+.gv-btn-ghost {
+  background: transparent;
+  border-color: var(--gv-border-strong);
+  color: var(--gv-primary);
+}
+
+.gv-btn-ghost:hover {
+  background: var(--gv-primary-tint);
+  border-color: var(--gv-accent);
+  color: var(--gv-primary-hover);
+}
+
+/* ---------- Form controls ---------- */
+
+.gv-field {
+  margin-bottom: 16px;
+}
+
+.gv-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gv-heading);
+  margin-bottom: 6px;
+}
+
+.gv-input,
+.gv-select,
+.gv-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--gv-border-strong);
+  border-radius: var(--gv-radius);
+  background: var(--gv-surface);
+  font-size: 15px;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gv-input::placeholder,
+.gv-textarea::placeholder {
+  color: var(--gv-faint);
+}
+
+.gv-input:focus,
+.gv-select:focus,
+.gv-textarea:focus {
+  border-color: var(--gv-accent);
+  box-shadow: var(--gv-focus-ring);
+}
+
+.gv-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* ---------- Badge / alert / empty ---------- */
+
+.gv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--gv-primary-tint);
+  color: var(--gv-primary-hover);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.gv-badge-warning {
+  background: var(--gv-warning-bg);
+  color: var(--gv-warning);
+}
+
+.gv-badge-danger {
+  background: var(--gv-danger-bg);
+  color: var(--gv-danger);
+}
+
+.gv-badge-info {
+  background: var(--gv-info-bg);
+  color: var(--gv-info);
+}
+
+.gv-alert {
+  padding: 14px 16px;
+  border: 1px solid var(--gv-success-border);
+  border-left: 4px solid var(--gv-accent);
+  border-radius: var(--gv-radius);
+  background: var(--gv-success-bg);
+  color: var(--gv-success);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.gv-alert-error {
+  border-color: var(--gv-danger-border);
+  border-left-color: var(--gv-danger);
+  background: var(--gv-danger-bg);
+  color: var(--gv-danger);
+}
+
+.gv-alert-warning {
+  border-color: var(--gv-warning-border);
+  border-left-color: #d97706;
+  background: var(--gv-warning-bg);
+  color: var(--gv-warning);
+}
+
+.gv-alert-info {
+  border-color: var(--gv-info-border);
+  border-left-color: #2563eb;
+  background: var(--gv-info-bg);
+  color: var(--gv-info);
+}
+
+/* Khali list / no-data state */
+.gv-empty {
+  padding: 40px 20px;
+  border: 1.5px dashed var(--gv-border-strong);
+  border-radius: var(--gv-radius-lg);
+  background: var(--gv-surface);
+  color: var(--gv-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- Auth (Login / Register centered card) ---------- */
+
+.gv-auth-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px 64px;
+}
+
+.gv-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: var(--gv-shadow-md);
+}
+
+.gv-auth-card h1 {
+  font-size: 26px;
+  color: var(--gv-heading);
+  margin-bottom: 6px;
+}
+
+.gv-auth-card .gv-btn {
+  width: 100%;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  .gv-page {
+    padding: 20px 16px 44px;
+  }
+
+  .gv-card {
+    padding: 18px;
+    border-radius: var(--gv-radius);
+  }
+
+  .gv-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .gv-section-title {
+    margin: 24px 0 12px;
+  }
+
+  .gv-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .gv-auth-wrap {
+    padding: 24px 12px 48px;
+  }
+
+  .gv-auth-card {
+    padding: 24px 18px;
+    border-radius: var(--gv-radius-lg);
+  }
 }

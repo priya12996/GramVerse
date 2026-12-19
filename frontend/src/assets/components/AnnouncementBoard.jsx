@@ -51,23 +51,22 @@ export default function AnnouncementBoard() {
     <section style={{ margin: "24px 0" }}>
       <h2>📢 Village Announcements / Gaon ki suchna</h2>
       {!real && items && (
-        <p role="note">📢 <strong>Sample announcements:</strong> backend se real
+        <p className="gv-alert gv-alert-warning" role="note">📢 <strong>Sample announcements:</strong> backend se real
           suchna abhi load nahi hui, isliye neeche sample notices dikh rahe hain.</p>
       )}
       {real && items.length === 0 && (
-        <p>Abhi koi announcement nahi hai. Panchayat yahan notice, yojana ki
-           jankari aur event dalegi.</p>
+        <div className="gv-empty">Abhi koi announcement nahi hai. Panchayat yahan notice, yojana ki
+           jankari aur event dalegi.</div>
       )}
       {(items || []).map((a) => (
-        <article key={a.id} style={{ border: "1px solid #ddd", borderRadius: "8px",
-                                     padding: "14px", marginBottom: "10px" }}>
+        <article key={a.id} className="gv-card" style={{ padding: "16px 18px", marginBottom: "12px", boxShadow: "none", background: "var(--gv-surface-muted)" }}>
           <strong>{a.title}</strong>{" "}
-          <span>{LABELS[a.category] || a.category}</span>
-          {a.sample && <span> · Sample</span>}
+          <span className="gv-badge">{LABELS[a.category] || a.category}</span>
+          {a.sample && <span className="gv-badge gv-badge-warning" style={{ marginLeft: "6px" }}>Sample</span>}
           <p style={{ margin: "6px 0" }}>{a.body}</p>
           {a.author_name && <small>— {a.author_name}</small>}
           {real && canPost && (
-            <button type="button" style={{ marginLeft: "10px" }}
+            <button type="button" className="gv-btn gv-btn-ghost" style={{ marginLeft: "10px", padding: "5px 11px", fontSize: "13px", color: "var(--gv-danger)", borderColor: "var(--gv-danger-border)" }}
               onClick={async () => { await deleteAnnouncement(a.id); load(); }}>
               Delete
             </button>
@@ -78,21 +77,21 @@ export default function AnnouncementBoard() {
         <form onSubmit={submit} style={{ marginTop: "16px" }}>
           <h3>Naya announcement (panchayat/admin)</h3>
           <input required minLength={3} maxLength={200} placeholder="Title"
-            value={form.title} style={{ width: "100%", padding: "8px", marginBottom: "8px" }}
+            value={form.title} className="gv-input" style={{ marginBottom: "10px" }}
             onChange={(e) => setForm({ ...form, title: e.target.value })} />
           <textarea required minLength={3} maxLength={2000} rows={3}
             placeholder="Suchna detail me likhiye (yojana, date, jagah…)"
-            value={form.body} style={{ width: "100%", padding: "8px", marginBottom: "8px" }}
+            value={form.body} className="gv-textarea" style={{ marginBottom: "10px" }}
             onChange={(e) => setForm({ ...form, body: e.target.value })} />
-          <select value={form.category} style={{ padding: "8px", marginRight: "8px" }}
+          <select value={form.category} className="gv-select" style={{ width: "auto", display: "inline-block", marginRight: "10px", verticalAlign: "middle" }}
             onChange={(e) => setForm({ ...form, category: e.target.value })}>
             <option value="notice">Notice</option>
             <option value="scheme">Yojana / Scheme</option>
             <option value="event">Event</option>
             <option value="alert">Alert</option>
           </select>
-          <button type="submit">Publish Announcement</button>
-          {msg && <p>{msg}</p>}
+          <button type="submit" className="gv-btn gv-btn-primary" style={{ verticalAlign: "middle" }}>Publish Announcement</button>
+          {msg && <p className="gv-alert gv-alert-info" style={{ marginTop: "14px" }}>{msg}</p>}
         </form>
       )}
     </section>

@@ -67,34 +67,34 @@ export default function VillageInfo() {
     })();
   }, []);
 
-  const card = { border: "1px solid #ddd", borderRadius: "8px",
-                 padding: "14px", marginBottom: "10px" };
+  const cardStyle = { padding: "16px 18px", marginBottom: "12px",
+                      boxShadow: "none", background: "var(--gv-surface-muted)" };
   return (
     <section style={{ margin: "24px 0" }}>
       <h2>🌦️ Mausam Alert (Bijnor, real forecast)</h2>
-      {alerts === null && <p>Mausam load ho raha hai…</p>}
-      {alerts?.length === 0 && <p>Agle 3 din koi khaas mausam alert nahi hai ✅</p>}
-      {alerts?.map((a, i) => <div key={i} style={card}>{a}</div>)}
+      {alerts === null && <p className="gv-muted">Mausam load ho raha hai…</p>}
+      {alerts?.length === 0 && <p className="gv-alert">Agle 3 din koi khaas mausam alert nahi hai ✅</p>}
+      {alerts?.map((a, i) => <div key={i} className="gv-alert gv-alert-warning" style={{ marginBottom: "10px" }}>{a}</div>)}
 
       <h2>🏛️ Sarkari Yojana Jankari</h2>
       {schemes.map((s) => (
-        <div key={s.name} style={card}>
+        <div key={s.name} className="gv-card" style={cardStyle}>
           <strong>{s.name}</strong> — {s.for}
           <p style={{ margin: "6px 0" }}>{s.benefit}</p>
-          <a href={s.url} target="_blank" rel="noreferrer">Official website par apply/status dekhein →</a>
+          <a href={s.url} target="_blank" rel="noreferrer" style={{ fontWeight: 600, fontSize: "14px" }}>Official website par apply/status dekhein →</a>
         </div>
       ))}
 
       <h2>🧺 Mandi Bhav</h2>
       {mandi?.status === "success" && mandi.prices.length > 0 ? (
         mandi.prices.slice(0, 15).map((p, i) => (
-          <div key={i} style={card}>
+          <div key={i} className="gv-card" style={cardStyle}>
             <strong>{p.commodity}</strong> ({p.market}) — ₹{p.modal_price}/quintal
             <span> · min ₹{p.min_price}, max ₹{p.max_price} · {p.date}</span>
           </div>
         ))
       ) : (
-        <p>{mandi?.message || "Mandi bhav load ho raha hai…"}</p>
+        <p className="gv-muted">{mandi?.message || "Mandi bhav load ho raha hai…"}</p>
       )}
     </section>
   );

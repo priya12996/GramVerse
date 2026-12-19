@@ -133,10 +133,9 @@ function ComplaintForm({ onSubmit }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ marginBottom: "30px" }}>
-      <div style={{ marginBottom: "12px" }}>
-        <label>Title</label>
-        <br />
+    <form onSubmit={handleSubmit} className="gv-card" style={{ marginBottom: "28px" }}>
+      <div className="gv-field">
+        <label className="gv-label">Title</label>
         <input
           type="text"
           value={title}
@@ -145,13 +144,12 @@ function ComplaintForm({ onSubmit }) {
           minLength={3}
           maxLength={200}
           placeholder="e.g. Hand pump not working"
-          style={{ width: "100%", padding: "8px" }}
+          className="gv-input"
         />
       </div>
 
-      <div style={{ marginBottom: "12px" }}>
-        <label>Description</label>
-        <br />
+      <div className="gv-field">
+        <label className="gv-label">Description</label>
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -160,17 +158,16 @@ function ComplaintForm({ onSubmit }) {
           maxLength={2000}
           placeholder="Problem detail me likhiye"
           rows={3}
-          style={{ width: "100%", padding: "8px" }}
+          className="gv-textarea"
         />
       </div>
 
-      <div style={{ marginBottom: "12px" }}>
-        <label>Category</label>
-        <br />
+      <div className="gv-field">
+        <label className="gv-label">Category</label>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          style={{ width: "100%", padding: "8px" }}
+          className="gv-select"
         >
           <option value="road">Road</option>
           <option value="water">Water</option>
@@ -180,24 +177,23 @@ function ComplaintForm({ onSubmit }) {
         </select>
       </div>
 
-      <div style={{ marginBottom: "12px" }}>
-        <label>Location</label>
-        <br />
+      <div className="gv-field">
+        <label className="gv-label">Location</label>
         <input
           type="text"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
-          style={{ width: "100%", padding: "8px" }}
+          className="gv-input"
         />
       </div>
 
       {submitError && (
-        <p role="alert" style={{ color: "#b91c1c" }}>
+        <p className="gv-alert gv-alert-error" role="alert">
           {submitError}
         </p>
       )}
 
-      <div style={{ marginBottom: "12px" }}>
+      <div className="gv-field">
         <button type="button" onClick={() => {
           if (!navigator.geolocation) { setLocMsg("Is device par location available nahi hai."); return; }
           setLocMsg("Location le rahe hain…");
@@ -206,19 +202,18 @@ function ComplaintForm({ onSubmit }) {
                        setLocMsg("📍 Location mil gayi — complaint map par dikhegi."); },
             () => setLocMsg("Location nahi mili — bina location ke bhi complaint bhej sakte hain."),
             { timeout: 10000 });
-        }}>📍 Meri location lagao (map ke liye)</button>
+        }} className="gv-btn gv-btn-ghost">📍 Meri location lagao (map ke liye)</button>
         {locMsg && <p style={{ margin: "6px 0" }}>{locMsg}</p>}
       </div>
 
-      <div style={{ marginBottom: "12px" }}>
-        <label>Photo (optional) — problem ki photo lagayein</label>
-        <br />
+      <div className="gv-field">
+        <label className="gv-label">Photo (optional) — problem ki photo lagayein</label>
         <input type="file" accept="image/*" onChange={handlePhoto} />
         {photoMsg && <p style={{ margin: "6px 0" }}>{photoMsg}</p>}
         {photo && <img src={photo} alt="Complaint photo preview" style={{ maxWidth: "220px", borderRadius: "8px" }} />}
       </div>
 
-      <button type="submit" disabled={submitting}>
+      <button type="submit" className="gv-btn gv-btn-primary" disabled={submitting}>
         {submitting ? "Submitting…" : "Submit Complaint"}
       </button>
     </form>

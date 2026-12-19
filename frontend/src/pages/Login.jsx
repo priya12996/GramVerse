@@ -53,42 +53,44 @@ function Login() {
   };
 
   return (
-    <div style={{ padding: "24px 16px", maxWidth: "400px", margin: "auto" }}>
-      <h1>GramVerse Login</h1>
+    <div className="gv-auth-wrap">
+     <div className="gv-auth-card">
+      <h1>🌿 GramVerse Login</h1>
+      <p className="gv-subtitle" style={{ marginBottom: "20px" }}>
+        Apne account se login karke dashboard kholein.
+      </p>
       <form onSubmit={handleLogin}>
-        <div style={{ marginBottom: "15px" }}>
-          <label>Email</label>
-          <br />
+        <div className="gv-field">
+          <label className="gv-label">Email</label>
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter email" required autoComplete="email" style={{ width: "100%", padding: "10px" }} />
+            placeholder="Enter email" required autoComplete="email" className="gv-input" />
         </div>
-        <div style={{ marginBottom: "15px" }}>
-          <label>Password</label>
-          <br />
+        <div className="gv-field">
+          <label className="gv-label">Password</label>
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter password" required autoComplete="current-password" style={{ width: "100%", padding: "10px" }} />
+            placeholder="Enter password" required autoComplete="current-password" className="gv-input" />
         </div>
-        <button type="submit" disabled={busy}>{busy ? "Please wait… (server may be waking up)" : "Login"}</button>
+        <button type="submit" className="gv-btn gv-btn-primary" disabled={busy}>{busy ? "Please wait… (server may be waking up)" : "Login"}</button>
       </form>
 
-      <div style={{ marginTop: "24px", padding: "16px", border: "1px dashed #888", borderRadius: "8px" }}>
+      <div style={{ marginTop: "24px", padding: "16px", border: "1.5px dashed var(--gv-border-strong)", borderRadius: "var(--gv-radius)", background: "var(--gv-surface-muted)" }}>
         <strong>Recruiter demo</strong>
-        <p style={{ margin: "8px 0" }}>
+        <p className="gv-muted" style={{ margin: "8px 0 12px", fontSize: "14px" }}>
           No signup needed — explore with the seeded demo account
           (demo@example.com). Works even while the backend deploy is pending — you get a labelled local demo session.
         </p>
-        <button type="button" onClick={handleDemoLogin} disabled={busy}>{busy ? "Please wait…" : "Login as demo user"}</button>
+        <button type="button" className="gv-btn gv-btn-ghost" onClick={handleDemoLogin} disabled={busy}>{busy ? "Please wait…" : "Login as demo user"}</button>
       </div>
 
       <p style={{ marginTop: "16px" }}>
-        <button type="button" onClick={() => setShowReset(!showReset)}>
+        <button type="button" className="gv-btn gv-btn-ghost" onClick={() => setShowReset(!showReset)}>
           Password bhool gaye?
         </button>
       </p>
       {showReset && (
-        <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+        <div style={{ padding: "16px", border: "1px solid var(--gv-border)", borderRadius: "var(--gv-radius)", background: "var(--gv-surface-muted)" }}>
           <p>Upar wale email par reset OTP bhejenge.</p>
-          <button type="button" disabled={busy || !email} onClick={async () => {
+          <button type="button" className="gv-btn gv-btn-ghost" style={{ marginTop: "10px" }} disabled={busy || !email} onClick={async () => {
             setBusy(true);
             try { const d = await forgotPassword(email);
               setMessage(d.demo_otp ? `Demo OTP: ${d.demo_otp}` : d.message);
@@ -96,10 +98,10 @@ function Login() {
           }}>OTP bhejo</button>
           <div style={{ marginTop: "12px" }}>
             <input placeholder="6-digit OTP" value={resetOtp}
-              onChange={(e) => setResetOtp(e.target.value)} style={{ width: "100%", padding: "10px", marginBottom: "8px" }} />
+              onChange={(e) => setResetOtp(e.target.value)} className="gv-input" style={{ marginBottom: "8px" }} />
             <input type="password" placeholder="Naya password (min 8)" value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)} style={{ width: "100%", padding: "10px", marginBottom: "8px" }} />
-            <button type="button" disabled={busy} onClick={async () => {
+              onChange={(e) => setNewPassword(e.target.value)} className="gv-input" style={{ marginBottom: "8px" }} />
+            <button type="button" className="gv-btn gv-btn-primary" disabled={busy} onClick={async () => {
               setBusy(true);
               try { const d = await resetPassword(email, resetOtp, newPassword);
                 setMessage(d.message); if (d.status === "success") setShowReset(false);
@@ -109,8 +111,11 @@ function Login() {
         </div>
       )}
 
-      {message && <p style={{ marginTop: "20px" }}>{message}</p>}
-      <p>Don't have an account? <Link to="/register">Register</Link></p>
+      {message && <p className="gv-alert gv-alert-info" style={{ marginTop: "20px" }}>{message}</p>}
+      <p className="gv-muted" style={{ marginTop: "18px", textAlign: "center", fontSize: "14.5px" }}>
+        Don't have an account? <Link to="/register"><strong>Register</strong></Link>
+      </p>
+     </div>
     </div>
   );
 }

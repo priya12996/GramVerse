@@ -44,65 +44,93 @@ export default function Directory() {
         : "Calendar load nahi ho paya, thodi der baad try karein."));
   }, [month]);
 
-  const card = { border: "1px solid #ddd", borderRadius: "8px",
-                 padding: "12px 14px", marginBottom: "8px" };
-  const numberRow = (n, i) => (
-    <div key={`${n.phone}-${i}`} style={card}>
-      <strong>{n.name}</strong>
-      {n.village ? ` · ${n.village}` : ""}
-      <div>
-        <a href={`tel:${n.phone}`} style={{ fontSize: "18px" }}>📞 {n.phone}</a>
-      </div>
-      {n.note && <small>{n.note}</small>}
+  const numberCard = (n, i) => (
+    <div key={`${n.phone}-${i}`} className="gv-card" style={{ padding: "18px 20px" }}>
+      <strong style={{ display: "block", fontSize: "16px", color: "var(--gv-heading)" }}>
+        {n.name}
+      </strong>
+      {n.village && <span className="gv-badge" style={{ marginTop: "6px" }}>{n.village}</span>}
+      {n.note && (
+        <p className="gv-muted" style={{ fontSize: "13.5px", marginTop: "6px" }}>{n.note}</p>
+      )}
+      <a
+        href={`tel:${n.phone}`}
+        className="gv-btn gv-btn-ghost"
+        style={{ marginTop: "12px", fontSize: "16px", fontWeight: 700 }}
+        aria-label={`${n.name} ko call karein: ${n.phone}`}
+      >
+        📞 {n.phone}
+      </a>
     </div>
   );
 
+  const calendarList = (title, items) =>
+    items?.length > 0 && (
+      <div className="gv-card" style={{ padding: "18px 20px" }}>
+        <strong style={{ color: "var(--gv-heading)" }}>{title}</strong>
+        <ul style={{ margin: "10px 0 0 18px", lineHeight: 1.7, fontSize: "14.5px" }}>
+          {items.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </div>
+    );
+
   return (
-    <div style={{ padding: "24px 16px", maxWidth: "640px", margin: "auto" }}>
-      <h1>📞 Important Number</h1>
-      <h2>Sarkari Helpline</h2>
-      {helplines.map(numberRow)}
+    <div className="gv-page">
+      <h1 className="gv-page-title">📞 Zaroori Number</h1>
+      <p className="gv-subtitle">
+        Sarkari helpline aur gaon ke sthaniya number — number par tap karke seedha call karein.
+      </p>
 
-      <h2>Gaon ke Sthaniya Number</h2>
-      {local === null && <p>Load ho raha hai…</p>}
-      {local?.length === 0 &&
-        <p>Abhi sthaniya number nahi jode gaye hain. Panchayat hospital,
-           thana, ration dukaan ke number yahan jodegi.</p>}
-      {local?.map(numberRow)}
+      <h2 className="gv-section-title" style={{ marginTop: 0 }}>Sarkari Helpline</h2>
+      <div className="gv-grid">{helplines.map(numberCard)}</div>
 
-      <h1 style={{ marginTop: "36px" }}>🌾 Fasal Calendar</h1>
-      <label>
-        Mahina chunein:{" "}
-        <select value={month} onChange={(e) => setMonth(Number(e.target.value))}>
-          {MONTHS.map((m, i) => (
-            <option key={m} value={i + 1}>{m}</option>
-          ))}
-        </select>
-      </label>
-      {calMsg && <p role="alert">{calMsg}</p>}
-      {!calendar && !calMsg && <p>Calendar load ho raha hai…</p>}
-      {calendar && (
-        <div style={{ marginTop: "12px" }}>
-          <p><strong>Mausam:</strong> {calendar.season}</p>
-          {calendar.bovaai?.length > 0 && (
-            <div style={card}>
-              <strong>🌱 Is mahine bovaai</strong>
-              <ul>{calendar.bovaai.map((b) => <li key={b}>{b}</li>)}</ul>
-            </div>
-          )}
-          {calendar.katai?.length > 0 && (
-            <div style={card}>
-              <strong>✂️ Is mahine katai</strong>
-              <ul>{calendar.katai.map((k) => <li key={k}>{k}</li>)}</ul>
-            </div>
-          )}
-          <div style={card}>
-            <strong>✅ Is mahine ke kaam / salah</strong>
-            <ul>{calendar.kaam_salah?.map((t) => <li key={t}>{t}</li>)}</ul>
-          </div>
-          <small>{calendar.note}</small>
+      <h2 className="gv-section-title">Gaon ke Sthaniya Number</h2>
+      {local === null && <p className="gv-muted">Load ho raha hai…</p>}
+      {local?.length === 0 && (
+        <div className="gv-empty">
+          Abhi sthaniya number nahi jode gaye hain. Panchayat hospital,
+          thana, ration dukaan ke number yahan jodegi.
         </div>
       )}
+      {local?.length > 0 && <div className="gv-grid">{local.map(numberCard)}</div>}
+
+      <h2 className="gv-section-title">🌾 Fasal Calendar</h2>
+      <div className="gv-card">
+        <div className="gv-field" style={{ maxWidth: "280px" }}>
+          <label className="gv-label" htmlFor="directory-month">Mahina chunein</label>
+          <select
+            id="directory-month"
+            className="gv-select"
+            value={month}
+            onChange={(e) => setMonth(Number(e.target.value))}
+          >
+            {MONTHS.map((m, i) => (
+              <option key={m} value={i + 1}>{m}</option>
+            ))}
+          </select>
+        </div>
+
+        {calMsg && <p className="gv-alert gv-alert-warning" role="alert">{calMsg}</p>}
+        {!calendar && !calMsg && <p className="gv-muted">Calendar load ho raha hai…</p>}
+        {calendar && (
+          <>
+            <p style={{ marginBottom: "16px" }}>
+              <strong>Mausam:</strong>{" "}
+              <span className="gv-badge">{calendar.season}</span>
+            </p>
+            <div className="gv-grid">
+              {calendarList("🌱 Is mahine bovaai", calendar.bovaai)}
+              {calendarList("✂️ Is mahine katai", calendar.katai)}
+              {calendarList("✅ Is mahine ke kaam / salah", calendar.kaam_salah)}
+            </div>
+            {calendar.note && (
+              <p className="gv-muted" style={{ fontSize: "13.5px", marginTop: "16px" }}>
+                {calendar.note}
+              </p>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

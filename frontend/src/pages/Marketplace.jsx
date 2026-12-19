@@ -65,19 +65,6 @@ export default function Marketplace() {
 
   return (
     <div className="marketplace">
-      <header className="marketplace-header">
-        <div className="marketplace-logo">
-          <Link to="/">🌿 <span>GramVerse</span></Link>
-        </div>
-        <nav className="marketplace-nav">
-          <Link to="/">Home</Link>
-          <Link to="/dashboard">Dashboard</Link>
-          <Link to="/map">Village Map</Link>
-          <Link to="/complaints">Complaints</Link>
-          <Link to="/marketplace" className="active">Marketplace</Link>
-          <Link to="/profile">Profile</Link>
-        </nav>
-      </header>
 
       <main className="marketplace-main">
       <span className="marketplace-label">GAON BAZAAR</span>

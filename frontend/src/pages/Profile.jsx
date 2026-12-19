@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { getMyProfile, updateMyProfile } from "../services/authService";
 
@@ -32,30 +32,39 @@ function Profile() {
   };
 
   return (
-    <div style={{ padding: "50px 16px", maxWidth: "440px", margin: "auto" }}>
-      <Link to="/">← Back to Home</Link>
-      <h1>My Profile</h1>
-      <div style={{ border: "1px solid #ddd", borderRadius: "8px", padding: "20px", marginTop: "20px" }}>
-        <p><strong>Email:</strong> {user?.email}</p>
-        <p><strong>Role:</strong> {user?.role}</p>
+    <div className="gv-page gv-page-narrow" style={{ maxWidth: "560px" }}>
+      <h1 className="gv-page-title">👤 My Profile</h1>
+      <p className="gv-subtitle">Apni jankari dekhein aur update karein.</p>
+      <div className="gv-card">
+        <p style={{ marginBottom: "8px" }}><strong>Email:</strong> {user?.email}</p>
+        <p style={{ marginBottom: "20px" }}>
+          <strong>Role:</strong>{" "}
+          <span className="gv-badge">{user?.role}</span>
+        </p>
         <form onSubmit={save}>
-          <label>Naam<br />
+          <div className="gv-field">
+            <label className="gv-label">Naam</label>
             <input required minLength={2} maxLength={100} value={form.name}
-              style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-              onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
-          <label>Mobile number<br />
+              className="gv-input"
+              onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          </div>
+          <div className="gv-field">
+            <label className="gv-label">Mobile number</label>
             <input maxLength={20} placeholder="+91 …" value={form.phone}
-              style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
-          <label>Mera gaon<br />
+              className="gv-input"
+              onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+          </div>
+          <div className="gv-field">
+            <label className="gv-label">Mera gaon</label>
             <input maxLength={100} placeholder="e.g. Haldaur" value={form.village}
-              style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-              onChange={(e) => setForm({ ...form, village: e.target.value })} /></label>
-          <button type="submit">Profile Save Karo</button>
-          {msg && <p>{msg}</p>}
+              className="gv-input"
+              onChange={(e) => setForm({ ...form, village: e.target.value })} />
+          </div>
+          <button type="submit" className="gv-btn gv-btn-primary" style={{ width: "100%" }}>Profile Save Karo</button>
+          {msg && <p className="gv-alert gv-alert-info" style={{ marginTop: "16px", marginBottom: 0 }}>{msg}</p>}
         </form>
       </div>
-      <button onClick={() => { logout(); navigate("/"); }} style={{ marginTop: "20px" }}>
+      <button className="gv-btn gv-btn-ghost" onClick={() => { logout(); navigate("/"); }} style={{ marginTop: "20px" }}>
         Logout
       </button>
     </div>

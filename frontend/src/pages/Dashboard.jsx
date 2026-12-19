@@ -163,39 +163,6 @@ const modules = [
   return (
     <div className="dashboard">
 
-      {/* ================= HEADER ================= */}
-
-      <header className="dashboard-header">
-
-        <div className="dashboard-logo">
-          <Link to="/">
-            🌿 <span>GramVerse</span>
-          </Link>
-        </div>
-
-        <nav className="dashboard-nav">
-
-          <Link to="/">
-            Home
-          </Link>
-
-          <Link to="/map">
-            Village Map
-          </Link>
-
-          <Link to="/complaints">
-            Complaints
-          </Link>
-
-          <Link to="/profile">
-            Profile
-          </Link>
-
-        </nav>
-
-      </header>
-
-
       {/* ================= MAIN ================= */}
       {/* python -m uvicorn app.main:app --reload */}
 
@@ -220,10 +187,8 @@ const modules = [
             </p>
           </div>
 
-          <Link to="/map">
-            <button className="map-button">
-              🗺️ Explore Village Map
-            </button>
+          <Link to="/map" className="map-button">
+            🗺️ Explore Village Map
           </Link>
 
         </section>
@@ -441,9 +406,6 @@ const modules = [
 
           </div>
 
-<WeatherCard/>
-<VillageInfo />
-<AnnouncementBoard />
           {/* ================= VILLAGE HEALTH ================= */}
 
           <div className="panel health-panel">
@@ -512,6 +474,14 @@ const modules = [
 
           </div>
 
+        </section>
+
+
+        {/* Mausam, sarkari yojana, announcements */}
+        <section className="dashboard-live">
+          <WeatherCard />
+          <VillageInfo />
+          <AnnouncementBoard />
         </section>
 
 

@@ -142,14 +142,6 @@ export default function CommunityHub() {
 
   return (
     <div className="community-page">
-      <header className="community-header">
-        <Link to="/dashboard" className="community-brand"><span className="brand-mark">🌿</span><span>GramVerse</span></Link>
-        <nav aria-label="Main navigation">
-          <Link to="/dashboard">Dashboard</Link><Link to="/map">Village map</Link><Link to="/complaints">Complaints</Link>
-        </nav>
-        <Link className="community-profile" to="/profile" aria-label="Your profile">👤</Link>
-      </header>
-
       <main className="community-main">
         <section className="community-hero">
           <div className="hero-copy">

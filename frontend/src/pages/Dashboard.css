@@ -10,72 +10,10 @@
 
 
 /* ================================
-   HEADER
-================================ */
-
-.dashboard-header {
-  height: 70px;
-
-  padding: 0 6%;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  background: #ffffff;
-
-  border-bottom: 1px solid #e5e7eb;
-
-  position: sticky;
-  top: 0;
-
-  z-index: 1000;
-}
-
-
-.dashboard-logo a {
-  color: #1f7a45;
-
-  text-decoration: none;
-
-  font-size: 24px;
-
-  font-weight: 700;
-}
-
-
-.dashboard-nav {
-  display: flex;
-
-  align-items: center;
-
-  gap: 28px;
-}
-
-
-.dashboard-nav a {
-  color: #4b5563;
-
-  text-decoration: none;
-
-  font-size: 15px;
-
-  font-weight: 500;
-
-  transition: 0.3s;
-}
-
-
-.dashboard-nav a:hover {
-  color: #1f9d55;
-}
-
-
-/* ================================
    MAIN
 ================================ */
 
-.dashboard-main {
+.dashboard .dashboard-main {
   max-width: 1400px;
 
   margin: auto;
@@ -88,7 +26,7 @@
    HEADING
 ================================ */
 
-.dashboard-heading {
+.dashboard .dashboard-heading {
   display: flex;
 
   justify-content: space-between;
@@ -101,8 +39,8 @@
 }
 
 
-.dashboard-label,
-.panel-label {
+.dashboard .dashboard-label,
+.dashboard .panel-label {
   color: #1f9d55;
 
   font-size: 11px;
@@ -113,21 +51,21 @@
 }
 
 
-.dashboard-heading h1 {
+.dashboard .dashboard-heading h1 {
   font-size: 38px;
 
   margin: 8px 0;
 }
 
 
-.dashboard-heading p {
+.dashboard .dashboard-heading p {
   color: #6b7280;
 
   font-size: 15px;
 }
 
 
-.map-button {
+.dashboard .map-button {
   border: none;
 
   background: #1f9d55;
@@ -148,7 +86,7 @@
 }
 
 
-.map-button:hover {
+.dashboard .map-button:hover {
   background: #187a42;
 
   transform: translateY(-2px);
@@ -159,7 +97,7 @@
    STAT CARDS
 ================================ */
 
-.stats-grid {
+.dashboard .stats-grid {
   display: grid;
 
   grid-template-columns:
@@ -171,7 +109,7 @@
 }
 
 
-.stat-card {
+.dashboard .stat-card {
   padding: 24px;
 
   background: white;
@@ -187,7 +125,7 @@
 }
 
 
-.stat-card:hover {
+.dashboard .stat-card:hover {
   transform: translateY(-4px);
 
   box-shadow:
@@ -195,7 +133,7 @@
 }
 
 
-.stat-top {
+.dashboard .stat-top {
   display: flex;
 
   justify-content: space-between;
@@ -206,7 +144,7 @@
 }
 
 
-.stat-icon {
+.dashboard .stat-icon {
   width: 48px;
   height: 48px;
 
@@ -223,14 +161,14 @@
 }
 
 
-.stat-menu {
+.dashboard .stat-menu {
   color: #9ca3af;
 
   font-size: 22px;
 }
 
 
-.stat-card h3 {
+.dashboard .stat-card h3 {
   color: #6b7280;
 
   font-size: 14px;
@@ -241,7 +179,7 @@
 }
 
 
-.stat-value {
+.dashboard .stat-value {
   font-size: 32px;
 
   font-weight: 700;
@@ -250,19 +188,19 @@
 }
 
 
-.stat-card p {
+.dashboard .stat-card p {
   color: #6b7280;
 
   font-size: 12px;
 }
 
 
-.stat-card.warning {
+.dashboard .stat-card.warning {
   border-left: 4px solid #f59e0b;
 }
 
 
-.stat-card.danger {
+.dashboard .stat-card.danger {
   border-left: 4px solid #ef4444;
 }
 
@@ -271,7 +209,7 @@
    GENERAL PANELS
 ================================ */
 
-.dashboard-grid {
+.dashboard .dashboard-grid {
   display: grid;
 
   grid-template-columns:
@@ -283,7 +221,7 @@
 }
 
 
-.panel {
+.dashboard .panel {
   background: white;
 
   border: 1px solid #e5e7eb;
@@ -297,7 +235,7 @@
 }
 
 
-.panel-header {
+.dashboard .panel-header {
   display: flex;
 
   justify-content: space-between;
@@ -308,14 +246,14 @@
 }
 
 
-.panel-header h2 {
+.dashboard .panel-header h2 {
   font-size: 21px;
 
   margin-top: 5px;
 }
 
 
-.risk-status {
+.dashboard .risk-status {
   padding: 6px 12px;
 
   border-radius: 20px;
@@ -334,7 +272,7 @@
    RISK LIST
 ================================ */
 
-.risk-list {
+.dashboard .risk-list {
   display: flex;
 
   flex-direction: column;
@@ -343,7 +281,7 @@
 }
 
 
-.risk-item {
+.dashboard .risk-item {
   display: flex;
 
   justify-content: space-between;
@@ -358,12 +296,12 @@
 }
 
 
-.risk-item:hover {
+.dashboard .risk-item:hover {
   background: #f7faf8;
 }
 
 
-.risk-info {
+.dashboard .risk-info {
   display: flex;
 
   align-items: center;
@@ -372,7 +310,7 @@
 }
 
 
-.risk-icon {
+.dashboard .risk-icon {
   width: 42px;
   height: 42px;
 
@@ -389,14 +327,14 @@
 }
 
 
-.risk-info strong {
+.dashboard .risk-info strong {
   display: block;
 
   font-size: 14px;
 }
 
 
-.risk-info small {
+.dashboard .risk-info small {
   display: block;
 
   margin-top: 4px;
@@ -407,36 +345,36 @@
 }
 
 
-.risk-right {
+.dashboard .risk-right {
   text-align: right;
 }
 
 
-.risk-right strong {
+.dashboard .risk-right strong {
   display: block;
 
   font-size: 15px;
 }
 
 
-.risk-right span {
+.dashboard .risk-right span {
   font-size: 11px;
 
   font-weight: 600;
 }
 
 
-.high {
+.dashboard .high {
   color: #ef4444;
 }
 
 
-.medium {
+.dashboard .medium {
   color: #f59e0b;
 }
 
 
-.low {
+.dashboard .low {
   color: #1f9d55;
 }
 
@@ -445,14 +383,14 @@
    VILLAGE HEALTH
 ================================ */
 
-.health-panel {
+.dashboard .health-panel {
   display: flex;
 
   flex-direction: column;
 }
 
 
-.health-circle {
+.dashboard .health-circle {
   width: 160px;
   height: 160px;
 
@@ -474,7 +412,7 @@
 }
 
 
-.health-number {
+.dashboard .health-number {
   font-size: 32px;
 
   font-weight: 700;
@@ -483,7 +421,7 @@
 }
 
 
-.health-text {
+.dashboard .health-text {
   color: #6b7280;
 
   font-size: 13px;
@@ -492,7 +430,7 @@
 }
 
 
-.health-details {
+.dashboard .health-details {
   display: flex;
 
   flex-direction: column;
@@ -501,7 +439,7 @@
 }
 
 
-.health-details div {
+.dashboard .health-details div {
   display: flex;
 
   justify-content: space-between;
@@ -512,14 +450,14 @@
 }
 
 
-.health-details span {
+.dashboard .health-details span {
   color: #6b7280;
 
   font-size: 13px;
 }
 
 
-.health-details strong {
+.dashboard .health-details strong {
   font-size: 13px;
 }
 
@@ -528,24 +466,24 @@
    MODULES
 ================================ */
 
-.modules-section {
+.dashboard .modules-section {
   margin-bottom: 35px;
 }
 
 
-.section-title {
+.dashboard .section-title {
   margin-bottom: 20px;
 }
 
 
-.section-title h2 {
+.dashboard .section-title h2 {
   font-size: 24px;
 
   margin-top: 6px;
 }
 
 
-.module-grid {
+.dashboard .module-grid {
   display: grid;
 
   grid-template-columns:
@@ -555,7 +493,7 @@
 }
 
 
-.module-card {
+.dashboard .module-card {
   background: white;
 
   padding: 25px;
@@ -572,7 +510,7 @@
 }
 
 
-.module-card:hover {
+.dashboard .module-card:hover {
   transform: translateY(-5px);
 
   border-color: #8bd5a8;
@@ -582,7 +520,7 @@
 }
 
 
-.module-icon {
+.dashboard .module-icon {
   width: 50px;
   height: 50px;
 
@@ -601,14 +539,14 @@
 }
 
 
-.module-card h3 {
+.dashboard .module-card h3 {
   font-size: 18px;
 
   margin-bottom: 10px;
 }
 
 
-.module-card p {
+.dashboard .module-card p {
   color: #6b7280;
 
   font-size: 13px;
@@ -619,7 +557,7 @@
 }
 
 
-.module-button {
+.dashboard .module-button {
   color: #1f9d55;
 
   font-size: 13px;
@@ -632,12 +570,12 @@
    COMPLAINTS
 ================================ */
 
-.complaints-panel {
+.dashboard .complaints-panel {
   margin-bottom: 35px;
 }
 
 
-.view-all {
+.dashboard .view-all {
   color: #1f9d55;
 
   text-decoration: none;
@@ -648,19 +586,19 @@
 }
 
 
-.complaints-table-wrapper {
+.dashboard .complaints-table-wrapper {
   overflow-x: auto;
 }
 
 
-.complaints-table {
+.dashboard .complaints-table {
   width: 100%;
 
   border-collapse: collapse;
 }
 
 
-.complaints-table th {
+.dashboard .complaints-table th {
   text-align: left;
 
   padding: 13px;
@@ -675,7 +613,7 @@
 }
 
 
-.complaints-table td {
+.dashboard .complaints-table td {
   padding: 15px 13px;
 
   border-bottom: 1px solid #f0f0f0;
@@ -684,13 +622,13 @@
 }
 
 
-.complaints-table td:not(:first-child) {
+.dashboard .complaints-table td:not(:first-child) {
   color: #6b7280;
 }
 
 
-.priority,
-.status {
+.dashboard .priority,
+.dashboard .status {
   display: inline-block;
 
   padding: 5px 10px;
@@ -703,42 +641,42 @@
 }
 
 
-.priority.high {
+.dashboard .priority.high {
   background: #fee2e2;
 
   color: #dc2626;
 }
 
 
-.priority.medium {
+.dashboard .priority.medium {
   background: #fef3c7;
 
   color: #d97706;
 }
 
 
-.priority.low {
+.dashboard .priority.low {
   background: #dcfce7;
 
   color: #16a34a;
 }
 
 
-.status.pending {
+.dashboard .status.pending {
   background: #fff7ed;
 
   color: #ea580c;
 }
 
 
-.status.in-progress {
+.dashboard .status.in-progress {
   background: #eff6ff;
 
   color: #2563eb;
 }
 
 
-.status.resolved {
+.dashboard .status.resolved {
   background: #dcfce7;
 
   color: #16a34a;
@@ -749,19 +687,19 @@
    QUICK ACTIONS
 ================================ */
 
-.quick-actions {
+.dashboard .quick-actions {
   margin-bottom: 30px;
 }
 
 
-.quick-actions h2 {
+.dashboard .quick-actions h2 {
   font-size: 23px;
 
   margin-bottom: 18px;
 }
 
 
-.quick-grid {
+.dashboard .quick-grid {
   display: grid;
 
   grid-template-columns:
@@ -771,7 +709,7 @@
 }
 
 
-.quick-grid a {
+.dashboard .quick-grid a {
   display: flex;
 
   align-items: center;
@@ -798,7 +736,7 @@
 }
 
 
-.quick-grid a:hover {
+.dashboard .quick-grid a:hover {
   color: #1f9d55;
 
   border-color: #8bd5a8;
@@ -807,7 +745,7 @@
 }
 
 
-.quick-grid span {
+.dashboard .quick-grid span {
   font-size: 22px;
 }
 
@@ -816,7 +754,7 @@
    FOOTER
 ================================ */
 
-.dashboard-footer {
+.dashboard .dashboard-footer {
   padding: 25px 5%;
 
   background: #17231c;
@@ -833,7 +771,7 @@
 }
 
 
-.dashboard-footer span {
+.dashboard .dashboard-footer span {
   color: rgba(255, 255, 255, 0.45);
 }
 
@@ -844,17 +782,17 @@
 
 @media (max-width: 1100px) {
 
-  .stats-grid {
+  .dashboard .stats-grid {
     grid-template-columns:
       repeat(2, 1fr);
   }
 
-  .module-grid {
+  .dashboard .module-grid {
     grid-template-columns:
       repeat(2, 1fr);
   }
 
-  .quick-grid {
+  .dashboard .quick-grid {
     grid-template-columns:
       repeat(2, 1fr);
   }
@@ -864,31 +802,15 @@
 
 @media (max-width: 800px) {
 
-  .dashboard-header {
-    height: auto;
 
-    padding: 15px 25px;
 
-    flex-direction: column;
-
-    gap: 15px;
-  }
-
-  .dashboard-nav {
-    gap: 15px;
-
-    flex-wrap: wrap;
-
-    justify-content: center;
-  }
-
-  .dashboard-heading {
+  .dashboard .dashboard-heading {
     flex-direction: column;
 
     align-items: flex-start;
   }
 
-  .dashboard-grid {
+  .dashboard .dashboard-grid {
     grid-template-columns: 1fr;
   }
 
@@ -897,21 +819,21 @@
 
 @media (max-width: 600px) {
 
-  .dashboard-main {
+  .dashboard .dashboard-main {
     padding: 30px 18px;
   }
 
-  .stats-grid,
-  .module-grid,
-  .quick-grid {
+  .dashboard .stats-grid,
+.dashboard .module-grid,
+.dashboard .quick-grid {
     grid-template-columns: 1fr;
   }
 
-  .dashboard-heading h1 {
+  .dashboard .dashboard-heading h1 {
     font-size: 30px;
   }
 
-  .dashboard-footer {
+  .dashboard .dashboard-footer {
     flex-direction: column;
 
     gap: 10px;
@@ -919,4 +841,110 @@
     text-align: center;
   }
 
+}
+/* ================================
+   POLISH — design system ke saath
+   (shared Header ke baad ki spacing)
+================================ */
+
+.dashboard {
+  background: var(--gv-bg);
+  color: var(--gv-text);
+}
+
+.dashboard .dashboard-main {
+  max-width: var(--gv-container);
+  padding: 36px 24px 56px;
+}
+
+.dashboard .dashboard-heading h1 {
+  color: var(--gv-heading);
+  letter-spacing: -0.02em;
+}
+
+.dashboard .map-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--gv-primary);
+  box-shadow: 0 4px 14px rgba(31, 122, 69, 0.25);
+}
+
+.dashboard .map-button:hover {
+  background: var(--gv-primary-hover);
+}
+
+.dashboard .stat-card,
+.dashboard .panel,
+.dashboard .module-card {
+  border-color: var(--gv-border);
+  border-radius: var(--gv-radius-lg);
+  box-shadow: var(--gv-shadow-sm);
+}
+
+.dashboard .stat-card:hover,
+.dashboard .module-card:hover {
+  box-shadow: var(--gv-shadow-md);
+}
+
+.dashboard .complaints-table {
+  min-width: 560px;
+}
+
+/* Mausam / yojana / announcements — panel jaisa saaf section */
+.dashboard .dashboard-live {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.dashboard .dashboard-live > section {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-lg);
+  box-shadow: var(--gv-shadow-sm);
+  padding: 25px;
+  margin: 0 !important;
+}
+
+.dashboard .dashboard-live h2 {
+  font-size: 20px;
+  color: var(--gv-heading);
+  margin: 22px 0 14px;
+}
+
+.dashboard .dashboard-live h2:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .dashboard .dashboard-main {
+    padding: 24px 16px 44px;
+  }
+
+  .dashboard .dashboard-heading {
+    margin-bottom: 26px;
+  }
+
+  .dashboard .map-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dashboard .panel,
+  .dashboard .dashboard-live > section {
+    padding: 18px;
+  }
+
+  .dashboard .risk-item {
+    padding: 12px 8px;
+  }
+}
+
+/* WeatherCard apna card style lata hai — double spacing roko */
+.dashboard .dashboard-live > div {
+  margin-bottom: 0 !important;
 }

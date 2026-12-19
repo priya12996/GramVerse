@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 
 import {
   MapContainer,
@@ -337,21 +336,12 @@ function Map() {
   }, {});
 
   return (
-    <div
-      style={{
-        padding: "30px",
-        maxWidth: "1200px",
-        margin: "auto",
-      }}
-    >
-
-      <Link to="/">← Back to Home</Link>
-
-      <h1 style={{ marginBottom: "5px" }}>
+    <div className="gv-page">
+      <h1 className="gv-page-title">
         🗺️ GramVerse Village Map
       </h1>
 
-      <p style={{ color: "#555" }}>
+      <p className="gv-subtitle" style={{ marginBottom: "16px" }}>
         Registered village ke aas-paas ki asli jagahen — schools,
         hospitals, roads, paani, bijli — OpenStreetMap ke real data se.
       </p>
@@ -387,19 +377,17 @@ function Map() {
 
 
       <div
+        className="gv-card"
         style={{
           display: "flex",
           flexWrap: "wrap",
-          gap: "10px",
+          gap: "8px",
           marginBottom: "20px",
-          padding: "15px",
-          border: "1px solid #ddd",
-          borderRadius: "10px",
-          background: "#fafafa",
+          padding: "14px 16px",
         }}
       >
         {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
-          <span key={key}>
+          <span key={key} className="gv-badge" style={{ fontSize: "13px", padding: "5px 12px" }}>
             {label}
             {key === "complaint"
               ? ` (${complaintsWithCoords.length})`
@@ -411,12 +399,9 @@ function Map() {
 
       {user && (
         <button
+          className="gv-btn gv-btn-primary"
           onClick={() => setShowForm(!showForm)}
-          style={{
-            marginBottom: "20px",
-            padding: "10px 15px",
-            cursor: "pointer",
-          }}
+          style={{ marginBottom: "20px" }}
         >
           {showForm ? "Cancel" : "+ Add Village"}
         </button>
@@ -427,64 +412,51 @@ function Map() {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          style={{
-            marginBottom: "30px",
-            border: "1px solid #ddd",
-            padding: "20px",
-            borderRadius: "10px",
-          }}
+          className="gv-card"
+          style={{ marginBottom: "24px" }}
         >
           {/* Village Name */}
 
-          <div style={{ marginBottom: "10px" }}>
+          <div className="gv-field">
             <input
               name="name"
               value={form.name}
               onChange={handleChange}
               placeholder="Village name"
               required
-              style={{
-                width: "100%",
-                padding: "10px",
-              }}
+              className="gv-input"
             />
           </div>
 
           {/* District */}
 
-          <div style={{ marginBottom: "10px" }}>
+          <div className="gv-field">
             <input
               name="district"
               value={form.district}
               onChange={handleChange}
               placeholder="District"
               required
-              style={{
-                width: "100%",
-                padding: "10px",
-              }}
+              className="gv-input"
             />
           </div>
 
           {/* State */}
 
-          <div style={{ marginBottom: "10px" }}>
+          <div className="gv-field">
             <input
               name="state"
               value={form.state}
               onChange={handleChange}
               placeholder="State"
               required
-              style={{
-                width: "100%",
-                padding: "10px",
-              }}
+              className="gv-input"
             />
           </div>
 
           {/* Latitude */}
 
-          <div style={{ marginBottom: "10px" }}>
+          <div className="gv-field">
             <input
               name="latitude"
               value={form.latitude}
@@ -493,16 +465,13 @@ function Map() {
               type="number"
               step="any"
               required
-              style={{
-                width: "100%",
-                padding: "10px",
-              }}
+              className="gv-input"
             />
           </div>
 
           {/* Longitude */}
 
-          <div style={{ marginBottom: "10px" }}>
+          <div className="gv-field">
             <input
               name="longitude"
               value={form.longitude}
@@ -511,32 +480,26 @@ function Map() {
               type="number"
               step="any"
               required
-              style={{
-                width: "100%",
-                padding: "10px",
-              }}
+              className="gv-input"
             />
           </div>
 
           {/* Population */}
 
-          <div style={{ marginBottom: "10px" }}>
+          <div className="gv-field">
             <input
               name="population"
               value={form.population}
               onChange={handleChange}
               placeholder="Population"
               type="number"
-              style={{
-                width: "100%",
-                padding: "10px",
-              }}
+              className="gv-input"
             />
           </div>
 
           {/* Area */}
 
-          <div style={{ marginBottom: "10px" }}>
+          <div className="gv-field">
             <input
               name="area"
               value={form.area}
@@ -544,14 +507,11 @@ function Map() {
               placeholder="Area (sq km)"
               type="number"
               step="any"
-              style={{
-                width: "100%",
-                padding: "10px",
-              }}
+              className="gv-input"
             />
           </div>
 
-          <button type="submit">
+          <button type="submit" className="gv-btn gv-btn-primary">
             Save Village
           </button>
         </form>
@@ -559,13 +519,7 @@ function Map() {
 
 
       {message && (
-        <p
-          style={{
-            padding: "10px",
-            background: "#f5f5f5",
-            borderRadius: "6px",
-          }}
-        >
+        <p className="gv-alert gv-alert-info" role="status">
           {message}
         </p>
       )}
@@ -573,11 +527,12 @@ function Map() {
       <div
         style={{
           width: "100%",
-          height: "600px",
-          borderRadius: "12px",
+          height: "min(600px, 70vh)",
+          borderRadius: "var(--gv-radius-lg)",
           overflow: "hidden",
-          border: "1px solid #ddd",
-          marginBottom: "30px",
+          border: "1px solid var(--gv-border)",
+          boxShadow: "var(--gv-shadow-sm)",
+          marginBottom: "8px",
         }}
       >
         <MapContainer
@@ -728,24 +683,14 @@ function Map() {
 
       
 
-      <h2>Registered Villages</h2>
+      <h2 className="gv-section-title">Registered Villages</h2>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns:
-            "repeat(auto-fill, minmax(220px, 1fr))",
-          gap: "15px",
-        }}
-      >
+      <div className="gv-grid">
         {villages.map((village) => (
           <div
             key={village.id}
-            style={{
-              border: "1px solid #ddd",
-              borderRadius: "8px",
-              padding: "15px",
-            }}
+            className="gv-card"
+            style={{ padding: "18px 20px" }}
           >
             <h3
               style={{
@@ -814,11 +759,15 @@ function Map() {
 
             {user && (
               <button
+                className="gv-btn gv-btn-ghost"
                 onClick={() =>
                   handleDelete(village.id)
                 }
                 style={{
                   fontSize: "13px",
+                  padding: "6px 12px",
+                  color: "var(--gv-danger)",
+                  borderColor: "var(--gv-danger-border)",
                 }}
               >
                 Remove
@@ -829,7 +778,7 @@ function Map() {
       </div>
 
       {villages.length === 0 && (
-        <p>No villages added yet.</p>
+        <div className="gv-empty">No villages added yet.</div>
       )}
     </div>
   );

@@ -16,6 +16,9 @@ import NotFound from "../pages/NotFound";
 import CommunityHub from "../pages/CommunityHub";
 import Marketplace from "../pages/Marketplace";
 import Directory from "../pages/Directory";
+import OutageBoard from "../pages/OutageBoard";
+import LostFound from "../pages/LostFound";
+import BloodDonors from "../pages/BloodDonors";
 import ProtectedRoute from "./ProtectedRoute";
 
 
@@ -29,6 +32,9 @@ function AppRoutes() {
       <Route path="/community" element={<CommunityHub />} />
       <Route path="/marketplace" element={<Marketplace />} />
       <Route path="/directory" element={<Directory />} />
+      <Route path="/outage" element={<OutageBoard />} />
+      <Route path="/lost-found" element={<LostFound />} />
+      <Route path="/blood-donors" element={<BloodDonors />} />
 
       <Route path="/map" element={<Map />} />
       <Route path="/crop-health" element={<CropHealth />} />

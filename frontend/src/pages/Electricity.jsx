@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { getOutages, reportOutage, updateOutageStatus } from "../services/electricityService";
 import { useAuth } from "../hooks/useAuth";
 
@@ -52,45 +51,42 @@ function Electricity() {
   };
 
   return (
-    <div style={{ padding: "50px", maxWidth: "600px", margin: "auto" }}>
-      <Link to="/">← Back to Home</Link>
-      <h1>⚡ Electricity Outages</h1>
-      <p style={{ color: "#555" }}>
+    <div className="gv-page gv-page-narrow">
+      <h1 className="gv-page-title">⚡ Electricity Outages</h1>
+      <p className="gv-subtitle">
         Report a power outage or check the status of ones already reported nearby.
       </p>
 
-      <form onSubmit={handleSubmit} style={{ marginBottom: "30px" }}>
-        <div style={{ marginBottom: "12px" }}>
-          <label>Area / Locality</label>
-          <br />
-          <input name="area" value={form.area} onChange={handleChange} required style={{ width: "100%", padding: "8px" }} />
+      <form onSubmit={handleSubmit} className="gv-card" style={{ marginBottom: "28px" }}>
+        <div className="gv-field">
+          <label className="gv-label">Area / Locality</label>
+          <input name="area" value={form.area} onChange={handleChange} required className="gv-input" />
         </div>
-        <div style={{ marginBottom: "12px" }}>
-          <label>Description (optional)</label>
-          <br />
-          <textarea name="description" value={form.description} onChange={handleChange} rows={2} style={{ width: "100%", padding: "8px" }} />
+        <div className="gv-field">
+          <label className="gv-label">Description (optional)</label>
+          <textarea name="description" value={form.description} onChange={handleChange} rows={2} className="gv-textarea" />
         </div>
-        <button type="submit">Report Outage</button>
+        <button type="submit" className="gv-btn gv-btn-primary">Report Outage</button>
       </form>
 
-      {message && <p>{message}</p>}
+      {message && <p className="gv-alert gv-alert-warning" role="alert">{message}</p>}
 
       {outages.map((o) => (
-        <div key={o.id} style={{ border: "1px solid #ddd", borderRadius: "8px", padding: "15px", marginBottom: "12px" }}>
+        <div key={o.id} className="gv-card" style={{ padding: "18px 20px", marginBottom: "14px" }}>
           <h3 style={{ margin: "0 0 8px" }}>{o.area}</h3>
           {o.description && <p style={{ margin: "0 0 8px" }}>{o.description}</p>}
           <p style={{ margin: "0 0 8px", color: statusColors[o.status], fontWeight: "bold" }}>
             Status: {o.status.replace("_", " ")}
           </p>
           {user && (
-            <button onClick={() => cycleStatus(o)} style={{ fontSize: "13px" }}>
+            <button className="gv-btn gv-btn-ghost" onClick={() => cycleStatus(o)} style={{ fontSize: "13px", padding: "7px 13px" }}>
               Advance Status
             </button>
           )}
         </div>
       ))}
 
-      {outages.length === 0 && <p>No outages reported.</p>}
+      {outages.length === 0 && <div className="gv-empty">No outages reported. ✅</div>}
     </div>
   );
 }

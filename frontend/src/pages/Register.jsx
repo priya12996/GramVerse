@@ -71,51 +71,56 @@ function Register() {
     } finally { setBusy(false); }
   };
 
-  const inputStyle = { width: "100%", padding: "10px" };
-
   return (
-    <div style={{ padding: "24px 16px", maxWidth: "400px", margin: "auto" }}>
-      <h1>GramVerse Registration</h1>
+    <div className="gv-auth-wrap">
+     <div className="gv-auth-card">
+      <h1>🌿 GramVerse Registration</h1>
+      <p className="gv-subtitle" style={{ marginBottom: "20px" }}>
+        Naya account banayein — email par OTP aayega.
+      </p>
       {!awaitingOtp ? (
         <form onSubmit={handleRegister}>
-          <div style={{ marginBottom: "15px" }}>
-            <label>Name</label><br />
+          <div className="gv-field">
+            <label className="gv-label">Name</label>
             <input type="text" value={name} onChange={(e) => setName(e.target.value)}
-              placeholder="Enter your name" required style={inputStyle} />
+              placeholder="Enter your name" required className="gv-input" />
           </div>
-          <div style={{ marginBottom: "15px" }}>
-            <label>Email</label><br />
+          <div className="gv-field">
+            <label className="gv-label">Email</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter email" required style={inputStyle} />
+              placeholder="Enter email" required className="gv-input" />
           </div>
-          <div style={{ marginBottom: "15px" }}>
-            <label>Password</label><br />
+          <div className="gv-field">
+            <label className="gv-label">Password</label>
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-              placeholder="Create password (min 8 characters)" required minLength={8} autoComplete="new-password" style={inputStyle} />
+              placeholder="Create password (min 8 characters)" required minLength={8} autoComplete="new-password" className="gv-input" />
           </div>
-          <button type="submit" disabled={busy}>{busy ? "Please wait… (server may be waking up)" : "Register & get OTP on email"}</button>
+          <button type="submit" className="gv-btn gv-btn-primary" disabled={busy}>{busy ? "Please wait… (server may be waking up)" : "Register & get OTP on email"}</button>
           <p style={{ fontSize: "14px", color: "#555" }}>OTP aapke email par aayega aur 10 minute valid rahega.</p>
         </form>
       ) : (
         <form onSubmit={handleVerify}>
-          <div style={{ marginBottom: "15px" }}>
-            <label>Email OTP</label><br />
+          <div className="gv-field">
+            <label className="gv-label">Email OTP</label>
             <input type="text" inputMode="numeric" value={otp}
               onChange={(e) => setOtp(e.target.value)}
-              placeholder="Enter 6-digit OTP" required style={inputStyle} />
+              placeholder="Enter 6-digit OTP" required className="gv-input" />
           </div>
           {demoOtp && (
-            <p style={{ padding: "10px", border: "1px dashed #888", borderRadius: "8px" }}>
+            <p className="gv-alert gv-alert-warning">
               Demo OTP: <strong>{demoOtp}</strong> (shown only because SMTP is not configured)
             </p>
           )}
-          <button type="submit" disabled={busy}>{busy ? "Please wait…" : "Verify OTP"}</button>
+          <button type="submit" className="gv-btn gv-btn-primary" disabled={busy}>{busy ? "Please wait…" : "Verify OTP"}</button>
           <p style={{ fontSize: "14px", color: "#555" }}>OTP 10 minute me expire ho jata hai. Nahi aaya?</p>
-          <button type="button" onClick={handleResend} disabled={busy}>Resend OTP</button>
+          <button type="button" className="gv-btn gv-btn-ghost" onClick={handleResend} disabled={busy}>Resend OTP</button>
         </form>
       )}
-      {message && <p style={{ marginTop: "20px" }}>{message}</p>}
-      <p>Already have an account? <Link to="/login">Login</Link></p>
+      {message && <p className="gv-alert gv-alert-info" style={{ marginTop: "20px" }}>{message}</p>}
+      <p className="gv-muted" style={{ marginTop: "18px", textAlign: "center", fontSize: "14.5px" }}>
+        Already have an account? <Link to="/login"><strong>Login</strong></Link>
+      </p>
+     </div>
     </div>
   );
 }

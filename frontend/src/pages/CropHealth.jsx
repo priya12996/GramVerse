@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { predictCrop } from "../services/cropService";
 
 const riskColors = { low: "#1a7f37", medium: "#b08800", high: "#c0392b" };
@@ -27,18 +26,16 @@ function CropHealth() {
   };
 
   return (
-    <div style={{ padding: "50px", maxWidth: "500px", margin: "auto" }}>
-      <Link to="/">← Back to Home</Link>
-      <h1>🌱 Crop Health Advisory</h1>
-      <p style={{ color: "#555" }}>
+    <div className="gv-page gv-page-narrow" style={{ maxWidth: "640px" }}>
+      <h1 className="gv-page-title">🌱 Crop Health Advisory</h1>
+      <p className="gv-subtitle">
         Get a quick crop recommendation and risk estimate based on soil, season and rainfall.
       </p>
 
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "12px" }}>
-          <label>Soil Type</label>
-          <br />
-          <select name="soil_type" value={form.soil_type} onChange={handleChange} style={{ width: "100%", padding: "8px" }}>
+      <form onSubmit={handleSubmit} className="gv-card">
+        <div className="gv-field">
+          <label className="gv-label">Soil Type</label>
+          <select name="soil_type" value={form.soil_type} onChange={handleChange} className="gv-select">
             <option value="loamy">Loamy</option>
             <option value="sandy">Sandy</option>
             <option value="clay">Clay</option>
@@ -46,34 +43,31 @@ function CropHealth() {
           </select>
         </div>
 
-        <div style={{ marginBottom: "12px" }}>
-          <label>Season</label>
-          <br />
-          <select name="season" value={form.season} onChange={handleChange} style={{ width: "100%", padding: "8px" }}>
+        <div className="gv-field">
+          <label className="gv-label">Season</label>
+          <select name="season" value={form.season} onChange={handleChange} className="gv-select">
             <option value="kharif">Kharif</option>
             <option value="rabi">Rabi</option>
           </select>
         </div>
 
-        <div style={{ marginBottom: "12px" }}>
-          <label>Rainfall (mm)</label>
-          <br />
-          <input name="rainfall_mm" type="number" value={form.rainfall_mm} onChange={handleChange} required style={{ width: "100%", padding: "8px" }} />
+        <div className="gv-field">
+          <label className="gv-label">Rainfall (mm)</label>
+          <input name="rainfall_mm" type="number" value={form.rainfall_mm} onChange={handleChange} required className="gv-input" />
         </div>
 
-        <div style={{ marginBottom: "12px" }}>
-          <label>Location (optional)</label>
-          <br />
-          <input name="location" value={form.location} onChange={handleChange} style={{ width: "100%", padding: "8px" }} />
+        <div className="gv-field">
+          <label className="gv-label">Location (optional)</label>
+          <input name="location" value={form.location} onChange={handleChange} className="gv-input" />
         </div>
 
-        <button type="submit">Get Recommendation</button>
+        <button type="submit" className="gv-btn gv-btn-primary" style={{ width: "100%" }}>Get Recommendation</button>
       </form>
 
-      {message && <p>{message}</p>}
+      {message && <p className="gv-alert gv-alert-error" role="alert" style={{ marginTop: "16px" }}>{message}</p>}
 
       {result && (
-        <div style={{ marginTop: "25px", border: "1px solid #ddd", borderRadius: "8px", padding: "15px" }}>
+        <div className="gv-card" style={{ marginTop: "20px", borderLeft: "4px solid var(--gv-accent)" }}>
           <h3 style={{ margin: "0 0 8px" }}>Recommended Crops</h3>
           <p style={{ margin: "0 0 8px" }}>{result.crops.join(", ")}</p>
           <p style={{ margin: "0 0 8px", color: riskColors[result.risk] || "#333", fontWeight: "bold" }}>
