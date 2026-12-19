@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getSummary } from "../services/analyticsService";
+import { getSummary, getRiskOverview } from "../services/analyticsService";
 import { getComplaints } from "../services/complaintService";
 import { getVillages } from "../services/villageService";
 import LocationButton from "../assets/components/LocationButton";
@@ -17,17 +17,21 @@ function Dashboard() {
   // labelled fallback while the (free-tier) backend wakes up or is down.
   const [live, setLive] = useState(null);
   const [liveComplaints, setLiveComplaints] = useState(null);
+  const [riskData, setRiskData] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.allSettled([getSummary(), getComplaints(), getVillages()]).then(
-      ([summary, complaints, villages]) => {
+    Promise.allSettled([getSummary(), getComplaints(), getVillages(), getRiskOverview()]).then(
+      ([summary, complaints, villages, risk]) => {
         if (cancelled) return;
         if (summary.status === "fulfilled") {
           setLive({
             summary: summary.value,
             villages: villages.status === "fulfilled" ? villages.value : [],
           });
+        }
+        if (risk.status === "fulfilled" && risk.value?.risks) {
+          setRiskData(risk.value);
         }
         if (complaints.status === "fulfilled" && Array.isArray(complaints.value)) {
           setLiveComplaints(complaints.value.slice(0, 4));
@@ -46,10 +50,10 @@ function Dashboard() {
         { icon: "🤖", title: "AI Predictions", value: String(live.summary.total_predictions ?? 0), status: "Water + crop models", type: "normal" },
       ]
     : [
-        { icon: "🏠", title: "Total Houses", value: "1,245", status: "Sample data — backend waking up", type: "normal" },
-        { icon: "📢", title: "Active Complaints", value: "32", status: "Sample data", type: "warning" },
-        { icon: "💧", title: "Water Resources", value: "12", status: "Sample data", type: "danger" },
-        { icon: "🛣️", title: "Roads at Risk", value: "8", status: "Sample data", type: "danger" },
+        { icon: "🏠", title: "Villages", value: "—", status: "Loading live data…", type: "normal" },
+        { icon: "📢", title: "Total Complaints", value: "—", status: "Loading live data…", type: "warning" },
+        { icon: "⚡", title: "Active Outages", value: "—", status: "Loading live data…", type: "danger" },
+        { icon: "🤖", title: "AI Predictions", value: "—", status: "Loading live data…", type: "normal" },
       ];
 const modules = [
   {
@@ -119,36 +123,6 @@ const modules = [
   },
 ];
 <LocationButton />
-  const sampleComplaints = [
-    {
-      id: "C1024",
-      category: "Road",
-      location: "Ward 4",
-      priority: "High",
-      status: "Pending",
-    },
-    {
-      id: "C1023",
-      category: "Water",
-      location: "Ward 2",
-      priority: "High",
-      status: "In Progress",
-    },
-    {
-      id: "C1022",
-      category: "Electricity",
-      location: "Ward 5",
-      priority: "Medium",
-      status: "Pending",
-    },
-    {
-      id: "C1021",
-      category: "Streetlight",
-      location: "Ward 1",
-      priority: "Low",
-      status: "Resolved",
-    },
-  ];
 
   const complaints = liveComplaints
     ? liveComplaints.map((c) => ({
@@ -158,7 +132,7 @@ const modules = [
         priority: c.priority || "—",
         status: (c.status || "pending").replace("_", " ").replace(/\b\w/g, (ch) => ch.toUpperCase()),
       }))
-    : sampleComplaints;
+    : [];
 
   return (
     <div className="dashboard">
@@ -236,7 +210,7 @@ const modules = [
         </section>
 
 
-        {/* ================= RISK OVERVIEW ================= */}
+        {/* ================= RISK OVERVIEW (LIVE) ================= */}
 
         <section className="dashboard-grid">
 
@@ -246,7 +220,7 @@ const modules = [
 
               <div>
                 <span className="panel-label">
-                  RISK INDICATORS (SAMPLE)
+                  RISK INDICATORS (LIVE)
                 </span>
 
                 <h2>
@@ -255,158 +229,50 @@ const modules = [
               </div>
 
               <span className="risk-status">
-                Sample indicators
+                {riskData ? "From live reports" : "Loading live data…"}
               </span>
 
             </div>
 
-
-            <div className="risk-list">
-
-              <div className="risk-item">
-
-                <div className="risk-info">
-
-                  <span className="risk-icon">
-                    💧
-                  </span>
-
-                  <div>
-                    <strong>
-                      Water Shortage
-                    </strong>
-
-                    <small>
-                      Ward 3
-                    </small>
-                  </div>
-
+            {riskData ? (
+              <>
+                <div className="risk-list">
+                  {riskData.risks.map((risk) => (
+                    <div className="risk-item" key={risk.key}>
+                      <div className="risk-info">
+                        <span className="risk-icon">{risk.icon}</span>
+                        <div>
+                          <strong>{risk.label}</strong>
+                          <small>
+                            {risk.open_complaints} open complaint{risk.open_complaints === 1 ? "" : "s"}
+                            {risk.active_outage_reports > 0
+                              ? ` · ${risk.active_outage_reports} active outage report${risk.active_outage_reports === 1 ? "" : "s"}`
+                              : ""}
+                            {risk.locations?.length ? ` · ${risk.locations.join(", ")}` : ""}
+                          </small>
+                        </div>
+                      </div>
+                      <div className="risk-right">
+                        <strong>{risk.score}%</strong>
+                        <span className={risk.level.toLowerCase()}>{risk.level}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-
-                <div className="risk-right">
-
-                  <strong>
-                    82%
-                  </strong>
-
-                  <span className="high">
-                    High
-                  </span>
-
-                </div>
-
-              </div>
-
-
-              <div className="risk-item">
-
-                <div className="risk-info">
-
-                  <span className="risk-icon">
-                    🛣️
-                  </span>
-
-                  <div>
-                    <strong>
-                      Road Damage
-                    </strong>
-
-                    <small>
-                      Ward 4
-                    </small>
-                  </div>
-
-                </div>
-
-                <div className="risk-right">
-
-                  <strong>
-                    76%
-                  </strong>
-
-                  <span className="high">
-                    High
-                  </span>
-
-                </div>
-
-              </div>
-
-
-              <div className="risk-item">
-
-                <div className="risk-info">
-
-                  <span className="risk-icon">
-                    ⚡
-                  </span>
-
-                  <div>
-                    <strong>
-                      Electricity Failure
-                    </strong>
-
-                    <small>
-                      Transformer T12
-                    </small>
-                  </div>
-
-                </div>
-
-                <div className="risk-right">
-
-                  <strong>
-                    61%
-                  </strong>
-
-                  <span className="medium">
-                    Medium
-                  </span>
-
-                </div>
-
-              </div>
-
-
-              <div className="risk-item">
-
-                <div className="risk-info">
-
-                  <span className="risk-icon">
-                    🌾
-                  </span>
-
-                  <div>
-                    <strong>
-                      Crop Stress
-                    </strong>
-
-                    <small>
-                      Farm Area B
-                    </small>
-                  </div>
-
-                </div>
-
-                <div className="risk-right">
-
-                  <strong>
-                    38%
-                  </strong>
-
-                  <span className="low">
-                    Low
-                  </span>
-
-                </div>
-
-              </div>
-
-            </div>
+                <p className="risk-method">
+                  Computed from open complaints and active outage reports
+                  (last 24 hours) in the live database — not sample data.
+                </p>
+              </>
+            ) : (
+              <p className="risk-method">
+                Loading live risk data from the backend…
+              </p>
+            )}
 
           </div>
 
-          {/* ================= VILLAGE HEALTH ================= */}
+          {/* ================= VILLAGE HEALTH (LIVE) ================= */}
 
           <div className="panel health-panel">
 
@@ -414,7 +280,7 @@ const modules = [
 
               <div>
                 <span className="panel-label">
-                  VILLAGE STATUS (SAMPLE)
+                  VILLAGE STATUS (LIVE)
                 </span>
 
                 <h2>
@@ -424,53 +290,49 @@ const modules = [
 
             </div>
 
+            {riskData ? (
+              <>
+                <div
+                  className="health-circle"
+                  style={{
+                    background: `conic-gradient(#1f9d55 ${riskData.health.score * 3.6}deg, #dff3e7 0deg)`,
+                  }}
+                >
+                  <div className="health-inner">
+                    <div className="health-number">
+                      {riskData.health.score}%
+                    </div>
+                    <div className="health-text">
+                      {riskData.health.label}
+                    </div>
+                  </div>
+                </div>
 
-            <div className="health-circle">
+                <div className="health-details">
+                  {riskData.health.components.map((component) => (
+                    <div key={component.label}>
+                      <span>{component.label}</span>
+                      <strong>
+                        {component.score === null || component.score === undefined
+                          ? "No data yet"
+                          : `${component.score}%`}
+                      </strong>
+                    </div>
+                  ))}
+                </div>
 
-              <div className="health-number">
-                78%
-              </div>
-
-              <div className="health-text">
-                Healthy
-              </div>
-
-            </div>
-
-
-            <div className="health-details">
-
-              <div>
-                <span>
-                  Infrastructure
-                </span>
-
-                <strong>
-                  82%
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Agriculture
-                </span>
-
-                <strong>
-                  75%
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Resources
-                </span>
-
-                <strong>
-                  77%
-                </strong>
-              </div>
-
-            </div>
+                <p className="risk-method">
+                  Based on {riskData.health.open_complaints} open of{" "}
+                  {riskData.health.total_complaints} complaints and{" "}
+                  {riskData.health.active_outage_reports} active outage
+                  report{riskData.health.active_outage_reports === 1 ? "" : "s"}.
+                </p>
+              </>
+            ) : (
+              <p className="risk-method">
+                Loading live village health from the backend…
+              </p>
+            )}
 
           </div>
 
