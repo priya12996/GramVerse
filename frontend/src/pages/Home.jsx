@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import "./Home.css";
 import { STRINGS } from "../utils/i18n";
 import { Link } from "react-router-dom";
+import { getSummary } from "../services/analyticsService";
+import { getOutages } from "../services/villager2Service";
+import { getWeather } from "../services/weatherService";
 
 function Home() {
   const [lang, setLang] = useState(() => localStorage.getItem("gramverse-lang") || "en");
@@ -13,6 +16,72 @@ function Home() {
     window.addEventListener("gramverse-lang-change", syncLang);
     return () => window.removeEventListener("gramverse-lang-change", syncLang);
   }, []);
+
+  // Hero Digital Twin rows show real live data; if the backend is still
+  // waking up the rows keep their plain labels and stay clickable.
+  const [live, setLive] = useState({});
+  useEffect(() => {
+    let cancelled = false;
+    getSummary()
+      .then((s) => {
+        if (cancelled || !s) return;
+        setLive((prev) => ({
+          ...prev,
+          villages: s.total_villages,
+          cropChecks: s.predictions_by_type?.crop,
+        }));
+      })
+      .catch(() => {});
+    getOutages()
+      .then((o) => {
+        if (cancelled || !o?.summary) return;
+        setLive((prev) => ({ ...prev, waterReports: o.summary.paani ?? 0 }));
+      })
+      .catch(() => {});
+    // Bijnor coordinates — same centre the village map uses.
+    getWeather(29.372, 78.135)
+      .then((w) => {
+        const temp = w?.current?.temperature_2m;
+        if (cancelled || temp == null) return;
+        setLive((prev) => ({ ...prev, temp: Math.round(temp) }));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const twinRows = [
+    {
+      icon: "🏠",
+      title: "Village",
+      path: "/map",
+      label:
+        live.villages != null
+          ? `${live.villages} villages connected`
+          : "Digitally Connected",
+    },
+    {
+      icon: "💧",
+      title: "Water",
+      path: "/outage",
+      label:
+        live.waterReports == null
+          ? "Resource Monitoring"
+          : live.waterReports === 0
+            ? "No water outage reported"
+            : `${live.waterReports} active water report${live.waterReports === 1 ? "" : "s"}`,
+    },
+    {
+      icon: "🌾",
+      title: "Agriculture",
+      path: "/crop-health",
+      label:
+        live.temp != null
+          ? `Bijnor ${live.temp}°C${live.cropChecks ? ` · ${live.cropChecks} crop checks` : ""}`
+          : "Crop Monitoring",
+    },
+  ];
   const features = [
     {
       icon: "🗺️",
@@ -134,29 +203,24 @@ function Home() {
 
             <div className="hero-stats">
 
-              <div className="hero-stat">
-                <span>🏠</span>
-                <div>
-                  <strong>Village</strong>
-                  <small>Digitally Connected</small>
-                </div>
-              </div>
-
-              <div className="hero-stat">
-                <span>💧</span>
-                <div>
-                  <strong>Water</strong>
-                  <small>Resource Monitoring</small>
-                </div>
-              </div>
-
-              <div className="hero-stat">
-                <span>🌾</span>
-                <div>
-                  <strong>Agriculture</strong>
-                  <small>Crop Monitoring</small>
-                </div>
-              </div>
+              {twinRows.map((row) => (
+                <Link
+                  to={row.path}
+                  className="hero-stat"
+                  key={row.title}
+                  aria-label={`${row.title} — ${row.label}. Open page`}
+                >
+                  <span>{row.icon}</span>
+                  <div className="hero-stat-text">
+                    <strong>{row.title}</strong>
+                    <small>
+                      <span className="hero-live-dot" aria-hidden="true" />
+                      {row.label}
+                    </small>
+                  </div>
+                  <span className="hero-stat-arrow" aria-hidden="true">→</span>
+                </Link>
+              ))}
 
             </div>
 
