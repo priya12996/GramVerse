@@ -10,6 +10,7 @@ from app.schemas.complaint_schema import (
 )
 from app.deps import ADMIN_ROLES, get_current_user, get_optional_user, require_roles
 
+from app.models.announcement import ComplaintSupport
 from app.models.complaint import Complaint
 
 from app.services.complaint_ai import analyze_complaint
@@ -53,6 +54,7 @@ def create_complaint(
         location=data.location,
         latitude=data.latitude,
         longitude=data.longitude,
+        photo_data=data.photo_data,
         # Logged-in user's id comes from the verified token, never from
         # the request body (which anyone could spoof).
         user_id=current_user.id if current_user else None,
@@ -75,14 +77,29 @@ def create_complaint(
 # GET ALL COMPLAINTS
 # ==========================================
 
-@router.get("/", response_model=list[ComplaintResponse])
-def get_complaints(
-    db: Session = Depends(get_db)
-):
-
-    complaints = db.query(Complaint).all()
-
+def _with_support(db, complaints, user=None):
+    """Attach support_count / supported_by_me for the response model."""
+    ids = [c.id for c in complaints]
+    counts, mine = {}, set()
+    if ids:
+        for cid, uid in db.query(ComplaintSupport.complaint_id,
+                                 ComplaintSupport.user_id).filter(
+                ComplaintSupport.complaint_id.in_(ids)).all():
+            counts[cid] = counts.get(cid, 0) + 1
+            if user and uid == user.id:
+                mine.add(cid)
+    for c in complaints:
+        c.support_count = counts.get(c.id, 0)
+        c.supported_by_me = c.id in mine
     return complaints
+
+
+@router.get("/", response_model=list[ComplaintResponse])
+def get_complaints(db: Session = Depends(get_db),
+                   current_user=Depends(get_optional_user)):
+    complaints = (db.query(Complaint)
+                  .order_by(Complaint.id.desc()).limit(100).all())
+    return _with_support(db, complaints, current_user)
 
 
 # ==========================================
@@ -142,9 +159,10 @@ def analyze_existing_complaints(
 @router.get("/mine", response_model=list[ComplaintResponse])
 def my_complaints(db: Session = Depends(get_db),
                   current_user=Depends(get_current_user)):
-    return (db.query(Complaint)
+    rows = (db.query(Complaint)
             .filter(Complaint.user_id == current_user.id)
             .order_by(Complaint.id.desc()).all())
+    return _with_support(db, rows, current_user)
 
 
 @router.get("/{complaint_id}", response_model=ComplaintResponse)
@@ -172,3 +190,31 @@ def update_complaint_status(complaint_id: int, data: ComplaintStatusUpdate,
     db.commit()
     db.refresh(complaint)
     return complaint
+
+
+# ==========================================
+# SUPPORT / UPVOTE (login required, toggle)
+# ==========================================
+
+@router.post("/{complaint_id}/support")
+def toggle_support(complaint_id: int, db: Session = Depends(get_db),
+                   current_user=Depends(get_current_user)):
+    complaint = db.query(Complaint).filter(
+        Complaint.id == complaint_id).first()
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found")
+    existing = db.query(ComplaintSupport).filter(
+        ComplaintSupport.complaint_id == complaint_id,
+        ComplaintSupport.user_id == current_user.id).first()
+    if existing:
+        db.delete(existing)
+        supported = False
+    else:
+        db.add(ComplaintSupport(complaint_id=complaint_id,
+                                user_id=current_user.id))
+        supported = True
+    db.commit()
+    count = db.query(ComplaintSupport).filter(
+        ComplaintSupport.complaint_id == complaint_id).count()
+    return {"status": "success", "complaint_id": complaint_id,
+            "support_count": count, "supported_by_me": supported}

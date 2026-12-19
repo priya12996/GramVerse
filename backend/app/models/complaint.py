@@ -21,6 +21,8 @@ class Complaint(Base):
     longitude = Column(Float, nullable=True)
     # Latest note from panchayat/admin when status changes.
     status_note = Column(Text, nullable=True)
+    # Citizen ki bheji photo (compressed data URL, size-capped in schema).
+    photo_data = Column(Text, nullable=True)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(),
                         onupdate=func.now())
 

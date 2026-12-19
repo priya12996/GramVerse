@@ -81,3 +81,22 @@ class PasswordResetConfirm(BaseModel):
     @classmethod
     def normalize_email(cls, value):
         return value.strip().lower() if isinstance(value, str) else value
+
+
+class ProfileUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=2, max_length=100)
+    phone: Optional[str] = Field(default=None, max_length=20,
+                                 pattern=r"^[+0-9][0-9 \-]{6,19}$")
+    village: Optional[str] = Field(default=None, max_length=100)
+
+
+class ProfileResponse(BaseModel):
+    id: int
+    name: str
+    email: str
+    role: str
+    phone: Optional[str] = None
+    village: Optional[str] = None
+
+    class Config:
+        from_attributes = True

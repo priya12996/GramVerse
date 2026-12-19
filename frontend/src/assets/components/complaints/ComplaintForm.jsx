@@ -82,6 +82,30 @@ function ComplaintForm({ onSubmit }) {
   const [coords, setCoords] = useState(null);
   const [locMsg, setLocMsg] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [photo, setPhoto] = useState(null);
+  const [photoMsg, setPhotoMsg] = useState("");
+
+  // Photo ko browser me hi chhota (max 1024px, JPEG) karke bhejte hain,
+  // taaki slow network par bhi complaint ja sake.
+  const handlePhoto = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { setPhotoMsg("Sirf photo/image file chunein."); return; }
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+      if (dataUrl.length > 440000) { setPhotoMsg("Photo bahut badi hai, dusri chhoti photo try karein."); return; }
+      setPhoto(dataUrl); setPhotoMsg("📷 Photo lag gayi.");
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = () => setPhotoMsg("Photo padh nahi paye, dusri try karein.");
+    img.src = URL.createObjectURL(file);
+  };
   const [submitError, setSubmitError] = useState("");
 
   const handleSubmit = async (e) => {
@@ -93,10 +117,12 @@ function ComplaintForm({ onSubmit }) {
       // ONLY after a successful submit — if it fails, everything the
       // user wrote stays in the form so they can simply retry.
       await onSubmit({ title, description, category, location,
-        latitude: coords?.latitude ?? null, longitude: coords?.longitude ?? null });
+        latitude: coords?.latitude ?? null, longitude: coords?.longitude ?? null,
+        photo_data: photo });
       setTitle("");
       setDescription("");
       setLocation("");
+      setPhoto(null); setPhotoMsg("");
     } catch {
       setSubmitError(
         "Complaint submit nahi ho payi — aapka likha text yahi safe hai, dobara try karein."
@@ -182,6 +208,14 @@ function ComplaintForm({ onSubmit }) {
             { timeout: 10000 });
         }}>📍 Meri location lagao (map ke liye)</button>
         {locMsg && <p style={{ margin: "6px 0" }}>{locMsg}</p>}
+      </div>
+
+      <div style={{ marginBottom: "12px" }}>
+        <label>Photo (optional) — problem ki photo lagayein</label>
+        <br />
+        <input type="file" accept="image/*" onChange={handlePhoto} />
+        {photoMsg && <p style={{ margin: "6px 0" }}>{photoMsg}</p>}
+        {photo && <img src={photo} alt="Complaint photo preview" style={{ maxWidth: "220px", borderRadius: "8px" }} />}
       </div>
 
       <button type="submit" disabled={submitting}>

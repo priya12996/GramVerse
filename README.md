@@ -1,9 +1,9 @@
 # GramVerse — AI-Powered Digital Twin for Rural Development
 
-**Live app:** 🟢 [gram-verse-iota.vercel.app](https://gram-verse-iota.vercel.app) — frontend + FastAPI backend + Postgres live; registration OTP is delivered to the user's real email inbox (Brevo). The map shows real OpenStreetMap places around Bijnor, and 7 real Bijnor-district villages are registered with verified coordinates.
+**Live demo:** 🟢 [gram-verse-iota.vercel.app](https://gram-verse-iota.vercel.app) _(frontend in demo mode; backend deploy pending — see steps below)_
 **Demo login:** open the Login page and click **“Login as demo user”**
-(seeded account `demo@example.com`), or register with your own email and
-verify the OTP sent to your inbox.
+(seeded account `demo@example.com`), or register — in demo mode the OTP is
+shown on screen until a real email route (Brevo API) is configured.
 
 GramVerse is a village-services platform: interactive village map,
 infrastructure registry, complaints with rule-based AI triage, crop-health and
@@ -51,6 +51,13 @@ Open-Meteo weather (no keys needed).
 - **Village map & infrastructure** — Leaflet map; full CRUD via
   `/infrastructure/`; complaints, outages, crop/water predictions, analytics
   summary.
+- **Complaint photo + support** — citizens can attach a photo (compressed in
+  the browser before upload) and logged-in villagers can support a complaint
+  ("main bhi ye problem face karta hoon", one support per user, toggle).
+- **Announcements** — panchayat/admin publish real notices, scheme (yojana)
+  info, events and alerts via `/announcements/`; the board shows labelled
+  sample notices only when the backend is unreachable.
+- **Profile edit** — `GET/PATCH /auth/me` for name, mobile number and village.
 - **Hindi toggle** — header button switches main navigation + hero between
   English and हिंदी (dictionary in `frontend/src/utils/i18n.js`).
 

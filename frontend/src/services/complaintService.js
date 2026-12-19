@@ -16,3 +16,7 @@ export function getMyComplaints() {
 export function updateComplaintStatus(id, status, statusNote) {
   return patch(`/complaints/${id}/status`, { status, status_note: statusNote || null });
 }
+
+export function toggleComplaintSupport(id) {
+  return post(`/complaints/${id}/support`, {});
+}

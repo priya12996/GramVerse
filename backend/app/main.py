@@ -22,6 +22,7 @@ from app.config.settings import (
 
 # Import models so SQLAlchemy knows about all tables
 from app.models import (  # noqa: F401
+    announcement,
     community,
     complaint,
     infrastructure,
@@ -32,6 +33,7 @@ from app.models import (  # noqa: F401
 )
 from app.routes import (
     analytics,
+    announcements,
     auth,
     community as community_routes,
     complaints,
@@ -57,8 +59,10 @@ def _ensure_columns():
     from sqlalchemy import inspect as _inspect
     wanted = {
         "complaints": {"latitude": "FLOAT", "longitude": "FLOAT",
-                       "status_note": "TEXT", "updated_at": "TIMESTAMP"},
-        "users": {"reset_otp": "VARCHAR(128)", "reset_otp_expiry": "VARCHAR(50)"},
+                       "status_note": "TEXT", "updated_at": "TIMESTAMP",
+                       "photo_data": "TEXT"},
+        "users": {"reset_otp": "VARCHAR(128)", "reset_otp_expiry": "VARCHAR(50)",
+                  "phone": "VARCHAR(20)", "village": "VARCHAR(100)"},
     }
     insp = _inspect(engine)
     with engine.begin() as conn:
@@ -193,6 +197,7 @@ app.include_router(analytics.router)
 app.include_router(infrastructure_routes.router)
 app.include_router(community_routes.router)
 app.include_router(map_places.router)
+app.include_router(announcements.router)
 
 
 @app.get("/")

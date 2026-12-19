@@ -1,10 +1,11 @@
 from fastapi import APIRouter, Depends
+from app.deps import get_current_user
 from sqlalchemy.orm import Session
 
 from app.config.database import get_db
 from app.schemas.user_schema import (
     OTPResend, OTPVerify, PasswordResetConfirm, PasswordResetRequest,
-    UserCreate, UserLogin,
+    ProfileResponse, ProfileUpdate, UserCreate, UserLogin,
 )
 from app.services.auth_service import (
     confirm_password_reset,
@@ -60,3 +61,20 @@ async def forgot_password(data: PasswordResetRequest, db: Session = Depends(get_
 @router.post("/reset-password", dependencies=[_otp_limit])
 def reset_password(data: PasswordResetConfirm, db: Session = Depends(get_db)):
     return confirm_password_reset(data.email, data.otp, data.new_password, db)
+
+
+@router.get("/me", response_model=ProfileResponse)
+def my_profile(current_user=Depends(get_current_user)):
+    return current_user
+
+
+@router.patch("/me", response_model=ProfileResponse)
+def update_my_profile(data: ProfileUpdate, db: Session = Depends(get_db),
+                      current_user=Depends(get_current_user)):
+    # Sirf apni profile; email/role yahan se nahi badalte.
+    for field in ("name", "phone", "village"):
+        value = getattr(data, field)
+        if value is not None:
+            setattr(current_user, field, value.strip() or None)
+    db.commit(); db.refresh(current_user)
+    return current_user

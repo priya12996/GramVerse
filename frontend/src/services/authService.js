@@ -1,5 +1,5 @@
 
-import { post } from "./api";
+import { get, patch, post } from "./api";
 
 export function loginUser(email, password) {
   return post("/auth/login", {
@@ -51,3 +51,6 @@ export function forgotPassword(email) {
 export function resetPassword(email, otp, newPassword) {
   return post("/auth/reset-password", { email, otp, new_password: newPassword });
 }
+
+export function getMyProfile() { return get("/auth/me"); }
+export function updateMyProfile(data) { return patch("/auth/me", data); }
