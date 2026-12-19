@@ -1,14 +1,24 @@
 # GramVerse — AI-Powered Digital Twin for Rural Development
 
-**Live demo:** 🟢 [gram-verse-iota.vercel.app](https://gram-verse-iota.vercel.app) _(frontend in demo mode; backend deploy pending — see steps below)_
-**Demo login:** open the Login page and click **“Login as demo user”**
-(seeded account `demo@example.com`), or register — in demo mode the OTP is
-shown on screen until a real email route (Brevo API) is configured.
+**Live app:** 🟢 [gram-verse-iota.vercel.app](https://gram-verse-iota.vercel.app)
+· **Backend API:** [gramverse-api.onrender.com/health](https://gramverse-api.onrender.com/health)
+_(free-tier hosting — the first request after idle may take ~1 minute to wake
+the backend; the app pings it on open, auto-retries reads and shows a clear
+"server is waking up" message on submits)_
+**Try it:** register with your email — a real OTP is delivered to your inbox
+(via Brevo) — or use the clearly-labelled recruiter demo login on the Login page.
 
-GramVerse is a village-services platform: interactive village map,
-infrastructure registry, complaints with rule-based AI triage, crop-health and
-water-shortage prediction (rule-based), electricity outage tracking, analytics,
-and a Community Hub (shared posts + task board) backed by the API.
+GramVerse is a village-services platform built for real users, with a classy
+English dashboard (deep green + ivory + gold, Fraunces/Plus Jakarta typography,
+glass header, Hindi toggle for navigation/hero). The homepage Digital Twin
+cards are fully working: Village, Water and Agriculture rows show live data
+(registered villages, active water reports, Bijnor temperature + crop checks)
+and open the Map, Power & Water board and Crop Health pages. Inside: complaints
+with photo, location, support and discussion threads, a real notice board,
+weather alerts, government schemes, helplines, a crop calendar, a village
+marketplace, outage reporting, Lost & Found, a blood-donor directory, an
+interactive map of real places, crop-health and water prediction (rule-based),
+analytics and a Community Hub — all backed by the API and a Postgres database.
 
 ## Architecture
 
@@ -16,8 +26,8 @@ and a Community Hub (shared posts + task board) backed by the API.
 ┌────────────────────────────┐        HTTPS / JSON        ┌──────────────────────────────┐
 │  Frontend (Vercel)         │  ───────────────────────▶  │  Backend (Render)            │
 │  React 19 + Vite + Router  │   VITE_API_BASE_URL        │  FastAPI + SQLAlchemy        │
-│  Leaflet map, Hindi toggle │                            │  9 routers: auth, villages,  │
-│  14 pages                  │  ◀───────────────────────  │  complaints, infrastructure, │
+│  Leaflet map, Hindi toggle │                            │  15 routers: auth, villages, │
+│  20+ pages                 │  ◀───────────────────────  │  complaints, infrastructure, │
 └────────────────────────────┘     CORS: localhost +      │  crop, water, electricity,   │
                                    *.vercel.app + env     │  analytics, community        │
                                                           └──────────────┬───────────────┘
@@ -48,21 +58,46 @@ Open-Meteo weather (no keys needed).
 - **Community Hub** (`/community`) — posts + task board stored in the backend
   (`/community/posts`, `/community/tasks` CRUD), with a labelled local/sample
   fallback when the API is unreachable.
-- **Village map & infrastructure** — Leaflet map; full CRUD via
-  `/infrastructure/`; complaints, outages, crop/water predictions, analytics
-  summary.
-- **Complaint photo + support** — citizens can attach a photo (compressed in
-  the browser before upload) and logged-in villagers can support a complaint
-  ("main bhi ye problem face karta hoon", one support per user, toggle).
-- **Announcements** — panchayat/admin publish real notices, scheme (yojana)
-  info, events and alerts via `/announcements/`; the board shows labelled
-  sample notices only when the backend is unreachable.
-- **Profile edit** — `GET/PATCH /auth/me` for name, mobile number and village.
-- **Village info (roz ke kaam)** — `/village-info/weather-alerts` real
-  Open-Meteo forecast se barish/garmi/pala/aandhi alert, `/village-info/schemes`
-  sarkari yojana list official links ke saath, `/village-info/mandi` Agmarknet
-  mandi bhav jab `DATA_GOV_IN_API_KEY` env set ho (bina key ke saaf
-  not-configured status, nakli bhav nahi).
+- **Village map & infrastructure** — Leaflet map centred on Bijnor with 56
+  real OpenStreetMap places (hospitals, schools, government offices, roads,
+  water bodies) and 7 registered Bijnor-district villages with verified
+  coordinates; full CRUD via `/infrastructure/`; analytics summary with real
+  database numbers.
+- **Complaints, end to end** — file with a photo (compressed in the browser),
+  optional GPS location shown as a map marker, rule-based triage, status
+  tracking (pending → in progress → resolved/rejected with a panchayat note),
+  a support button ("I face this problem too", one per user, toggle) and a
+  discussion thread per complaint where official replies are flagged.
+- **Notice board** — panchayat/admin publish real notices, scheme info, events
+  and alerts via `/announcements/`; labelled sample notices appear only when
+  the backend is unreachable.
+- **Weather alerts + government schemes** — `/village-info/weather-alerts`
+  turns the real Open-Meteo forecast for Bijnor into plain-English alerts
+  (heavy rain, heat, frost, storms); `/village-info/schemes` lists PM-KISAN,
+  Ayushman Bharat, PM Awas, Ujjwala, Fasal Bima, Jan Dhan, e-Shram and more
+  with official links. `/village-info/mandi` serves Agmarknet mandi prices
+  once `DATA_GOV_IN_API_KEY` is set — until then it returns a clear
+  not-configured status, never fake prices.
+- **Important Numbers + Crop Calendar** (`/directory`) — one-tap helplines
+  (112, 108, 181, 1098, 1930, 1912, Kisan Call Centre, PM-KISAN, …), local
+  numbers added by panchayat/admin, and month-by-month sowing/harvesting
+  guidance for UP (Rabi/Kharif/Zaid) with an honest "confirm with KVK" note.
+- **Village Marketplace** (`/marketplace`) — buy/sell posts for crops,
+  livestock, tools and seeds with category filters, price/unit/quantity and a
+  call button; only the poster can mark sold or delete.
+- **Power & Water Outage Board** (`/outage`) — report electricity/water
+  outages, area-wise counts, older reports separated; only the reporter or
+  panchayat/admin can resolve.
+- **Lost & Found** (`/lost-found`) — posts for lost/found livestock,
+  documents and phones; only the poster can close or delete.
+- **Blood Donor Directory** (`/blood-donors`) — opt-in registration (consent
+  required, enforced by the backend), blood-group filter, call button,
+  opt-out anytime.
+- **Working Digital Twin cards** — the homepage Village/Water/Agriculture
+  rows are clickable and show live backend/weather data, with honest
+  fallback labels while the backend wakes.
+- **Profile edit + password reset** — `GET/PATCH /auth/me` for name, mobile
+  and village; password reset via email OTP with an enumeration-safe response.
 - **Hindi toggle** — header button switches main navigation + hero between
   English and हिंदी (dictionary in `frontend/src/utils/i18n.js`).
 
@@ -171,6 +206,7 @@ for Neon's pooled endpoint (small pool, pre-ping, prepared statements off).
 | Backend | `SEED_DEMO_DATA` | Seed sample village when DB empty (default `true`) |
 | Backend | `JWT_SECRET` | JWT signing secret (Render generates it; unset = ephemeral per-process) |
 | Backend | `JWT_EXPIRE_MINUTES` | Login token lifetime (default `1440` = 24h) |
+| Backend | `DATA_GOV_IN_API_KEY` | Enables real Agmarknet mandi prices; unset = clear not-configured status |
 
 See `backend/.env.example` and `frontend/.env.example`. Never commit real secrets.
 
@@ -178,8 +214,12 @@ See `backend/.env.example` and `frontend/.env.example`. Never commit real secret
 
 - Crop/water “prediction” and complaint triage are rule-based heuristics, not
   trained ML models.
-- Login returns a JWT and the frontend sends it as a Bearer token, but API
-  routes do not yet enforce authorization/roles per endpoint — anyone can
-  still call CRUD routes. Fine for a demo; add route guards before real use.
+- Write/delete routes enforce the JWT: creating posts/complaints needs login,
+  and edit/delete/status actions are restricted to the owner or
+  panchayat/admin roles (unauthenticated delete returns 401, verified live).
+  Panchayat/admin roles are granted by the owner directly in the database —
+  users cannot self-assign them.
+- Mobile SMS OTP is not live yet (needs a paid provider); the SMS plug-in
+  code is ready and email OTP is the live route.
 - Rate limiting is in-memory (resets on restart, single instance only).
 - Seeded records and sample announcements are demo data, clearly labelled.
