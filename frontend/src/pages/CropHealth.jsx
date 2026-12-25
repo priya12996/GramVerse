@@ -8,7 +8,8 @@ const pretty = (name) => name.replace(/\b\w/g, (c) => c.toUpperCase());
 
 function CropHealth() {
   // ML model inputs (the 3 features the model was trained on).
-  const [ml, setMl] = useState({ temperature: "25", humidity: "65", rainfall: "100" });
+  const [ml, setMl] = useState({ temperature: "", humidity: "", rainfall: "100" });
+  const [weatherLoading, setWeatherLoading] = useState(true);
   const [mlResult, setMlResult] = useState(null);
   const [mlError, setMlError] = useState("");
   const [weatherNote, setWeatherNote] = useState("");
@@ -24,15 +25,17 @@ function CropHealth() {
       .then((data) => {
         const cur = data?.current;
         if (cur?.temperature_2m != null && cur?.relative_humidity_2m != null) {
+          // Only prefill fields the user has not already typed into.
           setMl((prev) => ({
             ...prev,
-            temperature: String(Math.round(cur.temperature_2m)),
-            humidity: String(Math.round(cur.relative_humidity_2m)),
+            temperature: prev.temperature === "" ? String(Math.round(cur.temperature_2m)) : prev.temperature,
+            humidity: prev.humidity === "" ? String(Math.round(cur.relative_humidity_2m)) : prev.humidity,
           }));
           setWeatherNote("Temperature & humidity prefilled from live Bijnor weather — edit if needed. Rainfall = your season total (mm).");
         }
       })
-      .catch(() => setWeatherNote("Weather unavailable — enter values manually. Rainfall = season total (mm)."));
+      .catch(() => setWeatherNote("Weather unavailable — enter values manually. Rainfall = season total (mm)."))
+      .finally(() => setWeatherLoading(false));
   }, []);
 
   const handleMlSubmit = async (e) => {
@@ -71,25 +74,30 @@ function CropHealth() {
         <p style={{ margin: "0 0 12px", color: "#555", fontSize: "0.9em" }}>
           Random Forest model · trained on 2,200 records · test accuracy 93.6%
         </p>
-        {weatherNote && <p style={{ margin: "0 0 12px", fontSize: "0.9em" }}>{weatherNote}</p>}
+        {weatherLoading ? (
+          <p style={{ margin: "0 0 12px", fontSize: "0.9em" }}>Loading live Bijnor weather…</p>
+        ) : weatherNote ? (
+          <p style={{ margin: "0 0 12px", fontSize: "0.9em" }}>{weatherNote}</p>
+        ) : null}
 
         <div className="gv-field">
           <label className="gv-label">Temperature (°C)</label>
           <input type="number" step="any" min="-10" max="60" required className="gv-input"
-            value={ml.temperature} onChange={(e) => setMl({ ...ml, temperature: e.target.value })} />
+            placeholder={weatherLoading ? "Loading…" : "e.g. 25"} value={ml.temperature} onChange={(e) => setMl({ ...ml, temperature: e.target.value })} />
         </div>
         <div className="gv-field">
           <label className="gv-label">Humidity (%)</label>
           <input type="number" step="any" min="0" max="100" required className="gv-input"
-            value={ml.humidity} onChange={(e) => setMl({ ...ml, humidity: e.target.value })} />
+            placeholder={weatherLoading ? "Loading…" : "e.g. 65"} value={ml.humidity} onChange={(e) => setMl({ ...ml, humidity: e.target.value })} />
         </div>
         <div className="gv-field">
           <label className="gv-label">Rainfall (mm)</label>
           <input type="number" step="any" min="0" max="1000" required className="gv-input"
             value={ml.rainfall} onChange={(e) => setMl({ ...ml, rainfall: e.target.value })} />
         </div>
-        <button type="submit" className="gv-btn gv-btn-primary" style={{ width: "100%" }}>
-          Recommend Crop
+        <button type="submit" className="gv-btn gv-btn-primary" style={{ width: "100%" }}
+          disabled={weatherLoading && (ml.temperature === "" || ml.humidity === "")}>
+          {weatherLoading && (ml.temperature === "" || ml.humidity === "") ? "Loading live weather…" : "Recommend Crop"}
         </button>
         {mlError && <p className="gv-alert gv-alert-error" role="alert" style={{ marginTop: "12px" }}>{mlError}</p>}
         {mlResult && (

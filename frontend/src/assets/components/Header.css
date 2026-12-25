@@ -6,7 +6,7 @@
   position: sticky;
   top: 0;
   z-index: 1100;
-  background: rgba(250, 247, 240, 0.82);
+  background: #faf7f0;
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   border-bottom: 1px solid var(--gv-gold-line);
@@ -20,7 +20,7 @@
   padding: 0 24px;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
 }
 
 .gv-logo {
@@ -69,10 +69,10 @@
 }
 
 .gv-nav-link {
-  padding: 8px 13px;
+  padding: 7px 10px;
   border-radius: 999px;
   color: #3d4f42;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -211,7 +211,7 @@
     align-items: stretch;
     gap: 6px;
     padding: 16px;
-    background: rgba(253, 250, 243, 0.96);
+    background: #fdfaf3;
     backdrop-filter: blur(18px) saturate(1.4);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid var(--gv-gold-line);
