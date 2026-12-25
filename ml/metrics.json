@@ -1,0 +1,74 @@
+{
+ "crop": {
+  "rows": 2200,
+  "train_rows": 1760,
+  "test_rows": 440,
+  "classes": [
+   "apple",
+   "banana",
+   "blackgram",
+   "chickpea",
+   "coconut",
+   "coffee",
+   "cotton",
+   "grapes",
+   "jute",
+   "kidneybeans",
+   "lentil",
+   "maize",
+   "mango",
+   "mothbeans",
+   "mungbean",
+   "muskmelon",
+   "orange",
+   "papaya",
+   "pigeonpeas",
+   "pomegranate",
+   "rice",
+   "watermelon"
+  ],
+  "features": [
+   "temperature",
+   "humidity",
+   "rainfall"
+  ],
+  "split": "stratified 80/20, seed 42",
+  "models": {
+   "random_forest_40_d9": {
+    "holdout_accuracy": 0.9364,
+    "holdout_top3_accuracy": 0.9977
+   },
+   "logistic_regression": {
+    "holdout_accuracy": 0.8,
+    "holdout_top3_accuracy": 0.9705
+   },
+   "mlp_64": {
+    "holdout_accuracy": 0.9023,
+    "holdout_top3_accuracy": 0.9977
+   }
+  },
+  "shipped": "random_forest_40_d9 retrained on all 2,200 rows",
+  "json_bytes": 244109
+ },
+ "complaint": {
+  "examples": 300,
+  "per_category": {
+   "electricity": 60,
+   "other": 60,
+   "road": 60,
+   "sanitation": 60,
+   "water": 60
+  },
+  "train_rows": 240,
+  "test_rows": 60,
+  "split": "stratified 80/20, seed 42",
+  "data": "constructed (English+Hinglish+Hindi script), not real complaints",
+  "models_holdout_accuracy": {
+   "tfidf_logistic_regression": 0.9167,
+   "tfidf_mlp_32": 0.9333
+  },
+  "shipped": "TF-IDF(1-2 grams) + MLP(32) retrained on all examples",
+  "vocab_size": 1321,
+  "json_bytes": 349796
+ }
+}

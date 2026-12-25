@@ -1,0 +1,1205 @@
+{
+ "note": "Constructed labelled examples (English+Hinglish+Hindi script) written from GramVerse categories; not real complaint data.",
+ "examples": [
+  {
+   "text": "sadak tooti hai",
+   "category": "road"
+  },
+  {
+   "text": "sadak tooti hai mahino se pareshan hain",
+   "category": "road"
+  },
+  {
+   "text": "road par bade gaddhe hain school ke paas",
+   "category": "road"
+  },
+  {
+   "text": "Complaint: road par bade gaddhe hain ward number 4 me",
+   "category": "road"
+  },
+  {
+   "text": "potholes on the main road near the bus stand",
+   "category": "road"
+  },
+  {
+   "text": "Problem hai - potholes on the main road mandir wali gali me",
+   "category": "road"
+  },
+  {
+   "text": "gaon ki sadak kharab hai panchayat se nivedan hai",
+   "category": "road"
+  },
+  {
+   "text": "Sir, gaon ki sadak kharab hai isse sabko dikkat ho rahi hai",
+   "category": "road"
+  },
+  {
+   "text": "road is broken and muddy please fix this soon",
+   "category": "road"
+  },
+  {
+   "text": "road is broken and muddy jald samadhan karein",
+   "category": "road"
+  },
+  {
+   "text": "sarak par keechad hai mahino se pareshan hain",
+   "category": "road"
+  },
+  {
+   "text": "sarak par keechad hai main chauraha par",
+   "category": "road"
+  },
+  {
+   "text": "bridge ki railing tooti hai ward number 4 me",
+   "category": "road"
+  },
+  {
+   "text": "Complaint: bridge ki railing tooti hai bachcho aur buzurgon ko dikkat hai",
+   "category": "road"
+  },
+  {
+   "text": "pul par gaddha ho gaya hai mandir wali gali me",
+   "category": "road"
+  },
+  {
+   "text": "Problem hai - pul par gaddha ho gaya hai",
+   "category": "road"
+  },
+  {
+   "text": "street light ke paas sadak dhansi hai isse sabko dikkat ho rahi hai",
+   "category": "road"
+  },
+  {
+   "text": "Sir, street light ke paas sadak dhansi hai school ke paas",
+   "category": "road"
+  },
+  {
+   "text": "rasta band hai sadak khudi hui hai jald samadhan karein",
+   "category": "road"
+  },
+  {
+   "text": "rasta band hai sadak khudi hui hai near the bus stand",
+   "category": "road"
+  },
+  {
+   "text": "kharanja ukhad gaya hai main chauraha par",
+   "category": "road"
+  },
+  {
+   "text": "kharanja ukhad gaya hai panchayat se nivedan hai",
+   "category": "road"
+  },
+  {
+   "text": "cc road me darar pad gayi hai bachcho aur buzurgon ko dikkat hai",
+   "category": "road"
+  },
+  {
+   "text": "Complaint: cc road me darar pad gayi hai please fix this soon",
+   "category": "road"
+  },
+  {
+   "text": "road repair nahi hua mahino se",
+   "category": "road"
+  },
+  {
+   "text": "Problem hai - road repair nahi hua mahino se mahino se pareshan hain",
+   "category": "road"
+  },
+  {
+   "text": "sadak par paani bharne se rasta kharab school ke paas",
+   "category": "road"
+  },
+  {
+   "text": "Sir, sadak par paani bharne se rasta kharab ward number 4 me",
+   "category": "road"
+  },
+  {
+   "text": "speed breaker toota hai near the bus stand",
+   "category": "road"
+  },
+  {
+   "text": "speed breaker toota hai mandir wali gali me",
+   "category": "road"
+  },
+  {
+   "text": "gali ki sadak ubad khabad hai panchayat se nivedan hai",
+   "category": "road"
+  },
+  {
+   "text": "gali ki sadak ubad khabad hai isse sabko dikkat ho rahi hai",
+   "category": "road"
+  },
+  {
+   "text": "main road par gaddhe se accident hua please fix this soon",
+   "category": "road"
+  },
+  {
+   "text": "Complaint: main road par gaddhe se accident hua jald samadhan karein",
+   "category": "road"
+  },
+  {
+   "text": "sadak kinare mitti dhasi hai mahino se pareshan hain",
+   "category": "road"
+  },
+  {
+   "text": "Problem hai - sadak kinare mitti dhasi hai main chauraha par",
+   "category": "road"
+  },
+  {
+   "text": "road widening ka kaam adhoora hai ward number 4 me",
+   "category": "road"
+  },
+  {
+   "text": "Sir, road widening ka kaam adhoora hai bachcho aur buzurgon ko dikkat hai",
+   "category": "road"
+  },
+  {
+   "text": "chakbandi wala rasta kharab hai mandir wali gali me",
+   "category": "road"
+  },
+  {
+   "text": "chakbandi wala rasta kharab hai",
+   "category": "road"
+  },
+  {
+   "text": "सड़क टूटी है गड्ढे हैं isse sabko dikkat ho rahi hai",
+   "category": "road"
+  },
+  {
+   "text": "सड़क टूटी है गड्ढे हैं school ke paas",
+   "category": "road"
+  },
+  {
+   "text": "rasta itna kharab hai ambulance nahi aa sakti jald samadhan karein",
+   "category": "road"
+  },
+  {
+   "text": "Complaint: rasta itna kharab hai ambulance nahi aa sakti near the bus stand",
+   "category": "road"
+  },
+  {
+   "text": "sadak par bajri faili hai fislan hai main chauraha par",
+   "category": "road"
+  },
+  {
+   "text": "Problem hai - sadak par bajri faili hai fislan hai panchayat se nivedan hai",
+   "category": "road"
+  },
+  {
+   "text": "nala paar karne wala pul toota hai bachcho aur buzurgon ko dikkat hai",
+   "category": "road"
+  },
+  {
+   "text": "Sir, nala paar karne wala pul toota hai please fix this soon",
+   "category": "road"
+  },
+  {
+   "text": "road ke side me khadda khula hai",
+   "category": "road"
+  },
+  {
+   "text": "road ke side me khadda khula hai mahino se pareshan hain",
+   "category": "road"
+  },
+  {
+   "text": "gaon se highway tak sadak kharab school ke paas",
+   "category": "road"
+  },
+  {
+   "text": "gaon se highway tak sadak kharab ward number 4 me",
+   "category": "road"
+  },
+  {
+   "text": "barish me sadak beh gayi hai near the bus stand",
+   "category": "road"
+  },
+  {
+   "text": "Complaint: barish me sadak beh gayi hai mandir wali gali me",
+   "category": "road"
+  },
+  {
+   "text": "sadak par bade patthar pade hain panchayat se nivedan hai",
+   "category": "road"
+  },
+  {
+   "text": "Problem hai - sadak par bade patthar pade hain isse sabko dikkat ho rahi hai",
+   "category": "road"
+  },
+  {
+   "text": "footpath toota hai chalna mushkil please fix this soon",
+   "category": "road"
+  },
+  {
+   "text": "Sir, footpath toota hai chalna mushkil jald samadhan karein",
+   "category": "road"
+  },
+  {
+   "text": "sadak ki marammat ki jaye mahino se pareshan hain",
+   "category": "road"
+  },
+  {
+   "text": "sadak ki marammat ki jaye main chauraha par",
+   "category": "road"
+  },
+  {
+   "text": "paani nahi aa raha",
+   "category": "water"
+  },
+  {
+   "text": "paani nahi aa raha mahino se pareshan hain",
+   "category": "water"
+  },
+  {
+   "text": "hand pump kharab hai school ke paas",
+   "category": "water"
+  },
+  {
+   "text": "Complaint: hand pump kharab hai ward number 4 me",
+   "category": "water"
+  },
+  {
+   "text": "nal me paani band hai near the bus stand",
+   "category": "water"
+  },
+  {
+   "text": "Problem hai - nal me paani band hai mandir wali gali me",
+   "category": "water"
+  },
+  {
+   "text": "drinking water supply stopped panchayat se nivedan hai",
+   "category": "water"
+  },
+  {
+   "text": "Sir, drinking water supply stopped isse sabko dikkat ho rahi hai",
+   "category": "water"
+  },
+  {
+   "text": "kuan ka paani ganda hai please fix this soon",
+   "category": "water"
+  },
+  {
+   "text": "kuan ka paani ganda hai jald samadhan karein",
+   "category": "water"
+  },
+  {
+   "text": "pipeline leak ho rahi hai paani beh raha mahino se pareshan hain",
+   "category": "water"
+  },
+  {
+   "text": "pipeline leak ho rahi hai paani beh raha main chauraha par",
+   "category": "water"
+  },
+  {
+   "text": "tanki me paani nahi bharta ward number 4 me",
+   "category": "water"
+  },
+  {
+   "text": "Complaint: tanki me paani nahi bharta bachcho aur buzurgon ko dikkat hai",
+   "category": "water"
+  },
+  {
+   "text": "jal jeevan mission ka nal band hai mandir wali gali me",
+   "category": "water"
+  },
+  {
+   "text": "Problem hai - jal jeevan mission ka nal band hai",
+   "category": "water"
+  },
+  {
+   "text": "paani ki tanki se overflow ho raha isse sabko dikkat ho rahi hai",
+   "category": "water"
+  },
+  {
+   "text": "Sir, paani ki tanki se overflow ho raha school ke paas",
+   "category": "water"
+  },
+  {
+   "text": "boring ka motor jal gaya paani band jald samadhan karein",
+   "category": "water"
+  },
+  {
+   "text": "boring ka motor jal gaya paani band near the bus stand",
+   "category": "water"
+  },
+  {
+   "text": "gharo me ganda paani aa raha hai main chauraha par",
+   "category": "water"
+  },
+  {
+   "text": "gharo me ganda paani aa raha hai panchayat se nivedan hai",
+   "category": "water"
+  },
+  {
+   "text": "water tank saaf nahi hua keede hain bachcho aur buzurgon ko dikkat hai",
+   "category": "water"
+  },
+  {
+   "text": "Complaint: water tank saaf nahi hua keede hain please fix this soon",
+   "category": "water"
+  },
+  {
+   "text": "nal ka paani peela aa raha hai",
+   "category": "water"
+  },
+  {
+   "text": "Problem hai - nal ka paani peela aa raha hai mahino se pareshan hain",
+   "category": "water"
+  },
+  {
+   "text": "submersible pump kharab hai school ke paas",
+   "category": "water"
+  },
+  {
+   "text": "Sir, submersible pump kharab hai ward number 4 me",
+   "category": "water"
+  },
+  {
+   "text": "paani ka pressure bahut kam hai near the bus stand",
+   "category": "water"
+  },
+  {
+   "text": "paani ka pressure bahut kam hai mandir wali gali me",
+   "category": "water"
+  },
+  {
+   "text": "पानी नहीं आ रहा है panchayat se nivedan hai",
+   "category": "water"
+  },
+  {
+   "text": "पानी नहीं आ रहा है isse sabko dikkat ho rahi hai",
+   "category": "water"
+  },
+  {
+   "text": "handpump ka handle toota hai please fix this soon",
+   "category": "water"
+  },
+  {
+   "text": "Complaint: handpump ka handle toota hai jald samadhan karein",
+   "category": "water"
+  },
+  {
+   "text": "gaon me peene ka paani nahi hai mahino se pareshan hain",
+   "category": "water"
+  },
+  {
+   "text": "Problem hai - gaon me peene ka paani nahi hai main chauraha par",
+   "category": "water"
+  },
+  {
+   "text": "pipeline phat gayi hai paani sadak par ward number 4 me",
+   "category": "water"
+  },
+  {
+   "text": "Sir, pipeline phat gayi hai paani sadak par bachcho aur buzurgon ko dikkat hai",
+   "category": "water"
+  },
+  {
+   "text": "nal jal yojana ka connection nahi mila mandir wali gali me",
+   "category": "water"
+  },
+  {
+   "text": "nal jal yojana ka connection nahi mila",
+   "category": "water"
+  },
+  {
+   "text": "kuan me paani sookh gaya isse sabko dikkat ho rahi hai",
+   "category": "water"
+  },
+  {
+   "text": "kuan me paani sookh gaya school ke paas",
+   "category": "water"
+  },
+  {
+   "text": "water supply sirf das minute aati hai jald samadhan karein",
+   "category": "water"
+  },
+  {
+   "text": "Complaint: water supply sirf das minute aati hai near the bus stand",
+   "category": "water"
+  },
+  {
+   "text": "tanki ki safai nahi hoti paani badbu main chauraha par",
+   "category": "water"
+  },
+  {
+   "text": "Problem hai - tanki ki safai nahi hoti paani badbu panchayat se nivedan hai",
+   "category": "water"
+  },
+  {
+   "text": "paani me mitti aa rahi hai bachcho aur buzurgon ko dikkat hai",
+   "category": "water"
+  },
+  {
+   "text": "Sir, paani me mitti aa rahi hai please fix this soon",
+   "category": "water"
+  },
+  {
+   "text": "sarkari nal toota hai paani waste ho raha",
+   "category": "water"
+  },
+  {
+   "text": "sarkari nal toota hai paani waste ho raha mahino se pareshan hain",
+   "category": "water"
+  },
+  {
+   "text": "borewell kharab hai mahilaon ko door jana padta school ke paas",
+   "category": "water"
+  },
+  {
+   "text": "borewell kharab hai mahilaon ko door jana padta ward number 4 me",
+   "category": "water"
+  },
+  {
+   "text": "paani ki kilat hai garmi me near the bus stand",
+   "category": "water"
+  },
+  {
+   "text": "Complaint: paani ki kilat hai garmi me mandir wali gali me",
+   "category": "water"
+  },
+  {
+   "text": "nal se paani tapak raha hai valve kharab panchayat se nivedan hai",
+   "category": "water"
+  },
+  {
+   "text": "Problem hai - nal se paani tapak raha hai valve kharab isse sabko dikkat ho rahi hai",
+   "category": "water"
+  },
+  {
+   "text": "jal nigam ko complaint ki paani nahi aaya please fix this soon",
+   "category": "water"
+  },
+  {
+   "text": "Sir, jal nigam ko complaint ki paani nahi aaya jald samadhan karein",
+   "category": "water"
+  },
+  {
+   "text": "pond ka paani ganda ho gaya peene layak nahi mahino se pareshan hain",
+   "category": "water"
+  },
+  {
+   "text": "pond ka paani ganda ho gaya peene layak nahi main chauraha par",
+   "category": "water"
+  },
+  {
+   "text": "bijli gayi hai kal se",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli gayi hai kal se mahino se pareshan hain",
+   "category": "electricity"
+  },
+  {
+   "text": "power cut bahut ho raha hai school ke paas",
+   "category": "electricity"
+  },
+  {
+   "text": "Complaint: power cut bahut ho raha hai ward number 4 me",
+   "category": "electricity"
+  },
+  {
+   "text": "transformer jal gaya hai near the bus stand",
+   "category": "electricity"
+  },
+  {
+   "text": "Problem hai - transformer jal gaya hai mandir wali gali me",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli ka taar toota hai sadak par gira panchayat se nivedan hai",
+   "category": "electricity"
+  },
+  {
+   "text": "Sir, bijli ka taar toota hai sadak par gira isse sabko dikkat ho rahi hai",
+   "category": "electricity"
+  },
+  {
+   "text": "voltage bahut kam hai fan nahi chalta please fix this soon",
+   "category": "electricity"
+  },
+  {
+   "text": "voltage bahut kam hai fan nahi chalta jald samadhan karein",
+   "category": "electricity"
+  },
+  {
+   "text": "electricity bill galat aaya hai zyada mahino se pareshan hain",
+   "category": "electricity"
+  },
+  {
+   "text": "electricity bill galat aaya hai zyada main chauraha par",
+   "category": "electricity"
+  },
+  {
+   "text": "meter kharab hai reading galat ward number 4 me",
+   "category": "electricity"
+  },
+  {
+   "text": "Complaint: meter kharab hai reading galat bachcho aur buzurgon ko dikkat hai",
+   "category": "electricity"
+  },
+  {
+   "text": "khambha jhuk gaya hai taar latak raha mandir wali gali me",
+   "category": "electricity"
+  },
+  {
+   "text": "Problem hai - khambha jhuk gaya hai taar latak raha",
+   "category": "electricity"
+  },
+  {
+   "text": "street light band hai andhera hai isse sabko dikkat ho rahi hai",
+   "category": "electricity"
+  },
+  {
+   "text": "Sir, street light band hai andhera hai school ke paas",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli vibhag sun nahi raha light nahi hai jald samadhan karein",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli vibhag sun nahi raha light nahi hai near the bus stand",
+   "category": "electricity"
+  },
+  {
+   "text": "fuse ud gaya hai poora mohalla andhere me main chauraha par",
+   "category": "electricity"
+  },
+  {
+   "text": "fuse ud gaya hai poora mohalla andhere me panchayat se nivedan hai",
+   "category": "electricity"
+  },
+  {
+   "text": "बिजली नहीं है दो दिन से bachcho aur buzurgon ko dikkat hai",
+   "category": "electricity"
+  },
+  {
+   "text": "Complaint: बिजली नहीं है दो दिन से please fix this soon",
+   "category": "electricity"
+  },
+  {
+   "text": "high voltage se fridge jal gaya",
+   "category": "electricity"
+  },
+  {
+   "text": "Problem hai - high voltage se fridge jal gaya mahino se pareshan hain",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli ka connection nahi mila naya ghar school ke paas",
+   "category": "electricity"
+  },
+  {
+   "text": "Sir, bijli ka connection nahi mila naya ghar ward number 4 me",
+   "category": "electricity"
+  },
+  {
+   "text": "taar me sparking ho rahi hai aag ka dar near the bus stand",
+   "category": "electricity"
+  },
+  {
+   "text": "taar me sparking ho rahi hai aag ka dar mandir wali gali me",
+   "category": "electricity"
+  },
+  {
+   "text": "power supply baar baar kat ti hai panchayat se nivedan hai",
+   "category": "electricity"
+  },
+  {
+   "text": "power supply baar baar kat ti hai isse sabko dikkat ho rahi hai",
+   "category": "electricity"
+  },
+  {
+   "text": "transformer se tel leak ho raha hai please fix this soon",
+   "category": "electricity"
+  },
+  {
+   "text": "Complaint: transformer se tel leak ho raha hai jald samadhan karein",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli ka khambha sadak beech me hai mahino se pareshan hain",
+   "category": "electricity"
+  },
+  {
+   "text": "Problem hai - bijli ka khambha sadak beech me hai main chauraha par",
+   "category": "electricity"
+  },
+  {
+   "text": "low voltage se motor nahi chalti ward number 4 me",
+   "category": "electricity"
+  },
+  {
+   "text": "Sir, low voltage se motor nahi chalti bachcho aur buzurgon ko dikkat hai",
+   "category": "electricity"
+  },
+  {
+   "text": "electric pole par taar uljhe hain mandir wali gali me",
+   "category": "electricity"
+  },
+  {
+   "text": "electric pole par taar uljhe hain",
+   "category": "electricity"
+  },
+  {
+   "text": "raat bhar bijli nahi aayi bachche pareshan isse sabko dikkat ho rahi hai",
+   "category": "electricity"
+  },
+  {
+   "text": "raat bhar bijli nahi aayi bachche pareshan school ke paas",
+   "category": "electricity"
+  },
+  {
+   "text": "meter reader nahi aata bill andaze se jald samadhan karein",
+   "category": "electricity"
+  },
+  {
+   "text": "Complaint: meter reader nahi aata bill andaze se near the bus stand",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli chori ho rahi hai katiya lagi hai main chauraha par",
+   "category": "electricity"
+  },
+  {
+   "text": "Problem hai - bijli chori ho rahi hai katiya lagi hai panchayat se nivedan hai",
+   "category": "electricity"
+  },
+  {
+   "text": "solar light kharab hai chaurahe par bachcho aur buzurgon ko dikkat hai",
+   "category": "electricity"
+  },
+  {
+   "text": "Sir, solar light kharab hai chaurahe par please fix this soon",
+   "category": "electricity"
+  },
+  {
+   "text": "inverter battery charge nahi hoti bijli kam",
+   "category": "electricity"
+  },
+  {
+   "text": "inverter battery charge nahi hoti bijli kam mahino se pareshan hain",
+   "category": "electricity"
+  },
+  {
+   "text": "line man nahi aaya taar toota pada hai school ke paas",
+   "category": "electricity"
+  },
+  {
+   "text": "line man nahi aaya taar toota pada hai ward number 4 me",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli ka bill bharne ke baad bhi connection kata near the bus stand",
+   "category": "electricity"
+  },
+  {
+   "text": "Complaint: bijli ka bill bharne ke baad bhi connection kata mandir wali gali me",
+   "category": "electricity"
+  },
+  {
+   "text": "three phase supply nahi hai khet ki motor band panchayat se nivedan hai",
+   "category": "electricity"
+  },
+  {
+   "text": "Problem hai - three phase supply nahi hai khet ki motor band isse sabko dikkat ho rahi hai",
+   "category": "electricity"
+  },
+  {
+   "text": "dhuaan nikal raha hai transformer se please fix this soon",
+   "category": "electricity"
+  },
+  {
+   "text": "Sir, dhuaan nikal raha hai transformer se jald samadhan karein",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli ke taar ped se takra rahe hain mahino se pareshan hain",
+   "category": "electricity"
+  },
+  {
+   "text": "bijli ke taar ped se takra rahe hain main chauraha par",
+   "category": "electricity"
+  },
+  {
+   "text": "kachra pada hai gali me",
+   "category": "sanitation"
+  },
+  {
+   "text": "kachra pada hai gali me mahino se pareshan hain",
+   "category": "sanitation"
+  },
+  {
+   "text": "naali band hai ganda paani bhara hai school ke paas",
+   "category": "sanitation"
+  },
+  {
+   "text": "Complaint: naali band hai ganda paani bhara hai ward number 4 me",
+   "category": "sanitation"
+  },
+  {
+   "text": "garbage not collected for a week near the bus stand",
+   "category": "sanitation"
+  },
+  {
+   "text": "Problem hai - garbage not collected for a week mandir wali gali me",
+   "category": "sanitation"
+  },
+  {
+   "text": "kooda kachra sadak kinare dala hai panchayat se nivedan hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "Sir, kooda kachra sadak kinare dala hai isse sabko dikkat ho rahi hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "naali ki safai nahi hui badbu aa rahi please fix this soon",
+   "category": "sanitation"
+  },
+  {
+   "text": "naali ki safai nahi hui badbu aa rahi jald samadhan karein",
+   "category": "sanitation"
+  },
+  {
+   "text": "shauchalay band hai safai nahi mahino se pareshan hain",
+   "category": "sanitation"
+  },
+  {
+   "text": "shauchalay band hai safai nahi main chauraha par",
+   "category": "sanitation"
+  },
+  {
+   "text": "toilet ka tank bhar gaya hai ward number 4 me",
+   "category": "sanitation"
+  },
+  {
+   "text": "Complaint: toilet ka tank bhar gaya hai bachcho aur buzurgon ko dikkat hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "gande naale me machhar paida ho rahe mandir wali gali me",
+   "category": "sanitation"
+  },
+  {
+   "text": "Problem hai - gande naale me machhar paida ho rahe",
+   "category": "sanitation"
+  },
+  {
+   "text": "kachra gaadi nahi aati mohalle me isse sabko dikkat ho rahi hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "Sir, kachra gaadi nahi aati mohalle me school ke paas",
+   "category": "sanitation"
+  },
+  {
+   "text": "dustbin overflow ho raha hai jald samadhan karein",
+   "category": "sanitation"
+  },
+  {
+   "text": "dustbin overflow ho raha hai near the bus stand",
+   "category": "sanitation"
+  },
+  {
+   "text": "कचरा पड़ा है नाली बंद है main chauraha par",
+   "category": "sanitation"
+  },
+  {
+   "text": "कचरा पड़ा है नाली बंद है panchayat se nivedan hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "naali ka paani ghar me ghus raha hai bachcho aur buzurgon ko dikkat hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "Complaint: naali ka paani ghar me ghus raha hai please fix this soon",
+   "category": "sanitation"
+  },
+  {
+   "text": "safai karmchari nahi aata jhadu nahi lagti",
+   "category": "sanitation"
+  },
+  {
+   "text": "Problem hai - safai karmchari nahi aata jhadu nahi lagti mahino se pareshan hain",
+   "category": "sanitation"
+  },
+  {
+   "text": "mrit janwar pada hai badbu hai school ke paas",
+   "category": "sanitation"
+  },
+  {
+   "text": "Sir, mrit janwar pada hai badbu hai ward number 4 me",
+   "category": "sanitation"
+  },
+  {
+   "text": "gobar aur kachra talab kinare dala hai near the bus stand",
+   "category": "sanitation"
+  },
+  {
+   "text": "gobar aur kachra talab kinare dala hai mandir wali gali me",
+   "category": "sanitation"
+  },
+  {
+   "text": "septic tank leak ho raha hai panchayat se nivedan hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "septic tank leak ho raha hai isse sabko dikkat ho rahi hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "public toilet me paani aur safai nahi please fix this soon",
+   "category": "sanitation"
+  },
+  {
+   "text": "Complaint: public toilet me paani aur safai nahi jald samadhan karein",
+   "category": "sanitation"
+  },
+  {
+   "text": "naali par dhakkan nahi hai bachche gir sakte mahino se pareshan hain",
+   "category": "sanitation"
+  },
+  {
+   "text": "Problem hai - naali par dhakkan nahi hai bachche gir sakte main chauraha par",
+   "category": "sanitation"
+  },
+  {
+   "text": "kachre me aag lagayi dhuaan ho raha ward number 4 me",
+   "category": "sanitation"
+  },
+  {
+   "text": "Sir, kachre me aag lagayi dhuaan ho raha bachcho aur buzurgon ko dikkat hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "drain blocked hai barsaat me paani bharega mandir wali gali me",
+   "category": "sanitation"
+  },
+  {
+   "text": "drain blocked hai barsaat me paani bharega",
+   "category": "sanitation"
+  },
+  {
+   "text": "gali me gandagi hai bimari failegi isse sabko dikkat ho rahi hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "gali me gandagi hai bimari failegi school ke paas",
+   "category": "sanitation"
+  },
+  {
+   "text": "koode ka dher school ke paas hai jald samadhan karein",
+   "category": "sanitation"
+  },
+  {
+   "text": "Complaint: koode ka dher school ke paas hai near the bus stand",
+   "category": "sanitation"
+  },
+  {
+   "text": "naali saaf karne ki machine nahi aayi main chauraha par",
+   "category": "sanitation"
+  },
+  {
+   "text": "Problem hai - naali saaf karne ki machine nahi aayi panchayat se nivedan hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "shauchalay ka darwaza toota hai bachcho aur buzurgon ko dikkat hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "Sir, shauchalay ka darwaza toota hai please fix this soon",
+   "category": "sanitation"
+  },
+  {
+   "text": "kachra alag karne ka system nahi hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "kachra alag karne ka system nahi hai mahino se pareshan hain",
+   "category": "sanitation"
+  },
+  {
+   "text": "ganda paani khule me beh raha hai school ke paas",
+   "category": "sanitation"
+  },
+  {
+   "text": "ganda paani khule me beh raha hai ward number 4 me",
+   "category": "sanitation"
+  },
+  {
+   "text": "machhar ki dawai ka chhidkav nahi hua near the bus stand",
+   "category": "sanitation"
+  },
+  {
+   "text": "Complaint: machhar ki dawai ka chhidkav nahi hua mandir wali gali me",
+   "category": "sanitation"
+  },
+  {
+   "text": "talab me kachra dala ja raha hai panchayat se nivedan hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "Problem hai - talab me kachra dala ja raha hai isse sabko dikkat ho rahi hai",
+   "category": "sanitation"
+  },
+  {
+   "text": "safai ke liye panchayat dhyan de please fix this soon",
+   "category": "sanitation"
+  },
+  {
+   "text": "Sir, safai ke liye panchayat dhyan de jald samadhan karein",
+   "category": "sanitation"
+  },
+  {
+   "text": "naali me plastic bhara hai paani ruka hai mahino se pareshan hain",
+   "category": "sanitation"
+  },
+  {
+   "text": "naali me plastic bhara hai paani ruka hai main chauraha par",
+   "category": "sanitation"
+  },
+  {
+   "text": "school me teacher nahi aate",
+   "category": "other"
+  },
+  {
+   "text": "school me teacher nahi aate mahino se pareshan hain",
+   "category": "other"
+  },
+  {
+   "text": "hospital me dawai nahi milti school ke paas",
+   "category": "other"
+  },
+  {
+   "text": "Complaint: hospital me dawai nahi milti ward number 4 me",
+   "category": "other"
+  },
+  {
+   "text": "ration card nahi bana hai near the bus stand",
+   "category": "other"
+  },
+  {
+   "text": "Problem hai - ration card nahi bana hai mandir wali gali me",
+   "category": "other"
+  },
+  {
+   "text": "pension band ho gayi hai budhi maa ki panchayat se nivedan hai",
+   "category": "other"
+  },
+  {
+   "text": "Sir, pension band ho gayi hai budhi maa ki isse sabko dikkat ho rahi hai",
+   "category": "other"
+  },
+  {
+   "text": "janm praman patra nahi mil raha please fix this soon",
+   "category": "other"
+  },
+  {
+   "text": "janm praman patra nahi mil raha jald samadhan karein",
+   "category": "other"
+  },
+  {
+   "text": "bank me khata khul nahi raha mahino se pareshan hain",
+   "category": "other"
+  },
+  {
+   "text": "bank me khata khul nahi raha main chauraha par",
+   "category": "other"
+  },
+  {
+   "text": "bus nahi rukti gaon ke stop par ward number 4 me",
+   "category": "other"
+  },
+  {
+   "text": "Complaint: bus nahi rukti gaon ke stop par bachcho aur buzurgon ko dikkat hai",
+   "category": "other"
+  },
+  {
+   "text": "aanganwadi me poshahar nahi mila mandir wali gali me",
+   "category": "other"
+  },
+  {
+   "text": "Problem hai - aanganwadi me poshahar nahi mila",
+   "category": "other"
+  },
+  {
+   "text": "kisan samman nidhi ki kist nahi aayi isse sabko dikkat ho rahi hai",
+   "category": "other"
+  },
+  {
+   "text": "Sir, kisan samman nidhi ki kist nahi aayi school ke paas",
+   "category": "other"
+  },
+  {
+   "text": "fasal bima ka paisa nahi mila jald samadhan karein",
+   "category": "other"
+  },
+  {
+   "text": "fasal bima ka paisa nahi mila near the bus stand",
+   "category": "other"
+  },
+  {
+   "text": "panchayat bhawan band rehta hai main chauraha par",
+   "category": "other"
+  },
+  {
+   "text": "panchayat bhawan band rehta hai panchayat se nivedan hai",
+   "category": "other"
+  },
+  {
+   "text": "awas yojana ki list me naam nahi hai bachcho aur buzurgon ko dikkat hai",
+   "category": "other"
+  },
+  {
+   "text": "Complaint: awas yojana ki list me naam nahi hai please fix this soon",
+   "category": "other"
+  },
+  {
+   "text": "स्कूल में अध्यापक नहीं आते",
+   "category": "other"
+  },
+  {
+   "text": "Problem hai - स्कूल में अध्यापक नहीं आते mahino se pareshan hain",
+   "category": "other"
+  },
+  {
+   "text": "ladli behna yojana ka form reject hua school ke paas",
+   "category": "other"
+  },
+  {
+   "text": "Sir, ladli behna yojana ka form reject hua ward number 4 me",
+   "category": "other"
+  },
+  {
+   "text": "jan seva kendra par certificate nahi ban raha near the bus stand",
+   "category": "other"
+  },
+  {
+   "text": "jan seva kendra par certificate nahi ban raha mandir wali gali me",
+   "category": "other"
+  },
+  {
+   "text": "stray dogs ne bachcho ko kata panchayat se nivedan hai",
+   "category": "other"
+  },
+  {
+   "text": "stray dogs ne bachcho ko kata isse sabko dikkat ho rahi hai",
+   "category": "other"
+  },
+  {
+   "text": "bandar faslon ko nuksan kar rahe hain please fix this soon",
+   "category": "other"
+  },
+  {
+   "text": "Complaint: bandar faslon ko nuksan kar rahe hain jald samadhan karein",
+   "category": "other"
+  },
+  {
+   "text": "nilgai khet kha gayi hai mahino se pareshan hain",
+   "category": "other"
+  },
+  {
+   "text": "Problem hai - nilgai khet kha gayi hai main chauraha par",
+   "category": "other"
+  },
+  {
+   "text": "post office me letter nahi pahucha ward number 4 me",
+   "category": "other"
+  },
+  {
+   "text": "Sir, post office me letter nahi pahucha bachcho aur buzurgon ko dikkat hai",
+   "category": "other"
+  },
+  {
+   "text": "mobile network nahi aata gaon me mandir wali gali me",
+   "category": "other"
+  },
+  {
+   "text": "mobile network nahi aata gaon me",
+   "category": "other"
+  },
+  {
+   "text": "library band hai kitabein nahi hain isse sabko dikkat ho rahi hai",
+   "category": "other"
+  },
+  {
+   "text": "library band hai kitabein nahi hain school ke paas",
+   "category": "other"
+  },
+  {
+   "text": "khel maidan me kabza ho gaya hai jald samadhan karein",
+   "category": "other"
+  },
+  {
+   "text": "Complaint: khel maidan me kabza ho gaya hai near the bus stand",
+   "category": "other"
+  },
+  {
+   "text": "anganwadi ki building jarjar hai main chauraha par",
+   "category": "other"
+  },
+  {
+   "text": "Problem hai - anganwadi ki building jarjar hai panchayat se nivedan hai",
+   "category": "other"
+  },
+  {
+   "text": "ration ki dukaan par anaaj kam milta hai bachcho aur buzurgon ko dikkat hai",
+   "category": "other"
+  },
+  {
+   "text": "Sir, ration ki dukaan par anaaj kam milta hai please fix this soon",
+   "category": "other"
+  },
+  {
+   "text": "vidhwa pension ke liye daftar ke chakkar",
+   "category": "other"
+  },
+  {
+   "text": "vidhwa pension ke liye daftar ke chakkar mahino se pareshan hain",
+   "category": "other"
+  },
+  {
+   "text": "school me mid day meal kharab milta hai school ke paas",
+   "category": "other"
+  },
+  {
+   "text": "school me mid day meal kharab milta hai ward number 4 me",
+   "category": "other"
+  },
+  {
+   "text": "health centre me doctor nahi baithta near the bus stand",
+   "category": "other"
+  },
+  {
+   "text": "Complaint: health centre me doctor nahi baithta mandir wali gali me",
+   "category": "other"
+  },
+  {
+   "text": "sarkari daftar me kaam nahi hota rishwat mangte hain panchayat se nivedan hai",
+   "category": "other"
+  },
+  {
+   "text": "Problem hai - sarkari daftar me kaam nahi hota rishwat mangte hain isse sabko dikkat ho rahi hai",
+   "category": "other"
+  },
+  {
+   "text": "gaon me kabristan ki zameen par kabza please fix this soon",
+   "category": "other"
+  },
+  {
+   "text": "Sir, gaon me kabristan ki zameen par kabza jald samadhan karein",
+   "category": "other"
+  },
+  {
+   "text": "mela maidan me vyavastha nahi hai mahino se pareshan hain",
+   "category": "other"
+  },
+  {
+   "text": "mela maidan me vyavastha nahi hai main chauraha par",
+   "category": "other"
+  }
+ ]
+}

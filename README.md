@@ -18,7 +18,9 @@ with photo, location, support and discussion threads, a real notice board,
 weather alerts, government schemes, helplines, a crop calendar, a village
 marketplace, outage reporting, Lost & Found, a blood-donor directory, an
 interactive map of real places, crop-health and water prediction (rule-based),
-analytics and a Community Hub — all backed by the API and a Postgres database.
+analytics and a Community Hub — backed by the API and a Postgres database,
+plus in-browser ML: a Random Forest crop recommender and a TF-IDF+MLP
+complaint category suggester (see Machine learning).
 
 ## Architecture
 
@@ -120,6 +122,57 @@ Open-Meteo weather (no keys needed).
 - **Mandi prices setup** — set the free `DATA_GOV_IN_API_KEY` in Render
   (see `backend/.env.example`); the mandi section shows the setup steps
   until then, never fake prices.
+
+## Machine learning (in-browser)
+
+Both models run entirely in the browser from exported JSON weights
+(`frontend/src/ml/`), lazily loaded only on the page that uses them — no
+backend call, so they work even while the free-tier backend wakes.
+Reproduce with `python ml/train_models.py` (numpy + scikit-learn); metrics in
+`ml/metrics.json`; JS-vs-Python inference check:
+`node frontend/src/ml/ml.test.mjs`.
+
+### Crop recommendation — Random Forest
+- **Where:** Crop Health page (primary section; the older soil/season
+  backend advisory remains below it).
+- **Algorithm:** `RandomForestClassifier(n_estimators=40, max_depth=9,
+  min_samples_leaf=2, random_state=42)`, exported tree-by-tree to
+  `cropModel.json` (244 KB, ~60 KB gzip) with plain-JS traversal.
+- **Data:** `ml/crops.csv` — 2,200 labelled records, 22 crops x 100,
+  features temperature (°C), humidity (%), rainfall (mm) only (no soil
+  N/P/K or pH in this dataset). Copied unchanged from Priya's
+  crop-recommendation project dataset. Temperature/humidity prefill from
+  live Open-Meteo weather for Bijnor; rainfall is the user's season total.
+- **Evaluation:** stratified 80/20 hold-out (1,760 train / 440 test, seed
+  42): **Random Forest 93.6% accuracy, 99.8% top-3**; MLP(64) 90.2%;
+  Logistic Regression 80.0%. Shipped forest is retrained on all 2,200 rows
+  with the evaluated configuration. UI shows top-3 crops + vote-share
+  confidence (not a calibrated probability). Clean textbook-style data,
+  not field data — confirm with soil testing.
+
+### Complaint category suggester — TF-IDF + MLP
+- **Where:** complaint form; as the user types title+description a
+  debounced chip suggests e.g. "Suggested: Water (92%) — tap to use".
+  It never auto-submits or overrides the user's own category choice.
+- **Algorithm:** TF-IDF (unigrams+bigrams, 1,321 terms) + MLP(32 hidden,
+  ReLU), exported to `complaintModel.json` (350 KB, ~98 KB gzip) with
+  plain-JS inference; tokenizer matches training exactly (lowercase,
+  2+ char tokens incl. Devanagari, so Hinglish/Hindi text works).
+- **Data — constructed, honestly:** 300 labelled examples (60 per exact
+  GramVerse category: road/water/electricity/sanitation/other) written as
+  English + Hinglish + a little Hindi-script phrases from the category
+  definitions (`ml/complaint_examples.json`). This is **not** real
+  complaint data, so accuracy is only meaningful on that constructed set.
+- **Evaluation:** stratified 80/20 hold-out (240/60, seed 42):
+  **TF-IDF + MLP 93.3%** vs TF-IDF + Logistic Regression (C=10) 91.7%;
+  the MLP shipped, retrained on all 300 examples. Real-world accuracy
+  will be lower; retrain on real complaints as they accumulate.
+
+### Leaf disease — linked CNN (external)
+Crop Health links to the separate live Disease Detection app
+([disease-detection-ml-model.vercel.app](https://disease-detection-ml-model.vercel.app)),
+a CNN leaf-photo classifier maintained in its own repo. Its model files
+are not copied into GramVerse.
 
 ## Run locally
 
@@ -232,8 +285,10 @@ See `backend/.env.example` and `frontend/.env.example`. Never commit real secret
 
 ## Honest limitations
 
-- Crop/water “prediction” and complaint triage are rule-based heuristics, not
-  trained ML models.
+- Water prediction and backend complaint triage are rule-based heuristics.
+  Crop recommendation and the complaint category suggester are trained ML
+  models running in the browser (see Machine learning above) with the
+  dataset limits stated there.
 - Write/delete routes enforce the JWT: creating posts/complaints needs login,
   and edit/delete/status actions are restricted to the owner or
   panchayat/admin roles (unauthenticated delete returns 401, verified live).

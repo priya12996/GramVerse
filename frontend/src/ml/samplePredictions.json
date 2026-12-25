@@ -1,0 +1,136 @@
+{
+ "crop": [
+  {
+   "input": [
+    20.9,
+    82.0,
+    203.0
+   ],
+   "top3": [
+    {
+     "crop": "rice",
+     "confidence": 0.9218
+    },
+    {
+     "crop": "grapes",
+     "confidence": 0.0247
+    },
+    {
+     "crop": "pigeonpeas",
+     "confidence": 0.0179
+    }
+   ]
+  },
+  {
+   "input": [
+    25.0,
+    60.0,
+    80.0
+   ],
+   "top3": [
+    {
+     "crop": "maize",
+     "confidence": 0.643
+    },
+    {
+     "crop": "cotton",
+     "confidence": 0.0736
+    },
+    {
+     "crop": "coffee",
+     "confidence": 0.0658
+    }
+   ]
+  },
+  {
+   "input": [
+    30.0,
+    45.0,
+    40.0
+   ],
+   "top3": [
+    {
+     "crop": "mothbeans",
+     "confidence": 0.9632
+    },
+    {
+     "crop": "lentil",
+     "confidence": 0.0204
+    },
+    {
+     "crop": "mango",
+     "confidence": 0.0093
+    }
+   ]
+  },
+  {
+   "input": [
+    18.0,
+    70.0,
+    120.0
+   ],
+   "top3": [
+    {
+     "crop": "maize",
+     "confidence": 0.2662
+    },
+    {
+     "crop": "pigeonpeas",
+     "confidence": 0.2399
+    },
+    {
+     "crop": "coffee",
+     "confidence": 0.1743
+    }
+   ]
+  },
+  {
+   "input": [
+    35.0,
+    80.0,
+    250.0
+   ],
+   "top3": [
+    {
+     "crop": "papaya",
+     "confidence": 0.2894
+    },
+    {
+     "crop": "pigeonpeas",
+     "confidence": 0.1583
+    },
+    {
+     "crop": "grapes",
+     "confidence": 0.1521
+    }
+   ]
+  }
+ ],
+ "complaint": [
+  {
+   "text": "paani nahi aa raha hand pump kharab hai",
+   "category": "water",
+   "confidence": 0.9965
+  },
+  {
+   "text": "sadak tooti hai bade gaddhe hain",
+   "category": "road",
+   "confidence": 0.9921
+  },
+  {
+   "text": "bijli gayi hai transformer jal gaya",
+   "category": "electricity",
+   "confidence": 0.9942
+  },
+  {
+   "text": "kachra pada hai naali band hai",
+   "category": "sanitation",
+   "confidence": 0.9891
+  },
+  {
+   "text": "hospital me dawai nahi milti doctor nahi hai",
+   "category": "other",
+   "confidence": 0.9778
+  }
+ ]
+}

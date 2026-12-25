@@ -72,7 +72,10 @@
 // }
 
 // export default ComplaintForm;
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { loadComplaintModel, predictCategory } from "../../../ml/complaintModel";
+
+const CATEGORY_LABELS = { road: "Road", water: "Water", electricity: "Electricity", sanitation: "Sanitation", other: "Other" };
 
 function ComplaintForm({ onSubmit }) {
   const [title, setTitle] = useState("");
@@ -107,6 +110,23 @@ function ComplaintForm({ onSubmit }) {
     img.src = URL.createObjectURL(file);
   };
   const [submitError, setSubmitError] = useState("");
+  const [suggestion, setSuggestion] = useState(null);
+  const modelRef = useRef(null);
+
+  // ML category suggestion (TF-IDF + MLP, runs in browser). Only a
+  // suggestion chip - the user's own category choice always wins.
+  useEffect(() => {
+    const text = `${title} ${description}`.trim();
+    if (text.length < 8) { setSuggestion(null); return; }
+    const timer = setTimeout(async () => {
+      try {
+        if (!modelRef.current) modelRef.current = await loadComplaintModel();
+        const pred = predictCategory(modelRef.current, text);
+        setSuggestion(pred && pred.confidence >= 0.5 ? pred : null);
+      } catch { setSuggestion(null); }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [title, description]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -175,6 +195,12 @@ function ComplaintForm({ onSubmit }) {
           <option value="sanitation">Sanitation</option>
           <option value="other">Other</option>
         </select>
+        {suggestion && suggestion.category !== category && (
+          <button type="button" className="gv-btn gv-btn-ghost" style={{ marginTop: "8px" }}
+            onClick={() => setCategory(suggestion.category)}>
+            Suggested: {CATEGORY_LABELS[suggestion.category]} ({Math.round(suggestion.confidence * 100)}%) — tap to use
+          </button>
+        )}
       </div>
 
       <div className="gv-field">
